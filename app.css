@@ -15,5 +15,11 @@ html,body,#root{margin:0;min-height:100%}body{font-family:system-ui,-apple-syste
 .la-sc.c-lg{border-inline-start-color:#7cf0a5}.la-sc.c-ac{border-inline-start-color:#7cc4ff}.la-sc.c-mt{border-inline-start-color:#ff8f6b}.la-sc.c-mn{border-inline-start-color:#c59bff}.la-sc.c-ob{border-inline-start-color:#ffb86b}.la-sc.c-rs{border-inline-start-color:#6bffd9}.la-sc.c-pn{border-inline-start-color:#ff6b81}.la-sc.c-ex,.la-sc.c-nt,.la-sc.c-sr{border-inline-start-color:#8899aa}
 .la-sc .la-ol{margin:4px 0;padding-inline-start:22px}
 .la-lnk{color:#7cc4ff;font-size:14px}
-.la-sc{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 .la-b-sh{background:rgba(124,240,165,.14);color:#7cf0a5;border:1px solid rgba(124,240,165,.45)}
+
+@font-face{font-family:Paren;src:local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("DejaVu Sans"),local("Liberation Sans");unicode-range:U+0028-0029,U+005B,U+005D}
+html,body,#root,button,input,textarea,select{font-family:Paren,Amiri,"Noto Naskh Arabic","Traditional Arabic",system-ui,-apple-system,serif}
+body{font-size:17px}
+.la-sct,.la-badge,button{font-weight:700}
+.la-full,.la-snip{font-family:Paren,Amiri,serif}
+.la-note{font-size:14.5px!important}.la-badge{font-size:13.5px}.la-foot,.la-date{font-size:14px}
