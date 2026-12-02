@@ -23,3 +23,16 @@ body{font-size:17px}
 .la-sct,.la-badge,button{font-weight:700}
 .la-full,.la-snip{font-family:Paren,Amiri,serif}
 .la-note{font-size:14.5px!important}.la-badge{font-size:13.5px}.la-foot,.la-date{font-size:14px}
+/* +1px on all text sizes per user request */
+.la-full{font-size:20px}
+.la-num{font-size:21px}
+.la-sc{font-size:17.5px}
+.la-sct{font-size:16px}
+.la-snip{font-size:18.5px}
+.la-input{font-size:16px}
+.la-tab{font-size:12.5px}
+.fb{font-size:15px}
+.la-note{font-size:15.5px!important}
+.la-badge{font-size:14.5px}
+.la-foot,.la-date{font-size:15px}
+.la-role{font-size:13.5px}
