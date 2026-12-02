@@ -16,3 +16,4 @@ html,body,#root{margin:0;min-height:100%}body{font-family:system-ui,-apple-syste
 .la-sc .la-ol{margin:4px 0;padding-inline-start:22px}
 .la-lnk{color:#7cc4ff;font-size:14px}
 .la-sc{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.la-b-sh{background:rgba(124,240,165,.14);color:#7cf0a5;border:1px solid rgba(124,240,165,.45)}
