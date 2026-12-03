@@ -43,7 +43,8 @@ def get(url, tries=3):
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,en"})
             try:
                 r = urllib.request.urlopen(req, timeout=45, context=CTX)
-            except ssl.SSLError:
+            except Exception:
+                # sis.gov.eg serves an incomplete chain; retry without verification
                 r = urllib.request.urlopen(req, timeout=45, context=CTX_NOVERIFY)
             with r:
                 raw = r.read()
@@ -219,6 +220,7 @@ def main():
             have[it["id"]] = it
             added += 1
 
+    have = {k: v for k, v in have.items() if "فتاوى" not in (v.get("title") or "")}
     issues = sorted(have.values(), key=lambda x: (x.get("date") or "", x["id"]), reverse=True)
     decs = []
     for it in issues:
