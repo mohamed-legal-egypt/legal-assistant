@@ -21,10 +21,19 @@
 <body><div id="root"></div>
 <script>
 (function(){
-  /* بصمة كلمة السر: SHA-256 بالنظام الست عشري. فارغة = القفل غير مفعّل. */
+  /* بصمة كلمة السر الأصلية: SHA-256 ست عشري. فارغة = القفل غير مفعّل. */
   var GATE_HASH = "9d37d88c922818b09242a1200887ea235f0bc65ba6aaf4b89ef9946c3110b310";
+  /* بصمة كود الاسترجاع: SHA-256 ست عشري. فارغة = لا يوجد استرجاع. */
+  var REC_HASH = "12888fa08c6bc7ee5617a734c0bac05ef2f77c961cd7a77425725cc9734d6d39";
   var KEY = "lg_gate_ok";
+  var KEY2 = "lg_gate_pw2";
   var root = document.getElementById("root");
+  var ST = "width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4272;background:#0d2550;color:#fff;font-size:16px;text-align:center";
+  var BT = "width:100%;padding:14px;border:0;border-radius:12px;background:#2f6fed;color:#fff;font-size:16px;font-weight:600;margin-top:12px";
+  var ER = "color:#ff8a8a;font-size:13px;min-height:18px;margin-top:10px";
+  var LK = "font-size:13px;color:#8fb4ff;margin-top:16px;cursor:pointer;text-decoration:underline";
+  var HD = "font-size:20px;font-weight:700;margin-bottom:6px";
+  var SB = "font-size:13px;opacity:.7;margin-bottom:22px;line-height:1.7";
 
   function loadApp(){
     var g = document.getElementById("gate");
@@ -48,51 +57,122 @@
     return Promise.reject(new Error("no-subtle"));
   }
 
+  function normCode(v){
+    var s = (v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    s = s.replace(/O/g, "0").replace(/[IL]/g, "1");
+    return s;
+  }
+
+  function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lss(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
   if (!GATE_HASH) { loadApp(); return; }
-  try { if (localStorage.getItem(KEY) === GATE_HASH) { loadApp(); return; } } catch(e){}
+  var pw2 = ls(KEY2);
+  var ok = ls(KEY);
+  if (ok && (ok === GATE_HASH || (pw2 && ok === pw2))) { loadApp(); return; }
 
   root.style.display = "none";
   var wrap = document.createElement("div");
   wrap.id = "gate";
   wrap.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#071a3f;color:#f4f6fb;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;padding:24px");
-  wrap.innerHTML = '<div style="width:100%;max-width:340px;text-align:center">'
-    + '<div style="font-size:20px;font-weight:700;margin-bottom:6px">مساعدك القانوني</div>'
-    + '<div style="font-size:13px;opacity:.7;margin-bottom:22px">أدخل كلمة السر للدخول</div>'
-    + '<input id="gate-pw" type="password" inputmode="text" autocomplete="current-password" '
-    + 'style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4272;background:#0d2550;color:#fff;font-size:16px;text-align:center" />'
-    + '<div id="gate-err" style="color:#ff8a8a;font-size:13px;height:18px;margin-top:10px"></div>'
-    + '<button id="gate-go" style="width:100%;padding:14px;border:0;border-radius:12px;background:#2f6fed;color:#fff;font-size:16px;font-weight:600">دخول</button>'
-    + '<div style="font-size:11px;opacity:.5;margin-top:18px;line-height:1.7">الحماية على مستوى المتصفح فقط.</div>'
-    + '</div>';
   document.body.appendChild(wrap);
 
-  var inp = document.getElementById("gate-pw");
-  var err = document.getElementById("gate-err");
-  var btn = document.getElementById("gate-go");
+  function panel(html){
+    wrap.innerHTML = '<div style="width:100%;max-width:340px;text-align:center">' + html + '</div>';
+  }
+  function el(id){ return document.getElementById(id); }
 
-  function go(){
-    var v = inp.value || "";
-    if (!v) { err.textContent = "اكتب كلمة السر"; return; }
-    btn.disabled = true; err.textContent = "";
-    digest(v).then(function(h){
-      if (h === GATE_HASH){
-        try { localStorage.setItem(KEY, GATE_HASH); } catch(e){}
-        loadApp();
-      } else {
-        err.textContent = "كلمة السر غير صحيحة";
+  function screenLogin(){
+    panel('<div style="'+HD+'">مساعدك القانوني</div>'
+      + '<div style="'+SB+'">أدخل كلمة السر للدخول</div>'
+      + '<input id="gate-pw" type="password" inputmode="text" autocomplete="current-password" style="'+ST+'" />'
+      + '<div id="gate-err" style="'+ER+'"></div>'
+      + '<button id="gate-go" style="'+BT+'">دخول</button>'
+      + (REC_HASH ? '<div id="gate-forgot" style="'+LK+'">نسيت كلمة السر؟</div>' : '')
+      + '<div style="font-size:11px;opacity:.5;margin-top:18px;line-height:1.7">الحماية على مستوى المتصفح فقط.</div>');
+    var inp = el("gate-pw"), err = el("gate-err"), btn = el("gate-go");
+    function go(){
+      var v = inp.value || "";
+      if (!v) { err.textContent = "اكتب كلمة السر"; return; }
+      btn.disabled = true; err.textContent = "";
+      digest(v).then(function(h){
+        var p2 = ls(KEY2);
+        if (h === GATE_HASH || (p2 && h === p2)){
+          lss(KEY, h); loadApp();
+        } else {
+          err.textContent = "كلمة السر غير صحيحة";
+          btn.disabled = false; inp.value = ""; inp.focus();
+        }
+      }).catch(function(){
+        err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
         btn.disabled = false;
-        inp.value = "";
-        inp.focus();
-      }
-    }).catch(function(){
-      err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
-      btn.disabled = false;
-    });
+      });
+    }
+    btn.addEventListener("click", go);
+    inp.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+    var f = el("gate-forgot");
+    if (f) f.addEventListener("click", screenCode);
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
   }
 
-  btn.addEventListener("click", go);
-  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
-  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
+  function screenCode(){
+    panel('<div style="'+HD+'">استرجاع كلمة السر</div>'
+      + '<div style="'+SB+'">اكتب كود الاسترجاع الطويل اللي حفظته</div>'
+      + '<input id="gate-code" type="text" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" style="'+ST+'" />'
+      + '<div id="gate-err" style="'+ER+'"></div>'
+      + '<button id="gate-go" style="'+BT+'">تحقق</button>'
+      + '<div id="gate-back" style="'+LK+'">رجوع</div>');
+    var inp = el("gate-code"), err = el("gate-err"), btn = el("gate-go");
+    function go(){
+      var v = normCode(inp.value);
+      if (v.length < 8) { err.textContent = "الكود قصير"; return; }
+      btn.disabled = true; err.textContent = "";
+      digest(v).then(function(h){
+        if (h === REC_HASH){ screenNew(); }
+        else {
+          err.textContent = "الكود غير صحيح";
+          btn.disabled = false; inp.value = ""; inp.focus();
+        }
+      }).catch(function(){
+        err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
+        btn.disabled = false;
+      });
+    }
+    btn.addEventListener("click", go);
+    inp.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+    el("gate-back").addEventListener("click", screenLogin);
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
+  }
+
+  function screenNew(){
+    panel('<div style="'+HD+'">كلمة سر جديدة</div>'
+      + '<div style="'+SB+'">اكتب كلمة السر الجديدة مرتين</div>'
+      + '<input id="gate-np1" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة" style="'+ST+'" />'
+      + '<div style="height:10px"></div>'
+      + '<input id="gate-np2" type="password" autocomplete="new-password" placeholder="تأكيد كلمة السر" style="'+ST+'" />'
+      + '<div id="gate-err" style="'+ER+'"></div>'
+      + '<button id="gate-go" style="'+BT+'">حفظ ودخول</button>'
+      + '<div style="font-size:11px;opacity:.5;margin-top:18px;line-height:1.7">كلمة السر الجديدة تتحفظ على الجهاز ده بس. لو عايزها على جهاز تاني، استخدم كود الاسترجاع هناك برضه.</div>');
+    var a = el("gate-np1"), b = el("gate-np2"), err = el("gate-err"), btn = el("gate-go");
+    function go(){
+      var v1 = a.value || "", v2 = b.value || "";
+      if (v1.length < 8) { err.textContent = "كلمة السر لازم 8 حروف أو أرقام على الأقل"; return; }
+      if (v1 !== v2) { err.textContent = "كلمتا السر غير متطابقتين"; return; }
+      btn.disabled = true; err.textContent = "";
+      digest(v1).then(function(h){
+        lss(KEY2, h); lss(KEY, h); loadApp();
+      }).catch(function(){
+        err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
+        btn.disabled = false;
+      });
+    }
+    btn.addEventListener("click", go);
+    b.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+    setTimeout(function(){ try{ a.focus(); }catch(e){} }, 250);
+  }
+
+  screenLogin();
 })();
 </script>
+
 </body></html>
