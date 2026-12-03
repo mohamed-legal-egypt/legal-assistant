@@ -38,6 +38,7 @@
   function loadApp(){
     var g = document.getElementById("gate");
     if (g && g.parentNode) g.parentNode.removeChild(g);
+    root.style.display = "";
     var s = document.createElement("script");
     s.type = "module";
     s.src = "app.js";
