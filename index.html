@@ -19,6 +19,8 @@
 <script>window.__STANDALONE__=true</script>
 </head>
 <body><div id="root"></div>
+<a id="gz-chip" href="gazette/" style="display:none;position:fixed;top:8px;left:8px;z-index:99999;padding:9px 14px;border-radius:999px;background:#9a7b2f;color:#fff;font:600 13px/1 system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.28)">الجريدة الرسمية</a>
+
 <script>
 (function(){
   /* بصمة كلمة السر الأصلية: SHA-256 ست عشري. فارغة = القفل غير مفعّل. */
@@ -38,6 +40,8 @@
   function loadApp(){
     var g = document.getElementById("gate");
     if (g && g.parentNode) g.parentNode.removeChild(g);
+    var chip = document.getElementById("gz-chip");
+    if (chip) chip.style.display = "block";
     root.style.display = "";
     var s = document.createElement("script");
     s.type = "module";
