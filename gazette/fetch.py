@@ -47,9 +47,15 @@ def clean_line(s):
 
 
 def junk_title(t):
-    """True for archive.org book scans that are not gazette issues."""
-    n = (t or "").replace("\u06cc", "\u064a").replace("\u06a9", "\u0643")
-    return ("\u0641\u062a\u0627\u0648\u0649" in n) or ("\u0627\u0644\u0645\u0647\u062f\u064a\u0629" in n)
+    """True for archive.org scans that are books about the gazette, not gazette issues."""
+    n = (t or "").replace("\u06cc", "\u064a").replace("\u06a9", "\u0643").replace("_", " ")
+    if "\u0641\u062a\u0627\u0648\u0649" in n or "\u0627\u0644\u0645\u0647\u062f\u064a\u0629" in n:
+        return True
+    if "\u062a\u0627\u0631\u064a\u062e" in n and "\u0639\u062f\u062f" not in n:
+        return True
+    if "\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u063a\u0630\u0627\u0626\u064a" in n:
+        return True
+    return False
 
 
 def pdf_text(url, maxpages=20):
