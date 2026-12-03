@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import time
+import ssl
 import urllib.parse
 import urllib.request
 
@@ -32,11 +33,19 @@ SLEEP = 1.2
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
+CTX = ssl.create_default_context()
+CTX_NOVERIFY = ssl._create_unverified_context()  # sis.gov.eg serves an incomplete chain
+
+
 def get(url, tries=3):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,en"})
-            with urllib.request.urlopen(req, timeout=45) as r:
+            try:
+                r = urllib.request.urlopen(req, timeout=45, context=CTX)
+            except ssl.SSLError:
+                r = urllib.request.urlopen(req, timeout=45, context=CTX_NOVERIFY)
+            with r:
                 raw = r.read()
             return raw.decode("utf-8", "replace")
         except Exception as e:  # noqa
@@ -150,7 +159,7 @@ def ia_items():
         t = d.get("title") or ""
         if isinstance(t, list):
             t = t[0]
-        if "وقائع" not in t:
+        if "الوقائع المصرية" not in t or "فتاوى" in t:
             continue
         ident = d.get("identifier")
         if not ident:
