@@ -128,3 +128,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - `l14_1990` (زيادة المعاشات 14/1990): only 7 of 118 rows have real text; all 7 covered.
 - The rest of both laws are placeholder rows ("هذه المادة غير متاحة في المصدر...") in the app's own data, skipped rather than invented.
 - `__SH2` store: 14,821 -> 14,842 entries.
+
+## 2026-12-03 11:37 - designerssynd (نقابة مصممي الفنون التطبيقية)
+- 100 sharh entries added (articles 1-101; article 100 is unavailable in source).
+- Law fully covered: 100 of 101 registry articles.
+- Count correction (this run): coverage is 196 of 300 laws, 16,086 of 19,866 articles (81%). Earlier "missing" list was wrong because it read sharh_batch_all.json only; big laws civil/crimproc/commercial/crimproc2025/civproc/maritime/penal are all live.
