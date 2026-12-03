@@ -152,3 +152,6 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 
 ## 2026-12-03 11:49 - l123_1983 (تعاونيات الثروة المائية)
 - 87 sharh entries added (87 readable of 89).
+
+## 2026-12-03 11:50 - leasingfactoring (التأجير التمويلي والتخصيم)
+- 88 sharh entries added (all 88 rows readable).
