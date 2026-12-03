@@ -58,7 +58,7 @@
     o.appendChild(bar); o.appendChild(fr); document.body.appendChild(o);
   }
   function gzLabel(el){
-    var t = (el.textContent || "").replace(/[\u2190-\u2BFF\uFE0F\u200D\s]/g, "");
+    var t = (el.textContent || "").replace(/[^\u0621-\u064A]/g, "");
     return t;
   }
   function gzInject(){
@@ -94,7 +94,7 @@
   var gzTries = 0;
   var gzTimer = setInterval(function(){
     gzTries++;
-    if (gzInject() || gzTries > 120) clearInterval(gzTimer);
+    if (gzInject() || gzTries > 1200) clearInterval(gzTimer);
   }, 500);
 
   function loadApp(){
