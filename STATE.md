@@ -66,3 +66,10 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - 114/114 articles. Arts 1-83 etc procedural d/k/x; penalty articles 54,72,84,84 مكرر,84 مكرر (1),85,86,86 مكرر,87,88,89,90,91,92,93,94,94 مكرر,95 use crime cards (s/m/o/r/n arrays + p).
 - __SH2 13430 -> 13544.
 - NEXT: laws with no sharh at all (see remaining list).
+
+## 2026-12-03 commit 6e4ba40 — sewage (8), shops1954 (27), workeremergency (8), medprofessions (24)
+- all rows; shops1954 arts 17, 18, 20 and workeremergency "إصدار السابعة" use crime cards; rest d/k/x.
+
+## 2026-12-03 — childhoodcouncil (36), nbfimarkets (19), investmentfunds (36)
+- all rows; investmentfunds arts 21-24 use crime cards; rest d/k/x.
+- __SH2 13611 -> 13702.
