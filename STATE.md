@@ -92,3 +92,7 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - l158_1981 Academy of Arts: full 144 articles, d/k/x only (no crime articles).
 - l139_2021 medical emergencies fund: 158 of 176 articles are "غير متاح" in app.js; drafted the 18 readable ones (1-16, 8 مكرراً, 175).
 - __SH2 13961 -> 14123.
+
+## 2026-12-03 — police (142 of 143; art 73 missing from source)
+- Full sharh for قانون هيئة الشرطة: ranks, appointment, seniority, reports, promotion, allowances, transfers, secondment, leave, duties, prohibitions, discipline (councils, appeal, lapse, erasure), reserve, end of service, pensions, other ranks, National Security sector, transitional provisions.
+- __SH2 14123 -> 14265.
