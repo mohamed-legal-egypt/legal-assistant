@@ -122,3 +122,9 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - Law `prodcooperative` (التعاون الإنتاجي 110/1975): 102 readable articles have sharh; 3 placeholder rows skipped.
 - Crime card set for art 97 (false statements/hiding documents); art 96 (deeming staff public officials) written as d/k/x.
 - `__SH2` store: 14,719 -> 14,821 entries.
+
+## 2026-12-03 — l30_1992 (14) + l14_1990 (7)
+- `l30_1992` (زيادة المعاشات 30/1992): only 14 of 121 rows have real text in the app source; all 14 covered.
+- `l14_1990` (زيادة المعاشات 14/1990): only 7 of 118 rows have real text; all 7 covered.
+- The rest of both laws are placeholder rows ("هذه المادة غير متاحة في المصدر...") in the app's own data, skipped rather than invented.
+- `__SH2` store: 14,821 -> 14,842 entries.
