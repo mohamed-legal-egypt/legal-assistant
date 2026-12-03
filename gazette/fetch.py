@@ -429,6 +429,13 @@ def main():
     decs = []
     for it in issues:
         for d in it.get("decisions") or []:
+            if d.get("category") == "presidential":
+                try:
+                    _iy = int((it.get("date") or "")[:4]); _dy = int(d.get("year") or 0)
+                    if _iy and _dy and _iy - _dy > 3:
+                        continue  # preamble citation of an old decree, not a decree in this issue
+                except ValueError:
+                    pass
             e = dict(d)
             e["issue"] = it["id"]
             e["date"] = it.get("date", "")
