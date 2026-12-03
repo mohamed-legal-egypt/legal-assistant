@@ -57,21 +57,32 @@
     fr.title = "الجريدة الرسمية";
     o.appendChild(bar); o.appendChild(fr); document.body.appendChild(o);
   }
+  function gzLabel(el){
+    var t = (el.textContent || "").replace(/[\u2190-\u2BFF\uFE0F\u200D\s]/g, "");
+    return t;
+  }
   function gzInject(){
     if (document.getElementById("gz-tab")) return true;
-    var cands = document.querySelectorAll("button,[role=tab],a,div[tabindex]");
+    var cands = document.querySelectorAll("button,[role=tab],[role=button],a,li,div");
     for (var i = 0; i < cands.length; i++){
       var el = cands[i];
-      if (el.children.length > 2) continue;
-      var tx = (el.textContent || "").trim();
-      if (tx !== "القوانين" && tx !== "الأحكام" && tx !== "بحث") continue;
+      if (el.children.length > 3) continue;
+      var lab = gzLabel(el);
+      if (lab !== "القوانين" && lab !== "الأحكام" && lab !== "بحث") continue;
       if (!el.parentNode || el.parentNode.children.length < 2) continue;
       var c = el.cloneNode(true);
       c.id = "gz-tab";
       c.removeAttribute("href");
-      var walk = c.querySelectorAll("*");
-      for (var j = 0; j < walk.length; j++){ if ((walk[j].textContent||"").trim() === tx) walk[j].textContent = "الجريدة"; }
-      if ((c.textContent || "").trim() === tx) c.textContent = "الجريدة";
+      var nodes = c.querySelectorAll("*");
+      var done = false;
+      for (var j = 0; j < nodes.length; j++){
+        var n = nodes[j];
+        if (n.children.length) continue;
+        var tx = n.textContent || "";
+        if (tx.indexOf(lab) >= 0){ n.textContent = tx.replace(lab, "الجريدة"); done = true; }
+      }
+      if (!done) c.textContent = "الجريدة";
+      c.style.cursor = "pointer";
       c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); gzOpen(); };
       el.parentNode.insertBefore(c, el.nextSibling);
       var chip = document.getElementById("gz-chip");
