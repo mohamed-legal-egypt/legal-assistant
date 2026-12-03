@@ -96,3 +96,9 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 ## 2026-12-03 — police (142 of 143; art 73 missing from source)
 - Full sharh for قانون هيئة الشرطة: ranks, appointment, seniority, reports, promotion, allowances, transfers, secondment, leave, duties, prohibitions, discipline (councils, appeal, lapse, erasure), reserve, end of service, pensions, other ranks, National Security sector, transitional provisions.
 - __SH2 14123 -> 14265.
+
+## 2026-12-03 — militarypension (131 articles)
+- Law `militarypension` (قانون التقاعد والتأمين والمعاشات للقوات المسلحة): 131 of 131 articles have sharh, keyed `militarypension:<num>` in `__SH2`.
+- Article 110 (penalties for false statements) written as a crime card set; the rest use d/k/x (pension law).
+- All 131 source texts readable (art 47 is a one-line rule; arts 39 and 121 carry small unreadable markers but the substance is legible).
+- `__SH2` store: 14,265 -> 14,396 entries. Coverage now 190 laws / 15,394 articles.
