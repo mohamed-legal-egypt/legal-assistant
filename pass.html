@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توليد كود كلمة السر</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+html,body{margin:0;background:#071a3f;color:#f4f6fb;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+.box{max-width:420px;margin:0 auto;padding:28px 20px}
+h1{font-size:19px;margin:0 0 8px}
+p{font-size:13px;line-height:1.9;opacity:.8;margin:0 0 16px}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4272;background:#0d2550;color:#fff;font-size:16px}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#2f6fed;color:#fff;font-size:16px;font-weight:600}
+code{display:block;word-break:break-all;background:#0d2550;border:1px solid #2b4272;border-radius:12px;padding:12px;margin-top:14px;font-size:13px;line-height:1.6;min-height:20px}
+.note{font-size:12px;opacity:.65;margin-top:16px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>كود كلمة السر</h1>
+  <p>اكتب كلمة السر اللي تختارها هنا. الصفحة بتحسب كود مشفّر (SHA-256) لكلمة السر، والكود ده بس هو اللي يتحفظ في التطبيق. كلمة السر نفسها مش بتتبعت لأي مكان.</p>
+  <input id="pw" type="password" placeholder="كلمة السر الجديدة" autocomplete="new-password">
+  <button id="go">احسب الكود</button>
+  <code id="out">—</code>
+  <button id="copy" style="background:#1d3a6b">انسخ الكود</button>
+  <div class="note">ابعت الكود ده في الشات. لما يتحفظ، التطبيق هيطلب كلمة السر دي عند الفتح. لتغييرها: افتح الصفحة دي تاني، اكتب كلمة السر الجديدة، وابعت الكود الجديد.</div>
+</div>
+<script>
+function hex(buf){var b=new Uint8Array(buf),o="";for(var i=0;i<b.length;i++){o+=("00"+b[i].toString(16)).slice(-2);}return o;}
+document.getElementById("go").addEventListener("click",function(){
+  var v=document.getElementById("pw").value||"";
+  var out=document.getElementById("out");
+  if(!v){out.textContent="اكتب كلمة السر الأول";return;}
+  if(!(window.crypto&&crypto.subtle)){out.textContent="المتصفح لا يدعم الحساب هنا، افتح الصفحة على https";return;}
+  crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(d){out.textContent=hex(d);});
+});
+document.getElementById("copy").addEventListener("click",function(){
+  var t=document.getElementById("out").textContent;
+  if(!t||t==="—")return;
+  if(navigator.clipboard){navigator.clipboard.writeText(t);}
+  else{var r=document.createRange();r.selectNodeContents(document.getElementById("out"));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");}
+});
+</script>
+</body></html>

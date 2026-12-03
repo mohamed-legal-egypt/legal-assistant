@@ -167,3 +167,9 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - publicbusiness 69 of 73 (22, 26, 29, 44 unavailable)
 - admincontrol 67 of 70 (20, 48, 65 unavailable; 37, 54, 57, 60, 61, 70 partially unreadable - noted in entries)
 - l209_1994 69 of 69
+
+## 2026-12-03 12:07 - password gate + sufiorders sharh
+- index.html: client-side password gate (SHA-256 hash in GATE_HASH, unlock kept in localStorage). Empty hash = gate inactive.
+- pass.html: page that turns a chosen password into its SHA-256 code, so the password itself is never sent anywhere.
+- sw.js cache bumped to legal-235038 so old cached index is replaced.
+- sufiorders: 66 of 66 articles.

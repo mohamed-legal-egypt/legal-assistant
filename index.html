@@ -19,5 +19,80 @@
 <script>window.__STANDALONE__=true</script>
 </head>
 <body><div id="root"></div>
-<script type="module" src="app.js"></script>
+<script>
+(function(){
+  /* بصمة كلمة السر: SHA-256 بالنظام الست عشري. فارغة = القفل غير مفعّل. */
+  var GATE_HASH = "";
+  var KEY = "lg_gate_ok";
+  var root = document.getElementById("root");
+
+  function loadApp(){
+    var g = document.getElementById("gate");
+    if (g && g.parentNode) g.parentNode.removeChild(g);
+    var s = document.createElement("script");
+    s.type = "module";
+    s.src = "app.js";
+    document.body.appendChild(s);
+  }
+
+  function hex(buf){
+    var b = new Uint8Array(buf), out = "";
+    for (var i=0;i<b.length;i++){ out += ("00"+b[i].toString(16)).slice(-2); }
+    return out;
+  }
+
+  function digest(txt){
+    if (window.crypto && crypto.subtle && crypto.subtle.digest){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(hex);
+    }
+    return Promise.reject(new Error("no-subtle"));
+  }
+
+  if (!GATE_HASH) { loadApp(); return; }
+  try { if (localStorage.getItem(KEY) === GATE_HASH) { loadApp(); return; } } catch(e){}
+
+  root.style.display = "none";
+  var wrap = document.createElement("div");
+  wrap.id = "gate";
+  wrap.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#071a3f;color:#f4f6fb;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;padding:24px");
+  wrap.innerHTML = '<div style="width:100%;max-width:340px;text-align:center">'
+    + '<div style="font-size:20px;font-weight:700;margin-bottom:6px">مساعدك القانوني</div>'
+    + '<div style="font-size:13px;opacity:.7;margin-bottom:22px">أدخل كلمة السر للدخول</div>'
+    + '<input id="gate-pw" type="password" inputmode="text" autocomplete="current-password" '
+    + 'style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4272;background:#0d2550;color:#fff;font-size:16px;text-align:center" />'
+    + '<div id="gate-err" style="color:#ff8a8a;font-size:13px;height:18px;margin-top:10px"></div>'
+    + '<button id="gate-go" style="width:100%;padding:14px;border:0;border-radius:12px;background:#2f6fed;color:#fff;font-size:16px;font-weight:600">دخول</button>'
+    + '<div style="font-size:11px;opacity:.5;margin-top:18px;line-height:1.7">الحماية على مستوى المتصفح فقط.</div>'
+    + '</div>';
+  document.body.appendChild(wrap);
+
+  var inp = document.getElementById("gate-pw");
+  var err = document.getElementById("gate-err");
+  var btn = document.getElementById("gate-go");
+
+  function go(){
+    var v = inp.value || "";
+    if (!v) { err.textContent = "اكتب كلمة السر"; return; }
+    btn.disabled = true; err.textContent = "";
+    digest(v).then(function(h){
+      if (h === GATE_HASH){
+        try { localStorage.setItem(KEY, GATE_HASH); } catch(e){}
+        loadApp();
+      } else {
+        err.textContent = "كلمة السر غير صحيحة";
+        btn.disabled = false;
+        inp.value = "";
+        inp.focus();
+      }
+    }).catch(function(){
+      err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
+      btn.disabled = false;
+    });
+  }
+
+  btn.addEventListener("click", go);
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
+})();
+</script>
 </body></html>
