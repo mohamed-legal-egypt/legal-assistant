@@ -112,3 +112,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - Law `appliedartssynd` (نقابة المهن الفنية التطبيقية 67/1974): all 114 readable articles have sharh (1 placeholder row skipped). No crime cards: arts 104 and 105 and إصدار 99 carry fines but the law is a syndicate law, so d/k/x used.
 - DATA ISSUE: rows numbered `إصدار 99..104 من مواد الإصدار` in this law's list are the issue provisions of the Engineers' Syndicate law (66/1974), not this law. Sharh written from the text as it appears; flagged to parent.
 - `__SH2` store: 14,504 -> 14,618 entries.
+
+## 2026-12-03 — msme (101 articles)
+- Law `msme` (تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر 152/2020): 101 readable articles have sharh; 12 placeholder rows skipped.
+- Crime card sets for arts 104, 105, 106, 107; the rest d/k/x.
+- `__SH2` store: 14,618 -> 14,719 entries.
