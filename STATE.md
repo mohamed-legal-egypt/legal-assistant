@@ -87,3 +87,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 ## 2026-12-03 — 15 laws (99 articles)
 - l212_1980, l3_1999, l83_2000, l147_1984, l216_2017 (drone law, cards on issue art 3), l29_1992, l3_1997, l5_1996, l208_1994, l4_1990 (cards on issue art 4), l5_1991, l18_1998, l204_1994, l7_1991, natsec.
 - __SH2 13862 -> 13961.
+
+## 2026-12-03 — l158_1981 (144) + l139_2021 (18 readable)
+- l158_1981 Academy of Arts: full 144 articles, d/k/x only (no crime articles).
+- l139_2021 medical emergencies fund: 158 of 176 articles are "غير متاح" in app.js; drafted the 18 readable ones (1-16, 8 مكرراً, 175).
+- __SH2 13961 -> 14123.
