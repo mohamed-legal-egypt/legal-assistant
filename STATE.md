@@ -158,3 +158,7 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 
 ## 2026-12-03 11:56 - publicsector (هيئات القطاع العام وشركاته)
 - 64 sharh entries added (64 readable of 81).
+
+## 2026-12-03 12:02 - batch: tourismchambers, centraldepository, fineartistssynd
+- tourismchambers 76 (all readable), centraldepository 72 of 74 (34, 40 unavailable), fineartistssynd 74 (all readable).
+- Total +222 entries.
