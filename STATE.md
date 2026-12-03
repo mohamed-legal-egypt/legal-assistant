@@ -29,3 +29,19 @@
 - NEXT LAW: localadmin (159).
 - localadmin PARTIAL: 24 entries (arts 1-20 plus 4 مكرراً, 6 مكرراً, 6 مكرراً (1), 20 مكرراً). Next: print texts from art 21 and continue.
 - localadmin COMPLETE: 159 entries (all available articles 1-146 plus 9 issuance articles; article 77 unavailable in source).
+- 2026-12-03 batch: techuniv(28)+rent1981(28) = 56 -> 073b54a
+- 2026-12-03 batch: organtransplant(28)+valuescourt(3)+cotton(26)+dangerousanimals(32) = 89 -> 3443c87
+- 2026-12-03 batch: guardianship(29)+agrarreform(41) = 70 -> 3122393 (__SH2 total 159)
+- NEXT: commercialagency(38), infectious(33), workerunions(83), courtfees(85), expertise(62), parliament(51), adminseizure(78)
+- 2026-12-03 batch: commercialagency(38)+infectious(31) = 69 -> 8c08b13 (__SH2 total 228)
+- NEXT: workerunions(83), courtfees(85), expertise(62), parliament(51), adminseizure(78), mortgage(56), gasmarket(56), youthorgs(53), uhi(72), waterresources(130), electricity(85), supply(64), syndicates, pharmacy(96), azhar(127), ngos(106), publictenders(99), sports(103), education(93), politicalrights(76), senate(60), rent1977(88), landregistry(66), shariafees(71), adminprosecution(50), environment(114)
+- 2026-12-03 batch: workerunions(79) -> 1daef86; courtfees(83) -> 68594fe; expertise(62) -> 2700a9d; parliament(51) -> 2506ee8 (__SH2 total 503, 107 laws)
+- NEXT: adminseizure(78), mortgage(56), gasmarket(56), youthorgs(53), uhi(72), waterresources(130), electricity(85), supply(64), syndicates, pharmacy, azhar, ngos, publictenders, sports, education, politicalrights, senate, rent1977, landregistry, shariafees, adminprosecution, environment
+
+## Run 2026-12-03 ~9:17-9:23
+- 56b72f6 adminseizure 78
+- 19945d1 mortgage 56 + gasmarket 56
+- d0141de youthorgs 53
+- d198138 uhi 72
+- __SH2 total = 818 entries (penal __SH 537 separate)
+NEXT: waterresources(130), electricity(85), supply(64), presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teacherssynd(85), pharmacy(96), azhar(127), ngos(106), publictenders(99), sports(103), education(93), politicalrights(76), senate(60), rent1977(88), landregistry(66), shariafees(71), adminprosecution(50), environment(114)
