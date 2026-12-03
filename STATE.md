@@ -173,3 +173,4 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - pass.html: page that turns a chosen password into its SHA-256 code, so the password itself is never sent anywhere.
 - sw.js cache bumped to legal-235038 so old cached index is replaced.
 - sufiorders: 66 of 66 articles.
+- Gate activated 2026-12-03 12:12 with the user's own password code (SHA-256 stored in GATE_HASH; password never stored).
