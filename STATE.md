@@ -73,3 +73,7 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 ## 2026-12-03 — childhoodcouncil (36), nbfimarkets (19), investmentfunds (36)
 - all rows; investmentfunds arts 21-24 use crime cards; rest d/k/x.
 - __SH2 13611 -> 13702.
+
+## 2026-12-03 — workersabroad (5), cashless (13), exportguarantee (18), ipauthority (19), egyptfund (20)
+- all rows; workersabroad "إصدار الثالثة" and cashless arts 7-8 use crime cards; rest d/k/x.
+- __SH2 13702 -> 13777.
