@@ -7,7 +7,13 @@ on:
     inputs:
       pages:
         description: "discover pages to walk (100 items each)"
-        default: "30"
+        default: "20"
+      maxitems:
+        description: "new issue pages to fetch this run"
+        default: "500"
+      decpdf:
+        description: "issue PDFs to read decree headings from this run"
+        default: "150"
 
 permissions:
   contents: write
@@ -19,11 +25,13 @@ concurrency:
 jobs:
   harvest:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Install poppler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Harvest gazette index
-        run: python3 gazette/fetch.py --pages ${{ github.event.inputs.pages || '30' }}
+        run: python3 gazette/fetch.py --pages ${{ github.event.inputs.pages || '20' }} --maxitems ${{ github.event.inputs.maxitems || '500' }} --decpdf ${{ github.event.inputs.decpdf || '150' }}
       - name: Commit index
         run: |
           git config user.name "gazette-bot"

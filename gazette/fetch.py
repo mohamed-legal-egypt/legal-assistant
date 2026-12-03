@@ -22,6 +22,9 @@ import re
 import sys
 import time
 import ssl
+import shutil
+import subprocess
+import tempfile
 import urllib.parse
 import urllib.request
 
@@ -31,6 +34,93 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.json")
 SLEEP = 1.2
 
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+BIDI = dict.fromkeys(map(ord, "\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"), None)
+
+
+def clean_line(s):
+    """Normalise one line of pdftotext output for Arabic matching."""
+    s = (s or "").translate(BIDI).replace("\u0640", "")
+    s = s.replace("\u06cc", "\u064a").replace("\u06a9", "\u0643")
+    s = s.translate(AR_DIGITS)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def junk_title(t):
+    """True for archive.org book scans that are not gazette issues."""
+    n = (t or "").replace("\u06cc", "\u064a").replace("\u06a9", "\u0643")
+    return ("\u0641\u062a\u0627\u0648\u0649" in n) or ("\u0627\u0644\u0645\u0647\u062f\u064a\u0629" in n)
+
+
+def pdf_text(url, maxpages=20):
+    """First pages of an issue PDF as text (public bitstream, no login)."""
+    if not url or not shutil.which("pdftotext"):
+        return ""
+    for i in range(2):
+        path = None
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            try:
+                raw = urllib.request.urlopen(req, timeout=120, context=CTX).read()
+            except Exception:
+                raw = urllib.request.urlopen(req, timeout=120, context=CTX_NOVERIFY).read()
+            if raw[:4] != b"%PDF":
+                return ""
+            with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
+                f.write(raw)
+                path = f.name
+            out = subprocess.run(
+                ["pdftotext", "-f", "1", "-l", str(maxpages), "-layout", path, "-"],
+                capture_output=True, timeout=180).stdout.decode("utf-8", "replace")
+            return out
+        except Exception as e:  # noqa
+            sys.stderr.write("PDFERR %s -> %s\n" % (url, e))
+            time.sleep(2)
+        finally:
+            if path and os.path.exists(path):
+                try:
+                    os.unlink(path)
+                except OSError:
+                    pass
+    return ""
+
+
+RE_DEC = re.compile(r"^\u0642\u0631\u0627\u0631\s+(.{0,60}?)\s*(?:\u0631\u0642\u0645|\u0631\u0642\u0645\u0627|\u0628\u0631\u0642\u0645)\s*([\d][\d\s,\u060c\u0648\-]{0,30}?)\s*\u0644\u0633\u0646\u0629\s*(\d{4})")
+RE_BODY = re.compile(r"^(\u0648\u0632\u0627\u0631\u0629|\u0645\u062d\u0627\u0641\u0638\u0629|\u0627\u0644\u0647\u064a\u0626\u0629|\u0647\u064a\u0626\u0629|\u062c\u0647\u0627\u0632|\u0645\u0635\u0644\u062d\u0629|\u0627\u0644\u0628\u0646\u0643|\u0627\u0644\u062c\u0627\u0645\u0639\u0629|\u0646\u0642\u0627\u0628\u0629|\u0623\u0643\u0627\u062f\u064a\u0645\u064a\u0629|\u0627\u0644\u0645\u062d\u0643\u0645\u0629|\u0627\u0644\u0646\u064a\u0627\u0628\u0629|\u0627\u0644\u0645\u0631\u0643\u0632|\u0645\u062f\u064a\u0631\u064a\u0629|\u0627\u0644\u0627\u062a\u062d\u0627\u062f)")
+
+
+def decisions_from_text(text):
+    """Decree headings from the issue PDF text: presidential, cabinet, ministerial."""
+    res = []
+    seen = set()
+    body = ""
+    for raw in (text or "").splitlines():
+        ln = clean_line(raw)
+        if not ln or len(ln) > 160:
+            continue
+        m = RE_DEC.match(ln)
+        if m:
+            head = m.group(1).strip()
+            nums = re.sub(r"\s+", "", m.group(2))
+            year = m.group(3)
+            cat = "ministerial"
+            name = body or head
+            if "\u0631\u0626\u064a\u0633 \u0627\u0644\u062c\u0645\u0647\u0648\u0631\u064a\u0629" in ln:
+                cat, name = "presidential", "\u0631\u0626\u064a\u0633 \u0627\u0644\u062c\u0645\u0647\u0648\u0631\u064a\u0629"
+            elif "\u0645\u062c\u0644\u0633 \u0627\u0644\u0648\u0632\u0631\u0627\u0621" in ln:
+                cat, name = "cabinet", "\u0631\u0626\u064a\u0633 \u0645\u062c\u0644\u0633 \u0627\u0644\u0648\u0632\u0631\u0627\u0621"
+            name = re.sub(r"\s+", " ", name).strip(" \u061f:\u060c.-")
+            if len(name) < 3:
+                name = "\u0642\u0631\u0627\u0631"
+            key = (cat, nums, year, name)
+            if key in seen:
+                continue
+            seen.add(key)
+            res.append({"body": name[:70], "numbers": nums, "year": year, "category": cat})
+            continue
+        if RE_BODY.match(ln) and "\u0631\u0642\u0645" not in ln and 3 < len(ln) < 90:
+            body = ln
+    return res[:80]
 
 
 CTX = ssl.create_default_context()
@@ -165,7 +255,7 @@ def ia_items():
         t = d.get("title") or ""
         if isinstance(t, list):
             t = t[0]
-        if "الوقائع المصرية" not in t or "فتاوى" in t:
+        if "الوقائع المصرية" not in t or junk_title(t):
             continue
         ident = d.get("identifier")
         if not ident:
@@ -188,7 +278,9 @@ def ia_items():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pages", type=int, default=30)
+    ap.add_argument("--pages", type=int, default=20)
+    ap.add_argument("--maxitems", type=int, default=400, help="new item pages to fetch per run")
+    ap.add_argument("--decpdf", type=int, default=120, help="issue PDFs to text-parse per run")
     ap.add_argument("--full", action="store_true")
     args = ap.parse_args()
 
@@ -204,6 +296,8 @@ def main():
         iid = "sis:" + handle.split("/")[-1]
         if iid in have and not args.full:
             continue
+        if added >= args.maxitems:
+            break
         det = item_details(handle)
         have[iid] = {
             "id": iid,
@@ -220,12 +314,37 @@ def main():
         added += 1
         time.sleep(SLEEP)
 
+    # decree headings from issue PDFs, newest first, capped per run
+    pdfdone = 0
+    for it in sorted(have.values(), key=lambda x: (x.get("date") or "", x["id"]), reverse=True):
+        if pdfdone >= args.decpdf:
+            break
+        if it.get("dp") or not it.get("pdf") or not it["id"].startswith("sis:"):
+            continue
+        txt = pdf_text(it["pdf"])
+        if not txt:
+            it["dp"] = -1
+            pdfdone += 1
+            continue
+        extra = decisions_from_text(txt)
+        have_dec = {(d.get("category"), d.get("numbers"), d.get("year"), d.get("body")) for d in (it.get("decisions") or [])}
+        merged = list(it.get("decisions") or [])
+        for d in extra:
+            k = (d["category"], d["numbers"], d["year"], d["body"])
+            if k not in have_dec:
+                have_dec.add(k)
+                merged.append(d)
+        it["decisions"] = merged
+        it["dp"] = 1
+        pdfdone += 1
+        time.sleep(0.3)
+
     for it in ia_items():
         if it["id"] not in have:
             have[it["id"]] = it
             added += 1
 
-    have = {k: v for k, v in have.items() if "فتاوى" not in (v.get("title") or "")}
+    have = {k: v for k, v in have.items() if not junk_title(v.get("title") or "")}
     issues = sorted(have.values(), key=lambda x: (x.get("date") or "", x["id"]), reverse=True)
     decs = []
     for it in issues:
@@ -248,6 +367,10 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
     dates = [i["date"] for i in issues if i.get("date")]
+    cats = {}
+    for d in decs:
+        cats[d.get("category")] = cats.get(d.get("category"), 0) + 1
+    print("cats=%s" % cats)
     print("issues=%d (before %d, added %d) decisions=%d range=%s..%s" %
           (len(issues), before, added, len(decs),
            min(dates) if dates else "-", max(dates) if dates else "-"))
