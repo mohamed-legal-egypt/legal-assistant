@@ -28,3 +28,4 @@
 - officersservice COMPLETE: 159 entries (all 159 available; arts 17, 79, 80 unavailable in source). Live HEAD after this push.
 - NEXT LAW: localadmin (159).
 - localadmin PARTIAL: 24 entries (arts 1-20 plus 4 مكرراً, 6 مكرراً, 6 مكرراً (1), 20 مكرراً). Next: print texts from art 21 and continue.
+- localadmin COMPLETE: 159 entries (all available articles 1-146 plus 9 issuance articles; article 77 unavailable in source).
