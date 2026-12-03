@@ -140,3 +140,6 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 
 ## 2026-12-03 11:41 - agricooperative (الجمعيات التعاونية الزراعية)
 - 91 sharh entries added (articles 1-85 + 9 issue provisions; 3 rows unavailable).
+
+## 2026-12-03 11:43 - statepropertyrent (تأجير أملاك الدولة الخاصة)
+- 91 sharh entries added (91 readable rows).
