@@ -33,7 +33,7 @@ IDX = os.path.join(HERE, "index.json")
 UA = "Mozilla/5.0 (compatible; legal-assistant-gazette-indexer/1.0; +https://mohamed-legal-egypt.github.io/legal-assistant/)"
 CTX = ssl._create_unverified_context()
 _lock = threading.Lock()
-SAVE = 15
+SAVE = 3
 
 
 def arabic_ratio(s):
@@ -61,7 +61,8 @@ def download(url, path):
 def ocr_pdf(path, pages, tmpdir):
     """OCR the first `pages` pages and return the joined text."""
     try:
-        subprocess.run(["pdftoppm", "-r", "200", "-f", "1", "-l", str(pages), "-png", path,
+        subprocess.run(["pdftoppm", "-r", "150", "-scale-to", "1600", "-gray",
+                        "-f", "1", "-l", str(pages), "-png", path,
                         os.path.join(tmpdir, "p")], capture_output=True, timeout=300)
     except Exception as e:  # noqa
         sys.stderr.write("PDFTOPPM %s\n" % e)
@@ -71,8 +72,11 @@ def ocr_pdf(path, pages, tmpdir):
         if not name.endswith(".png"):
             continue
         try:
-            r = subprocess.run(["tesseract", os.path.join(tmpdir, name), "stdout", "-l", "ara", "--psm", "6"],
-                               capture_output=True, timeout=180)
+            env = dict(os.environ)
+            env["OMP_THREAD_LIMIT"] = "1"
+            r = subprocess.run(["tesseract", os.path.join(tmpdir, name), "stdout", "-l", "ara",
+                                "--psm", "3", "-c", "preserve_interword_spaces=1"],
+                               capture_output=True, timeout=150, env=env)
             out.append(r.stdout.decode("utf-8", "replace"))
         except Exception as e:  # noqa
             sys.stderr.write("TESS %s\n" % e)
@@ -111,8 +115,8 @@ def clean_decrees(text, issue_year):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maxitems", type=int, default=40)
-    ap.add_argument("--pages", type=int, default=4)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--pages", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--until-year", type=int, default=2021)
     ap.add_argument("--budget", type=float, default=6000.0)
     args = ap.parse_args()
@@ -190,6 +194,7 @@ def main():
                 it["ocr"] = status
                 it["ocrp"] = args.pages
                 done[0] += 1
+                sys.stderr.write("  #%d status=%s +%d decs %.0fs\n" % (done[0], status, added[0], time.time() - t0))
                 if done[0] % SAVE == 0:
                     save()
                     sys.stderr.write("  ocr %d (+%d decrees) %.0fs\n" % (done[0], added[0], time.time() - t0))
