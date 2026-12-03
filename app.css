@@ -4,11 +4,12 @@ html,body,#root{margin:0;min-height:100%}body{font-family:system-ui,-apple-syste
 
 @font-face{font-family:Amiri;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/amiri-400.woff) format("woff")}
 @font-face{font-family:Amiri;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/amiri-700.woff) format("woff")}
-.la-full,.la-snip{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif}
+@font-face{font-family:"Noto Naskh";font-weight:400 700;font-style:normal;font-display:swap;src:url(fonts/noto-naskh.woff2) format("woff2")}
+.la-full,.la-snip{font-family:"Noto Naskh",Amiri,"Noto Naskh Arabic","Traditional Arabic",serif}
 .la-full{font-size:19px;line-height:2.1;padding:12px 14px;margin-top:8px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,209,102,.25)}
 .la-snip{font-size:17.5px;line-height:2}
 .la-card{border-radius:16px;border:1px solid rgba(255,209,102,.22);box-shadow:0 6px 22px rgba(0,0,0,.28)}
-.la-num{font-family:Amiri,serif;font-weight:700;font-size:20px;color:#ffd166}
+.la-num{font-family:"Noto Naskh",Amiri,serif;font-weight:700;font-size:20px;color:#ffd166}
 .la-sc{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-inline-start:4px solid #ffd166;font-size:16.5px;line-height:2}
 .la-sct{font-weight:700;font-size:15px;color:#ffd166;margin-bottom:4px;font-family:system-ui,-apple-system,sans-serif}
 .la-sci{margin-inline-end:6px}
@@ -18,10 +19,10 @@ html,body,#root{margin:0;min-height:100%}body{font-family:system-ui,-apple-syste
 .la-b-sh{background:rgba(124,240,165,.14);color:#7cf0a5;border:1px solid rgba(124,240,165,.45)}
 
 @font-face{font-family:Paren;src:local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("DejaVu Sans"),local("Liberation Sans");unicode-range:U+0028-0029,U+005B,U+005D}
-html,body,#root,button,input,textarea,select{font-family:Paren,Amiri,"Noto Naskh Arabic","Traditional Arabic",system-ui,-apple-system,serif}
+html,body,#root,button,input,textarea,select{font-family:Paren,"Noto Naskh",Amiri,"Noto Naskh Arabic","Traditional Arabic",system-ui,-apple-system,serif}
 body{font-size:17px}
 .la-sct,.la-badge,button{font-weight:700}
-.la-full,.la-snip{font-family:Paren,Amiri,serif}
+.la-full,.la-snip{font-family:Paren,"Noto Naskh",Amiri,serif}
 .la-note{font-size:14.5px!important}.la-badge{font-size:13.5px}.la-foot,.la-date{font-size:14px}
 /* +1px on all text sizes per user request */
 .la-full{font-size:20px}
