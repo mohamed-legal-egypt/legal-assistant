@@ -102,3 +102,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - Article 110 (penalties for false statements) written as a crime card set; the rest use d/k/x (pension law).
 - All 131 source texts readable (art 47 is a one-line rule; arts 39 and 121 carry small unreadable markers but the substance is legible).
 - `__SH2` store: 14,265 -> 14,396 entries. Coverage now 190 laws / 15,394 articles.
+
+## 2026-12-03 — actorsynd (108 articles)
+- Law `actorsynd` (نقابات واتحاد نقابات المهن التمثيلية والسينمائية والموسيقية 35/1978): 108 readable articles have sharh; 12 rows are placeholders ("هذه المادة غير متاحة في المصدر...") in the app's own source, so they were skipped, not invented.
+- Article 5 مكرر (unlicensed practice) written as a crime card set; the rest d/k/x.
+- `__SH2` store: 14,396 -> 14,504 entries.
