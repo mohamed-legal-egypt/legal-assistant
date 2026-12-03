@@ -57,3 +57,12 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - 51ad332 presssynd 121
 - 384ec8f engineerssynd 104 + doctorssynd 80
 - NEXT: pharmasynd (80) + teacherssynd (85) merged and committed this cycle
+
+## 2026-12-03 push 2ccb184 — shariafees (قانون الرسوم أمام المحاكم الشرعية 91/1944)
+- 71/71 articles, d/k/x only (fees/procedure law), keys `shariafees:<num>` including "55 مكررا", "55 مكررا « 1 »", "55 مكررا « 2 »".
+- __SH2 13359 -> 13430.
+
+## 2026-12-03 push 1ddcdbc — environment (قانون البيئة 4/1994)
+- 114/114 articles. Arts 1-83 etc procedural d/k/x; penalty articles 54,72,84,84 مكرر,84 مكرر (1),85,86,86 مكرر,87,88,89,90,91,92,93,94,94 مكرر,95 use crime cards (s/m/o/r/n arrays + p).
+- __SH2 13430 -> 13544.
+- NEXT: laws with no sharh at all (see remaining list).
