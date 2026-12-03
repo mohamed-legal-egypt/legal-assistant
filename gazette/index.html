@@ -7,26 +7,26 @@
 <style>
 :root{--bg:#fbf9f4;--ink:#1e2430;--mut:#6b7280;--line:#e4ddcf;--gold:#9a7b2f;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
-header{padding:18px 16px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--bg))}
-h1{margin:0 0 4px;font-size:20px}
-.sub{color:var(--mut);font-size:13px}
-.wrap{max-width:900px;margin:0 auto;padding:12px 14px 60px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.tab{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:14px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
+header{position:sticky;top:0;z-index:5;padding:14px 16px 8px;border-bottom:1px solid var(--line);background:#fff}
+h1{margin:0 0 4px;font-size:18px}
+.sub{color:var(--mut);font-size:12px}
+.wrap{max-width:900px;margin:0 auto;padding:10px 14px 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:14px;min-height:38px}
 .tab.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 input[type=search]{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
 .stat{color:var(--mut);font-size:13px;margin:10px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;content-visibility:auto;contain-intrinsic-size:auto 130px}
 .card h3{margin:0 0 6px;font-size:16px}
 .meta{color:var(--mut);font-size:13px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-a.btn{font-size:13px;text-decoration:none;border:1px solid var(--gold);color:var(--gold);padding:5px 11px;border-radius:9px}
+a.btn{font-size:13px;text-decoration:none;border:1px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:9px}
 a.btn.solid{background:var(--gold);color:#fff}
-.thumb{max-width:90px;border-radius:8px;border:1px solid var(--line)}
 .dec{border-right:3px solid var(--gold);padding-right:10px;margin:8px 0}
 .tag{font-size:11px;background:#f1ece0;color:var(--gold);padding:2px 8px;border-radius:999px;margin-inline-start:6px}
 .empty{color:var(--mut);text-align:center;padding:40px 0}
+.more{display:block;width:100%;margin:16px 0 8px;padding:14px;border:1px solid var(--gold);border-radius:14px;background:#fff;color:var(--gold);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </style>
 </head>
@@ -50,10 +50,12 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <footer>الفهرس يعرض رقم العدد أو القرار والتاريخ والجهة ورابط المصدر والـPDF. النص الكامل متاح من المصدر الرسمي.</footer>
 <script>
 const CAT={presidential:"قرار رئيس الجمهورية",cabinet:"قرار مجلس الوزراء",ministerial:"قرار وزاري"};
-let DATA={issues:[],decisions:[]},TAB="all",Q="";
+const PAGE=30;
+let DATA={issues:[],decisions:[]},TAB="all",Q="",ROWS=[],SHOWN=0;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>{if(!d)return"";const p=d.split("-");return p.length===3?`${+p[2]}/${+p[1]}/${p[0]}`:d;};
+
 fetch("index.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   DATA=j;render();
 }).catch(()=>{$("#stat").textContent="تعذر تحميل الفهرس.";});
@@ -64,8 +66,7 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 });
 $("#q").oninput=e=>{Q=e.target.value.trim();render();};
 
-function render(){
-  const list=$("#list");list.innerHTML="";
+function compute(){
   const q=Q.toLowerCase();
   let rows=[];
   if(TAB==="all"||TAB==="issue"){
@@ -78,29 +79,52 @@ function render(){
     rows=rows.concat(ds.map(d=>({kind:"dec",o:d})));
   }
   if(TAB==="all")rows.sort((a,b)=>((b.o.date||"")+"").localeCompare((a.o.date||"")+""));
-  $("#stat").textContent=`${rows.length} نتيجة · آخر تحديث: ${DATA.updated?DATA.updated.replace("T"," ").replace("Z",""):"-"} · أعداد مفهرسة: ${DATA.issues.length} · قرارات: ${DATA.decisions.length}`;
-  if(!rows.length){list.innerHTML='<div class="empty">لا نتائج.</div>';return;}
+  ROWS=rows;
+}
+
+function card(kind,o){
+  const d=document.createElement("div");d.className="card";
+  if(kind==="issue"){
+    d.innerHTML=`<h3>${esc(o.title)}</h3>
+    <div class="meta">${fmt(o.date)} · ${esc(o.source||"")}</div>
+    <div class="row">
+      <a class="btn solid" href="${esc(o.url)}" target="_blank" rel="noopener">صفحة العدد</a>
+      ${o.pdf?`<a class="btn" href="${esc(o.pdf)}" target="_blank" rel="noopener">ملف PDF</a>`:""}
+    </div>`;
+  }else{
+    d.innerHTML=`<div class="dec"><h3>${esc(o.body)} <span class="tag">${esc(CAT[o.category]||"قرار")}</span></h3>
+    <div class="meta">رقم ${esc(o.numbers)} لسنة ${esc(o.year)} · ${fmt(o.date)}</div>
+    <div class="row">
+      <a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">العدد في المصدر</a>
+      ${o.pdf?`<a class="btn" href="${esc(o.pdf)}" target="_blank" rel="noopener">PDF</a>`:""}
+    </div></div>`;
+  }
+  return d;
+}
+
+function paint(){
+  const list=$("#list");
+  list.innerHTML="";
   const frag=document.createDocumentFragment();
-  rows.slice(0,600).forEach(({kind,o})=>{
-    const d=document.createElement("div");d.className="card";
-    if(kind==="issue"){
-      d.innerHTML=`<h3>${esc(o.title)}</h3>
-      <div class="meta">${fmt(o.date)} · ${esc(o.source||"")}</div>
-      <div class="row">
-        <a class="btn solid" href="${esc(o.url)}" target="_blank" rel="noopener">صفحة العدد</a>
-        ${o.pdf?`<a class="btn" href="${esc(o.pdf)}" target="_blank" rel="noopener">ملف PDF</a>`:""}
-      </div>`;
-    }else{
-      d.innerHTML=`<div class="dec"><h3>${esc(o.body)} <span class="tag">${esc(CAT[o.category]||"قرار")}</span></h3>
-      <div class="meta">رقم ${esc(o.numbers)} لسنة ${esc(o.year)} · ${fmt(o.date)}</div>
-      <div class="row">
-        <a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">العدد في المصدر</a>
-        ${o.pdf?`<a class="btn" href="${esc(o.pdf)}" target="_blank" rel="noopener">PDF</a>`:""}
-      </div></div>`;
-    }
-    frag.appendChild(d);
-  });
+  ROWS.slice(0,SHOWN).forEach(({kind,o})=>frag.appendChild(card(kind,o)));
   list.appendChild(frag);
+  if(SHOWN<ROWS.length){
+    const b=document.createElement("button");
+    b.className="more";
+    b.textContent=`عرض المزيد (${ROWS.length-SHOWN} متبقي)`;
+    b.onclick=()=>{SHOWN=Math.min(SHOWN+PAGE,ROWS.length);paint();};
+    list.appendChild(b);
+  }
+}
+
+function render(){
+  compute();
+  SHOWN=Math.min(PAGE,ROWS.length);
+  const upd=DATA.updated?DATA.updated.replace("T"," ").replace("Z",""):"-";
+  $("#stat").textContent=`${ROWS.length} نتيجة · آخر تحديث: ${upd} · أعداد مفهرسة: ${DATA.issues.length} · قرارات: ${DATA.decisions.length}`;
+  if(!ROWS.length){$("#list").innerHTML='<div class="empty">لا نتائج.</div>';return;}
+  paint();
+  window.scrollTo(0,0);
 }
 </script>
 </body>

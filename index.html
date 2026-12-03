@@ -41,22 +41,33 @@
   /* ---- قسم الجريدة الرسمية والقرارات: تاب حقيقى داخل شريط تابات التطبيق ---- */
   function gzOpen(){
     var o = document.getElementById("gz-ov");
-    if (o) { o.style.display = "block"; return; }
+    if (o) { o.style.display = "flex"; return; }
     o = document.createElement("div");
     o.id = "gz-ov";
-    o.style.cssText = "position:fixed;inset:0;z-index:100000;background:#071a3f;display:block";
+    o.style.cssText = "position:fixed;inset:0;z-index:100000;background:#071a3f;display:flex;flex-direction:column";
     var bar = document.createElement("div");
-    bar.style.cssText = "display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0d2550;color:#fff;font:600 14px system-ui,Tahoma,sans-serif";
+    bar.style.cssText = "flex:0 0 auto;display:flex;align-items:center;gap:10px;background:#0d2550;color:#fff;font:600 14px system-ui,Tahoma,sans-serif;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px));box-shadow:0 2px 10px rgba(0,0,0,.35);position:relative;z-index:3";
     var t = document.createElement("span"); t.textContent = "الجريدة الرسمية والقرارات"; t.style.flex = "1";
     var x = document.createElement("button");
-    x.textContent = "رجوع"; x.style.cssText = "border:0;border-radius:10px;padding:8px 14px;background:#2f6fed;color:#fff;font:600 13px system-ui";
-    x.onclick = function(){ o.style.display = "none"; };
+    x.textContent = "رجوع";
+    x.style.cssText = "border:0;border-radius:10px;min-width:76px;min-height:42px;padding:10px 16px;background:#2f6fed;color:#fff;font:700 14px system-ui,Tahoma,sans-serif;cursor:pointer";
+    x.onclick = function(){ gzClose(); };
     bar.appendChild(t); bar.appendChild(x);
     var fr = document.createElement("iframe");
-    fr.src = "gazette/"; fr.style.cssText = "width:100%;height:calc(100% - 48px);border:0;display:block;background:#fbf9f4";
+    fr.src = "gazette/"; fr.style.cssText = "flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#fbf9f4";
     fr.title = "الجريدة الرسمية";
     o.appendChild(bar); o.appendChild(fr); document.body.appendChild(o);
+    try { history.pushState({gz:1}, ""); } catch(e){}
   }
+  function gzClose(){
+    var o = document.getElementById("gz-ov");
+    if (o) o.style.display = "none";
+    try { if (history.state && history.state.gz) history.back(); } catch(e){}
+  }
+  window.addEventListener("popstate", function(){
+    var o = document.getElementById("gz-ov");
+    if (o && o.style.display !== "none") o.style.display = "none";
+  });
   function gzLabel(el){
     var t = (el.textContent || "").replace(/[^\u0621-\u064A]/g, "");
     return t;
@@ -83,7 +94,7 @@
       }
       if (!done) c.textContent = "الجريدة";
       c.style.cursor = "pointer";
-      c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); gzOpen(); };
+      c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); var go = document.getElementById("gz-ov"); if (go && go.style.display !== "none") { gzClose(); } else { gzOpen(); } };
       el.parentNode.insertBefore(c, el.nextSibling);
       var chip = document.getElementById("gz-chip");
       if (chip) chip.style.display = "none";
