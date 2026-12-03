@@ -162,3 +162,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 ## 2026-12-03 12:02 - batch: tourismchambers, centraldepository, fineartistssynd
 - tourismchambers 76 (all readable), centraldepository 72 of 74 (34, 40 unavailable), fineartistssynd 74 (all readable).
 - Total +222 entries.
+
+## 2026-12-03 12:05 - batch: publicbusiness, admincontrol, l209_1994 (physical therapy syndicate)
+- publicbusiness 69 of 73 (22, 26, 29, 44 unavailable)
+- admincontrol 67 of 70 (20, 48, 65 unavailable; 37, 54, 57, 60, 61, 70 partially unreadable - noted in entries)
+- l209_1994 69 of 69
