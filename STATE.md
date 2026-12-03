@@ -133,3 +133,7 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - 100 sharh entries added (articles 1-101; article 100 is unavailable in source).
 - Law fully covered: 100 of 101 registry articles.
 - Count correction (this run): coverage is 196 of 300 laws, 16,086 of 19,866 articles (81%). Earlier "missing" list was wrong because it read sharh_batch_all.json only; big laws civil/crimproc/commercial/crimproc2025/civproc/maritime/penal are all live.
+
+## 2026-12-03 11:39 - agrisynd (نقابة المهن الزراعية)
+- 93 sharh entries added (articles 1-95; articles 5, 75, 93 unavailable in source).
+- Remaining laws: 102. Articles remaining: ~3,587.
