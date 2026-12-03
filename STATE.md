@@ -24,3 +24,4 @@
 - socialinsurance (177) COMPLETE: 177 entries incl 6 crime cards (164-169).
 - agriculture (167) COMPLETE: 167 entries incl 27 crime cards. Live commits: 1e10ff7 (socialins1975 194), 41a69c1 (socialinsurance 177).
 - NEXT LAW: officersservice (159) then localadmin (159).
+- officersservice PARTIAL: 60 entries (arts 1-60, art 17 unavailable in source). Continue from art 61.
