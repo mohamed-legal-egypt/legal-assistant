@@ -107,3 +107,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - Law `actorsynd` (نقابات واتحاد نقابات المهن التمثيلية والسينمائية والموسيقية 35/1978): 108 readable articles have sharh; 12 rows are placeholders ("هذه المادة غير متاحة في المصدر...") in the app's own source, so they were skipped, not invented.
 - Article 5 مكرر (unlicensed practice) written as a crime card set; the rest d/k/x.
 - `__SH2` store: 14,396 -> 14,504 entries.
+
+## 2026-12-03 — appliedartssynd (114 articles)
+- Law `appliedartssynd` (نقابة المهن الفنية التطبيقية 67/1974): all 114 readable articles have sharh (1 placeholder row skipped). No crime cards: arts 104 and 105 and إصدار 99 carry fines but the law is a syndicate law, so d/k/x used.
+- DATA ISSUE: rows numbered `إصدار 99..104 من مواد الإصدار` in this law's list are the issue provisions of the Engineers' Syndicate law (66/1974), not this law. Sharh written from the text as it appears; flagged to parent.
+- `__SH2` store: 14,504 -> 14,618 entries.
