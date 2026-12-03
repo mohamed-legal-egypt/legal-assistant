@@ -174,3 +174,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - sw.js cache bumped to legal-235038 so old cached index is replaced.
 - sufiorders: 66 of 66 articles.
 - Gate activated 2026-12-03 12:12 with the user's own password code (SHA-256 stored in GATE_HASH; password never stored).
+
+## b35 — l71_2009 (قانون رعاية المريض النفسي 71/2009) — 66 مادة
+- كل المواد مقروءة، لا يوجد «غير متاح».
+- مواد الجرائم 44–50 بالكروت (فاعل/مادي/محل/نتيجة/معنوي) مع h:1 وp؛ المادة 44 مادة تمهيدية للإحالة.
+- ملاحظة بيانات: مواد الإصدار 35 مكرراً (4) و(5) غير موجودة في المصدر، فلم تُشرح.
