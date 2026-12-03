@@ -176,7 +176,7 @@ def ia_items():
             "source": "archive.org",
             "kind": "issue",
             "title": t,
-            "date": det.get("date") or date,
+            "date": date,
             "url": "https://archive.org/details/" + ident,
             "pdf": "https://archive.org/download/%s/%s.pdf" % (ident, ident),
             "images": [],
