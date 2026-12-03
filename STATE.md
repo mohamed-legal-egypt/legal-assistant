@@ -143,3 +143,6 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 
 ## 2026-12-03 11:43 - statepropertyrent (تأجير أملاك الدولة الخاصة)
 - 91 sharh entries added (91 readable rows).
+
+## 2026-12-03 11:44 - l111_1980 (ضريبة الدمغة)
+- 60 sharh entries added (60 readable of 105; 45 rows unavailable in source).
