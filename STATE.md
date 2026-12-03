@@ -83,3 +83,7 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - second group: waqf, researchers, policewelfare, landimprovement, l100_1987
 - cards used for waqf 5, landimprovement "إصدار الثالثة" and "إصدار السادسة"; l100_1987 amounts flagged غير مؤكد (source unreadable).
 - __SH2 13777 -> 13862.
+
+## 2026-12-03 — 15 laws (99 articles)
+- l212_1980, l3_1999, l83_2000, l147_1984, l216_2017 (drone law, cards on issue art 3), l29_1992, l3_1997, l5_1996, l208_1994, l4_1990 (cards on issue art 4), l5_1991, l18_1998, l204_1994, l7_1991, natsec.
+- __SH2 13862 -> 13961.
