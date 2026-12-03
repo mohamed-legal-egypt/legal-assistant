@@ -120,6 +120,23 @@
     if (chip) chip.style.display = "none";
     return true;
   }
+  /* ---- بعد الضغط على «تصفح» تظهر مواد القانون أسفل القائمة: ننزل إليها تلقائياً ---- */
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!b) return;
+    if ((b.textContent || "").replace(/\s+/g, " ").trim() !== "تصفح") return;
+    var before = document.querySelectorAll(".la-num").length;
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      var nums = document.querySelectorAll(".la-num");
+      if (nums.length > before){
+        clearInterval(iv);
+        var el = nums[before].closest(".la-card") || nums[before];
+        try { el.scrollIntoView({block: "start"}); } catch(e){}
+      } else if (tries > 40) clearInterval(iv);
+    }, 120);
+  }, true);
   var gzTries = 0;
   var gzTimer = setInterval(function(){
     gzTries++;
