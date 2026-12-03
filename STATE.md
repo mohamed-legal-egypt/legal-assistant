@@ -137,3 +137,6 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 ## 2026-12-03 11:39 - agrisynd (نقابة المهن الزراعية)
 - 93 sharh entries added (articles 1-95; articles 5, 75, 93 unavailable in source).
 - Remaining laws: 102. Articles remaining: ~3,587.
+
+## 2026-12-03 11:41 - agricooperative (الجمعيات التعاونية الزراعية)
+- 91 sharh entries added (articles 1-85 + 9 issue provisions; 3 rows unavailable).
