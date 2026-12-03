@@ -15,6 +15,7 @@ Usage: python3 gazette/fetch.py [--pages N] [--full]
   --full      re-fetch item pages for items already indexed (default: only new)
 """
 import argparse
+import concurrent.futures as cf
 import html
 import json
 import os
@@ -227,6 +228,53 @@ def discover_pages(pages, query="\u0627\u0644\u0648\u0642\u0627\u0626\u0639 \u06
         time.sleep(SLEEP)
 
 
+def harvest_series(have, pages, query, source_name, maxitems, workers, full=False, title_ok=None):
+    """Walk the discover listing and fetch new item pages in parallel."""
+    todo = []
+    for handle, title, date in discover_pages(pages, query):
+        if title_ok and not title_ok(title):
+            continue
+        iid = "sis:" + handle.split("/")[-1]
+        if iid in have and not full:
+            continue
+        todo.append((handle, title, date, iid))
+        if len(todo) >= maxitems:
+            break
+    if not todo:
+        return 0
+    sys.stderr.write("%s: fetching %d new items with %d workers\n" % (source_name, len(todo), workers))
+
+    def one(t):
+        handle, title, date, iid = t
+        try:
+            det = item_details(handle)
+        except Exception as e:  # noqa
+            sys.stderr.write("ITEMERR %s -> %s\n" % (handle, e))
+            det = {"pdf": "", "summary": "", "images": [], "date": ""}
+        time.sleep(0.15)
+        return {
+            "id": iid,
+            "source": source_name,
+            "kind": "issue",
+            "title": title,
+            "date": det.get("date") or date,
+            "url": BASE + "/handle/" + handle,
+            "pdf": det["pdf"],
+            "images": det["images"],
+            "summary": det["summary"],
+            "decisions": decisions_from_summary(det["summary"]),
+        }
+
+    added = 0
+    with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        for ent in ex.map(one, todo):
+            have[ent["id"]] = ent
+            added += 1
+            if added % 100 == 0:
+                sys.stderr.write("  ... %d fetched\n" % added)
+    return added
+
+
 def item_details(handle):
     """PDF bitstream + abstract summary + cover image from a public item page."""
     page = get(BASE + "/handle/" + handle)
@@ -325,6 +373,7 @@ def main():
     ap.add_argument("--decpdf", type=int, default=120, help="issue PDFs to text-parse per run")
     ap.add_argument("--ogpages", type=int, default=25, help="discover pages for the Official Gazette (OG) series")
     ap.add_argument("--ogitems", type=int, default=200, help="new OG items to index per run")
+    ap.add_argument("--workers", type=int, default=4, help="parallel item-page fetchers")
     ap.add_argument("--full", action="store_true")
     args = ap.parse_args()
 
@@ -336,55 +385,16 @@ def main():
     before = len(have)
     added = 0
 
-    for handle, title, date in discover_pages(args.pages):
-        iid = "sis:" + handle.split("/")[-1]
-        if iid in have and not args.full:
-            continue
-        if added >= args.maxitems:
-            break
-        det = item_details(handle)
-        have[iid] = {
-            "id": iid,
-            "source": "هيئة الاستعلامات",
-            "kind": "issue",
-            "title": title,
-            "date": det.get("date") or date,
-            "url": BASE + "/handle/" + handle,
-            "pdf": det["pdf"],
-            "images": det["images"],
-            "summary": det["summary"],
-            "decisions": decisions_from_summary(det["summary"]),
-        }
-        added += 1
-        time.sleep(SLEEP)
+    added += harvest_series(have, args.pages, "\u0627\u0644\u0648\u0642\u0627\u0626\u0639 \u0627\u0644\u0645\u0635\u0631\u064a\u0629",
+                            "\u0647\u064a\u0626\u0629 \u0627\u0644\u0627\u0633\u062a\u0639\u0644\u0627\u0645\u0627\u062a",
+                            args.maxitems, args.workers, args.full)
 
     # Official Gazette (\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629) series: the issues that carry presidential and cabinet decrees
-    RE_OG = re.compile(r"\u0627\u0644\u062c\u0631\u064a\u062f\u0629\s+\u0627\u0644\u0631\u0633\u0645\u064a\u0629\s*(?:\(?\s*)?(?:\u0627\u0644)?\u0639\u062f\u062f")
-    og_added = 0
-    for handle, title, date in discover_pages(args.ogpages, "\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629"):
-        if not RE_OG.search(title):
-            continue
-        iid = "sis:" + handle.split("/")[-1]
-        if iid in have and not args.full:
-            continue
-        if og_added >= args.ogitems:
-            break
-        det = item_details(handle)
-        have[iid] = {
-            "id": iid,
-            "source": "\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629",
-            "kind": "issue",
-            "title": title,
-            "date": det.get("date") or date,
-            "url": BASE + "/handle/" + handle,
-            "pdf": det["pdf"],
-            "images": det["images"],
-            "summary": det["summary"],
-            "decisions": decisions_from_summary(det["summary"]),
-        }
-        og_added += 1
-        added += 1
-        time.sleep(SLEEP)
+    RE_OG = re.compile(r"\u0627\u0644\u062c\u0631\u064a\u062f\u0629\s+\u0627\u0644\u0631\u0633\u0645\u064a\u0629")
+    og_added = harvest_series(have, args.ogpages, "\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629",
+                              "\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629",
+                              args.ogitems, args.workers, args.full, title_ok=lambda t: bool(RE_OG.search(t)))
+    added += og_added
     sys.stderr.write("og added %d\n" % og_added)
 
     # decree headings from issue PDFs, newest first, capped per run
