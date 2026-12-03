@@ -146,3 +146,6 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 
 ## 2026-12-03 11:44 - l111_1980 (ضريبة الدمغة)
 - 60 sharh entries added (60 readable of 105; 45 rows unavailable in source).
+
+## 2026-12-03 11:47 - l45_1982 (السلك الدبلوماسي والقنصلي)
+- 102 sharh entries added (102 readable of 104).
