@@ -155,3 +155,6 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 
 ## 2026-12-03 11:50 - leasingfactoring (التأجير التمويلي والتخصيم)
 - 88 sharh entries added (all 88 rows readable).
+
+## 2026-12-03 11:56 - publicsector (هيئات القطاع العام وشركاته)
+- 64 sharh entries added (64 readable of 81).
