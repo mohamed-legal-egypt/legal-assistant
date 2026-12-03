@@ -179,8 +179,44 @@ function __SUGDOMOF(T){
 }
 function __SUGK(x){return __SUGN(x).split(" ").map(function(w){return (w.indexOf("ال")===0&&w.length>4)?w.slice(2):w}).join(" ")}
 function __SUGS(w){w=(w||"").replace(/^(وال|بال|كال|فال|لل|ال)/,"").replace(/^(و|ب|ل|ف|ك)/,"").replace(/(ات|ون|ين|ها|هم|هن|يه|ه)$/,"");return w.length>=3?w:null}
+var __SUGCORE={penal:1,drugs:1,arms:1,itcrimes:1,trafficking:1,laundering:1,terror:1,antiquities:1,customs:1,environment:1,child:1,supply:1,foodcontrol:1,consumer:1,tradeprotection:1,cashless:1,illicitgain:1,waterresources:1,agrarreform:1,civil:1,civproc:1,evidence:1,commercial:1,companies:1,labor:1,labor2025:1,ps1920:1,ps1929:1,psproc:1,rent1977:1,eviction2022:1,inctax:1,taxproc:1,vat:1,civilservice:1,statecouncil:1,const:1,crimproc:1,crimproc2025:1,inheritance:1,wills:1,bankruptcy:1,ip:1,traffic:1,socialinsurance:1,l14_2018:1};
+var __SUGOBS={militaryjustice:1,prisons:1,militaryservice:1,police:1,privateuniv:1,universities:1,education:1,senate:1,parliament:1,ngos:1,registrynewcities:1,courtfees:1,maritime:1,aviation:1,centralbank:1,capitalmarket:1,investment:1,investmentfunds:1,insurancecompanies:1,arbitration:1,commregistry:1,jobconditions:1,workerunions:1,workeremergency:1,socialins1975:1,l45_1982:1,l48_1982:1,publicsector:1,familycourts:1,childhoodcouncil:1,admincontrol:1,adminorg:1,adminseizure:1,localadmin:1,publicbusiness:1,publictenders:1,government:1,officersservice:1,adminprosecution:1,l24_2023:1,l1_2019:1,privateinstitutes:1,l196_2008:1,l187_2023:1,l208_1994:1};
+function __SUGPRI(law){if(__SUGCORE[law])return 1;if(__SUGOBS[law])return .35;return .7}
+var __SUGGATE={
+ itcrimes:[.3,["انترنت","موقع","حساب","بيانات","اختراق","فيسبوك","واتساب","بريد","الكتروني","هاتف","شبكه","تطبيق","رقمي"]],
+ terror:[.25,["ارهاب","تفجير","عبوه","جماعه","ارهابي","مسلح"]],
+ militaryjustice:[.2,[]],prisons:[.25,[]],militaryservice:[.25,[]],
+ labor2025:[.3,["عامل","عمل","اجر","فصل","صاحب العمل","تامين","مكافاه","ساعات","وظيفه"]],
+ labor:[.3,["عامل","عمل","اجر","فصل","صاحب العمل","تامين","مكافاه","ساعات","وظيفه"]],
+ socialinsurance:[.35,["تامين","معاش","اشتراك","اصابه عمل"]],socialins1975:[.35,["تامين","معاش","اشتراك"]],
+ rent1977:[.4,["ايجار","مستاجر","موجر","اخلاء","عين مؤجره","قيمه ايجاريه"]],eviction2022:[.4,["ايجار","مستاجر","موجر","اخلاء"]],
+ foodcontrol:[.35,["غذاء","لحم","اغذيه","استهلاك","مغشوش","صلاحيه"]],supply:[.4,["سلعه","مغشوش","غش","اسعار","احتكار"]],
+ antiquities:[.25,["اثار","اثريه","تنقيب","مومياء","قطعه اثريه"]],agrarreform:[.35,["اصلاح زراعي","ارض","زراع","حيازه","فلاح"]],
+ trafficking:[.3,["اتجار بالبشر","استغلال","دعاره","ايواء","فتيات"]],environment:[.4,["تلوث","مخلفات","بيئه","مياه","نهر","ترعه"]],
+ waterresources:[.4,["تلوث","مخلفات","مياه","نهر","ترعه","ري"]],customs:[.4,["جمرك","تهريب","بضائع","شحنه","ممنوعه"]],
+ inctax:[.35,["ضريب","ممول","مصلحه الضرائب","اقرار ضريبي"]],taxproc:[.35,["ضريب","ممول","مصلحه الضرائب"]],vat:[.35,["ضريب","قيمه مضافه","ممول"]],
+ statecouncil:[.4,["قرار ادار","جهه اداريه","الغاء قرار","طعن"]],civilservice:[.4,["موظف","تعيين","ترقيه","تاديب","خصم","نقل","وظيفه عامه"]],
+ adminprosecution:[.4,["قرار ادار","تاديب","جهه اداريه"]],officersservice:[.35,["ضابط","شرطه","ترقيه","احاله"]],
+ drugs:[.25,["مخدر","حشيش","هيروين","كوكايين","استروكس","تعاطي","جوهري","اقراص","اتجار","ترامادول"]],
+ arms:[.25,["سلاح","ذخيره","طبنجه","بندقيه","خرطوش","رصاص","قذيفه"]],laundering:[.25,["غسل","تبييض","متحصلات"]],
+ bankruptcy:[.3,["افلاس","تصفيه","شهر الافلاس","اعاده هيكله"]],companies:[.35,["شركه","شركاء","مساهم","سجل تجاري","تاسيس"]],
+ commercial:[.45,["تاجر","بضاعه","شيك","علامه","سجل تجاري","وكاله","توريد","عقد تجاري"]],
+ ps1920:[.25,["زواج","طلاق","نفقه","حضانه","ميراث","نسب","وصايه","مهر","عده","خلع","رؤيه","زوجه","زوج"]],
+ ps1929:[.3,["زواج","طلاق","نفقه","حضانه","نسب","مهر","خلع","زوجه","زوج"]],psproc:[.3,["نفقه","حضانه","طلاق","رؤيه","نسب"]],
+ inheritance:[.25,["ميراث","ترکه","ورث","وصيه","عصبه","فرض"]],wills:[.3,["وصيه","وصايا","ميراث","ترکه"]],
+ civil:[.5,["تعويض","عقد","التزام","فسخ","دين","رهن","عيب","اضرار","بيع","ايجار","مسئوليه"]],
+ crimproc:[.3,["تحقيق","نيابه","استئناف","طعن","محاكمه","حبس احتياطي","معارضه"]],crimproc2025:[.3,["تحقيق","نيابه","استئناف","طعن","محاكمه"]],
+ evidence:[.35,["دليل","شهاده","اثبات","قرينه"]],const:[.3,["دستور","حقوق","حريات","مجلس النواب"]],
+ statepropertyrent:[.35,["ارض","عقار","مملوكه للدوله","تعدي"]]};
+function __SUGGM(law,T){var g=__SUGGATE[law];if(!g)return 1;if(!g[1].length)return g[0];for(var i=0;i<g[1].length;i++){if(T.indexOf(g[1][i])>=0)return 1}return g[0]}
+var __SUGOFF=["تهديد","رشوه","ارتشاء","سب","قذف","تشهير","ضرب","جرح","قتل","طعن","سرق","سرقه","نصب","احتيال","تزوير","اختلاس","تبديد","خيانه امانه","استول","اتلاف","حريق","اخفاء","خطف","احتجاز","قيد حريته","سلاح","ذخيره","مخدر","حشيش","هيروين","تعاطي","اتجار","بطاق","بيانات","اختراق","صور خاصه","غسل","تبييض","تهريب","جمرك","تلوث","مخلفات","اثار","تنقيب","دعاره","تسول","غش","مغشوش","علامه","تقليد","مقلد","انتحال","انتحل","مسكن","عنوه","دخول","نفقه","حضانه","رويه","طلاق","خلع","ميراث","تركه","نسب","اجر","فصل","مكافاه","ايجار","اخلاء","ضريبه","تهرب","ترخيص","قرار ادار","خصم","شريك","بضاعه","افلاس","شيك","عيب خفي","فسخ","تعويض","دين","رهن"];
+var __SUGOCRIM=["تهديد","رشوه","ارتشاء","سب","قذف","تشهير","ضرب","جرح","قتل","طعن","سرق","سرقه","نصب","احتيال","تزوير","اختلاس","تبديد","خيانه امانه","استول","اتلاف","حريق","اخفاء","خطف","احتجاز","قيد حريته","سلاح","ذخيره","مخدر","حشيش","هيروين","تعاطي","اتجار","اختراق","غسل","تبييض","اثار","تنقيب","دعاره","تسول","مغشوش","علامه","مقلد","انتحال","انتحل","مسكن","عنوه","ايذاء","اعتداء","مشاجره","جريمه","متهم","بلاغ","محضر","ضبط","جنحه","حبس","ابتزاز","فديه"];
+var __SUGALI=[["يهدد","تهديد"],["هدد","تهديد"],["اشعل النار","حريق"],["النار","حريق"],["اطلق النار","قتل"],["اطلاق النار","قتل"],["فديه","تهديد"],["سبني","سب"],["ضربني","ضرب"],["بطاقه","بطاق"],["تسجيلات","صور"],["ورث","ميراث"],["ترکه","ميراث"]];
+function __SUGALIAS(x){for(var i=0;i<__SUGALI.length;i++){if(x.indexOf(__SUGALI[i][0])>=0&&x.indexOf(__SUGALI[i][1])<0)x+=" "+__SUGALI[i][1]}return x}
+function __SUGHAS(n,t){if(n.indexOf(t)>=0)return 1;var s=__SUGS(t)||t;if(s!==t&&n.indexOf(s)>=0)return 1;if(s.length>=4&&n.indexOf(s.slice(0,4))>=0)return 1;return 0}
+function __SUGCVH(T){var i;for(i=0;i<__SUGOCRIM.length;i++){if(T.indexOf(__SUGOCRIM[i])>=0)return true}return T.indexOf("قيد")>=0&&T.indexOf("حرية")>=0}
 function __SUGT(txt){
-  var T=__SUGX(txt||""),toks=T.split(" "),u=[],i;
+  var T=__SUGALIAS(__SUGX(txt||"")),toks=T.split(" "),u=[],i;
   for(i=0;i<toks.length;i++){var w=toks[i];if(w.length<3||__SUGSTOP[w])continue;w=__SUGS(w)||w;if(u.indexOf(w)<0)u.push(w)}
   u=u.slice(0,14);
   if(!u.length)return [];
@@ -203,9 +239,7 @@ function __SUGT(txt){
   var dms=__SUGDOMS(T);
   if(dms.length){var lm={},bi=0,bs=0,di,lj,laws;
     for(di=0;di<dms.length;di++){if(dms[di][1]>bs){bs=dms[di][1];bi=di}}
-    var cv=["قتل","طعن","سرق","اعتدى","ضرب","خطف","احتجاز","تزوير","نصب","تهديد","ضبط","حرق"],cvh=false,cvi;
-    for(cvi=0;cvi<cv.length;cvi++){if(T.indexOf(cv[cvi])>=0){cvh=true;break}}
-    if(!cvh&&T.indexOf("قيد")>=0&&T.indexOf("حرية")>=0)cvh=true;
+    var cvh=__SUGCVH(T);
     for(di=0;di<dms.length;di++){
       var mult=(di===bi)?2:((dms[di][1]>=bs*0.6)?1.4:1);
       if(cvh){if(dms[di][0][0]==="criminal")mult=2.6;else if(di===bi)mult=1.6}
@@ -217,11 +251,25 @@ function __SUGT(txt){
       sc[q]*=m;
     }
   }
+  var cvh2=__SUGCVH(T),qf,i3,lw2;
+  var oterms=[];for(i3=0;i3<__SUGOFF.length&&oterms.length<4;i3++){if(__SUGHAS(T,__SUGOFF[i3]))oterms.push(__SUGOFF[i3])}
+  for(var q2 in sc){
+    var law2=Pt[q2].law,nn=Pt[q2]._n||"";
+    sc[q2]*=__SUGPRI(law2);
+    sc[q2]*=__SUGGM(law2,T);
+    if(oterms.length){
+      var hit=0,hd=0;
+      for(i3=0;i3<oterms.length;i3++){if(__SUGHAS(nn,oterms[i3])){hit=1;if(__SUGHAS(nn.slice(0,320),oterms[i3]))hd=1}}
+      if(hit)sc[q2]*=3;else sc[q2]*=.5;
+      if(hit&&hd)sc[q2]*=2;
+    }
+  }
   var idx=Object.keys(sc).map(Number);
   idx.sort(function(x,y){return sc[y]-sc[x]});
   if(!idx.length)return [];
   var top=sc[idx[0]];
-  idx=idx.filter(function(k){return sc[k]>=top*0.55&&(u.length<2||hm[k].length>=2)});
+  idx=idx.filter(function(k){return sc[k]>=top*0.45&&(u.length<2||hm[k].length>=2)});
+  if(!idx.length)idx=Object.keys(sc).map(Number).sort(function(x,y){return sc[y]-sc[x]});
   return idx.slice(0,8).map(function(k){return {a:Pt[k],sc:sc[k],hits:hm[k]}});
 }
 function __SUGB(txt,saved,onSave,t,r,U,Pt,F){
