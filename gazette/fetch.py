@@ -27,6 +27,7 @@ import subprocess
 import tempfile
 import urllib.parse
 import urllib.request
+import unicodedata
 
 BASE = "https://mediadr.sis.gov.eg"
 UA = "Mozilla/5.0 (compatible; legal-assistant-gazette-indexer/1.0; +https://mohamed-legal-egypt.github.io/legal-assistant/)"
@@ -40,7 +41,7 @@ BIDI = dict.fromkeys(map(ord, "\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\
 
 def clean_line(s):
     """Normalise one line of pdftotext output for Arabic matching."""
-    s = (s or "").translate(BIDI).replace("\u0640", "")
+    s = unicodedata.normalize("NFKC", s or "").translate(BIDI).replace("\u0640", "")
     s = s.replace("\u06cc", "\u064a").replace("\u06a9", "\u0643")
     s = s.translate(AR_DIGITS)
     return re.sub(r"\s+", " ", s).strip()
@@ -95,30 +96,65 @@ RE_DEC = re.compile(r"^\u0642\u0631\u0627\u0631\s+(.{0,60}?)\s*(?:\u0631\u0642\u
 RE_BODY = re.compile(r"^(\u0648\u0632\u0627\u0631\u0629|\u0645\u062d\u0627\u0641\u0638\u0629|\u0627\u0644\u0647\u064a\u0626\u0629|\u0647\u064a\u0626\u0629|\u062c\u0647\u0627\u0632|\u0645\u0635\u0644\u062d\u0629|\u0627\u0644\u0628\u0646\u0643|\u0627\u0644\u062c\u0627\u0645\u0639\u0629|\u0646\u0642\u0627\u0628\u0629|\u0623\u0643\u0627\u062f\u064a\u0645\u064a\u0629|\u0627\u0644\u0645\u062d\u0643\u0645\u0629|\u0627\u0644\u0646\u064a\u0627\u0628\u0629|\u0627\u0644\u0645\u0631\u0643\u0632|\u0645\u062f\u064a\u0631\u064a\u0629|\u0627\u0644\u0627\u062a\u062d\u0627\u062f)")
 
 
+RE_NUM = re.compile(r"^(?:\u0642\u0631\u0627\u0631\s*)?(?:\u0631\u0642\u0645|\u0628\u0631\u0642\u0645)\s*([\d][\d\s,\u060c\u0648\-]{0,30}?)\s*\u0644\u0633\u0646\u0629\s*(\d{4})")
+RE_HEAD_PRES = re.compile(r"\u0631\u0626\u064a\u0633\s+(?:\u062c\u0645\u0647\u0648\u0631\u064a\u0629|\u0627\u0644\u062c\u0645\u0647\u0648\u0631\u064a\u0629)")
+RE_HEAD_CAB = re.compile(r"(?:\u0631\u0626\u064a\u0633\s+)?\u0645\u062c\u0644\u0633\s+\u0627\u0644\u0648\u0632\u0631\u0627\u0621")
+PRES_NAME = "\u0631\u0626\u064a\u0633 \u0627\u0644\u062c\u0645\u0647\u0648\u0631\u064a\u0629"
+CAB_NAME = "\u0631\u0626\u064a\u0633 \u0645\u062c\u0644\u0633 \u0627\u0644\u0648\u0632\u0631\u0627\u0621"
+GEN_NAME = "\u0642\u0631\u0627\u0631"
+
+
 def decisions_from_text(text):
-    """Decree headings from the issue PDF text: presidential, cabinet, ministerial."""
+    """Decree headings from the issue PDF text: presidential, cabinet, ministerial.
+
+    Section headings ("\u0642\u0631\u0627\u0631 \u0631\u0626\u064a\u0633 \u062c\u0645\u0647\u0648\u0631\u064a\u0629 \u0645\u0635\u0631 \u0627\u0644\u0639\u0631\u0628\u064a\u0629") carry the type for the decree numbers that follow
+    them, so a heading sets the category for the next few lines.
+    """
     res = []
     seen = set()
     body = ""
+    ctx = ""
+    ctx_age = 99
     for raw in (text or "").splitlines():
         ln = clean_line(raw)
         if not ln or len(ln) > 160:
             continue
+        ctx_age += 1
+        if ln.startswith("\u0648\u0639\u0644\u0649") or "\u0648\u0639\u0644\u0649 \u0627\u0644" in ln:
+            continue
+        if len(ln) <= 80:
+            if RE_HEAD_PRES.search(ln):
+                ctx, ctx_age = "presidential", 0
+            elif RE_HEAD_CAB.search(ln):
+                ctx, ctx_age = "cabinet", 0
         m = RE_DEC.match(ln)
+        g = None
         if m:
-            head = m.group(1).strip()
-            nums = re.sub(r"\s+", "", m.group(2))
-            year = m.group(3)
+            g = (m.group(1).strip(), m.group(2), m.group(3))
+        else:
+            m2 = RE_NUM.match(ln) if ctx_age <= 2 else None
+            if m2:
+                g = ("", m2.group(1), m2.group(2))
+        if g:
+            head, nums, year = g
+            nums = re.sub(r"\s+", "", nums)
+            if not nums or not year:
+                continue
             cat = "ministerial"
-            name = body or head
-            if "\u0631\u0626\u064a\u0633 \u0627\u0644\u062c\u0645\u0647\u0648\u0631\u064a\u0629" in ln:
-                cat, name = "presidential", "\u0631\u0626\u064a\u0633 \u0627\u0644\u062c\u0645\u0647\u0648\u0631\u064a\u0629"
-            elif "\u0645\u062c\u0644\u0633 \u0627\u0644\u0648\u0632\u0631\u0627\u0621" in ln:
-                cat, name = "cabinet", "\u0631\u0626\u064a\u0633 \u0645\u062c\u0644\u0633 \u0627\u0644\u0648\u0632\u0631\u0627\u0621"
-            name = re.sub(r"\s+", " ", name).strip(" \u061f:\u060c.-")
+            name = re.sub(r"\s+", " ", body or head).strip()
+            if RE_HEAD_PRES.search(ln):
+                cat, name = "presidential", PRES_NAME
+            elif RE_HEAD_CAB.search(ln):
+                cat, name = "cabinet", CAB_NAME
+            elif ctx and ctx_age <= 4 and not RE_BODY.match(name):
+                cat = ctx
+                name = PRES_NAME if ctx == "presidential" else CAB_NAME
+            if RE_BODY.match(name):
+                cat = "ministerial"
+            name = name.strip(" \u061f:\u060c.-")
             if len(name) < 3:
-                name = "\u0642\u0631\u0627\u0631"
-            key = (cat, nums, year, name)
+                name = GEN_NAME
+            key = (cat, nums, year)
             if key in seen:
                 continue
             seen.add(key)
@@ -126,7 +162,7 @@ def decisions_from_text(text):
             continue
         if RE_BODY.match(ln) and "\u0631\u0642\u0645" not in ln and 3 < len(ln) < 90:
             body = ln
-    return res[:80]
+    return res[:120]
 
 
 CTX = ssl.create_default_context()
@@ -158,11 +194,11 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def discover_pages(pages):
+def discover_pages(pages, query="\u0627\u0644\u0648\u0642\u0627\u0626\u0639 \u0627\u0644\u0645\u0635\u0631\u064a\u0629", start_page=1):
     """Yield (handle, title, date) from the SIS discover listing."""
     seen = set()
-    for p in range(1, pages + 1):
-        url = (BASE + "/discover?query=" + urllib.parse.quote("الوقائع المصرية") +
+    for p in range(start_page, start_page + pages):
+        url = (BASE + "/discover?query=" + urllib.parse.quote(query) +
                "&sort_by=dc.date.issued_dt&order=desc&rpp=100&page=%d" % p)
         page = get(url)
         if not page:
@@ -185,7 +221,7 @@ def discover_pages(pages):
             seen.add(handle)
             found += 1
             yield handle, title, date
-        sys.stderr.write("page %d: %d items\n" % (p, found))
+        sys.stderr.write("%s page %d: %d items\n" % (query[:14], p, found))
         if found == 0:
             break
         time.sleep(SLEEP)
@@ -287,6 +323,8 @@ def main():
     ap.add_argument("--pages", type=int, default=20)
     ap.add_argument("--maxitems", type=int, default=400, help="new item pages to fetch per run")
     ap.add_argument("--decpdf", type=int, default=120, help="issue PDFs to text-parse per run")
+    ap.add_argument("--ogpages", type=int, default=25, help="discover pages for the Official Gazette (OG) series")
+    ap.add_argument("--ogitems", type=int, default=200, help="new OG items to index per run")
     ap.add_argument("--full", action="store_true")
     args = ap.parse_args()
 
@@ -320,6 +358,35 @@ def main():
         added += 1
         time.sleep(SLEEP)
 
+    # Official Gazette (\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629) series: the issues that carry presidential and cabinet decrees
+    RE_OG = re.compile(r"\u0627\u0644\u062c\u0631\u064a\u062f\u0629\s+\u0627\u0644\u0631\u0633\u0645\u064a\u0629\s*(?:\(?\s*)?(?:\u0627\u0644)?\u0639\u062f\u062f")
+    og_added = 0
+    for handle, title, date in discover_pages(args.ogpages, "\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629"):
+        if not RE_OG.search(title):
+            continue
+        iid = "sis:" + handle.split("/")[-1]
+        if iid in have and not args.full:
+            continue
+        if og_added >= args.ogitems:
+            break
+        det = item_details(handle)
+        have[iid] = {
+            "id": iid,
+            "source": "\u0627\u0644\u062c\u0631\u064a\u062f\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629",
+            "kind": "issue",
+            "title": title,
+            "date": det.get("date") or date,
+            "url": BASE + "/handle/" + handle,
+            "pdf": det["pdf"],
+            "images": det["images"],
+            "summary": det["summary"],
+            "decisions": decisions_from_summary(det["summary"]),
+        }
+        og_added += 1
+        added += 1
+        time.sleep(SLEEP)
+    sys.stderr.write("og added %d\n" % og_added)
+
     # decree headings from issue PDFs, newest first, capped per run
     pdfdone = 0
     for it in sorted(have.values(), key=lambda x: (x.get("date") or "", x["id"]), reverse=True):
@@ -346,11 +413,18 @@ def main():
         time.sleep(0.3)
 
     for it in ia_items():
+        yr = (it.get("date") or "")[:4]
+        if not (yr.isdigit() and int(yr) <= 1950):
+            continue  # recent archive.org hits are noise; keep only historical scans
         if it["id"] not in have:
             have[it["id"]] = it
             added += 1
 
-    have = {k: v for k, v in have.items() if not junk_title(v.get("title") or "")}
+    def _hist(v):
+        yr = (v.get("date") or "")[:4]
+        return yr.isdigit() and int(yr) <= 1950
+    have = {k: v for k, v in have.items()
+            if not junk_title(v.get("title") or "") and (not k.startswith("ia:") or _hist(v))}
     issues = sorted(have.values(), key=lambda x: (x.get("date") or "", x["id"]), reverse=True)
     decs = []
     for it in issues:
