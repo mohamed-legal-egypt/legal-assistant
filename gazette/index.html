@@ -56,6 +56,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>{if(!d)return"";const p=d.split("-");return p.length===3?`${+p[2]}/${+p[1]}/${p[0]}`:d;};
 
+const HASH=(location.hash||"").replace("#","");
+const SECS=["all","issue","presidential","cabinet","ministerial"];
+if(SECS.indexOf(HASH)>=0){
+  TAB=HASH;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t===HASH));
+}
 fetch("index.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   DATA=j;render();
 }).catch(()=>{$("#stat").textContent="تعذر تحميل الفهرس.";});

@@ -39,9 +39,17 @@
 
 
   /* ---- قسم الجريدة الرسمية والقرارات: تاب حقيقى داخل شريط تابات التطبيق ---- */
-  function gzOpen(){
+  var GZ_SECS=[["all","\u{1F4F0}","الجريدة الرسمية"],["ministerial","\u{1F4CB}","القرارات الوزارية"],["presidential","\u{1F58B}\uFE0F","قرارات رئيس الجمهورية"]];
+  function gzSrc(sec){ return "gazette/" + (sec && sec !== "all" ? "#" + sec : ""); }
+  function gzOpen(sec){
     var o = document.getElementById("gz-ov");
-    if (o) { o.style.display = "flex"; return; }
+    var src = gzSrc(sec);
+    if (o) {
+      var fr0 = o.querySelector("iframe");
+      if (fr0 && fr0.getAttribute("src") !== src) fr0.src = src;
+      o.style.display = "flex";
+      return;
+    }
     o = document.createElement("div");
     o.id = "gz-ov";
     o.style.cssText = "position:fixed;inset:0;z-index:100000;background:#071a3f;display:flex;flex-direction:column";
@@ -54,7 +62,7 @@
     x.onclick = function(){ gzClose(); };
     bar.appendChild(t); bar.appendChild(x);
     var fr = document.createElement("iframe");
-    fr.src = "gazette/"; fr.style.cssText = "flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#fbf9f4";
+    fr.src = src; fr.style.cssText = "flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#fbf9f4";
     fr.title = "الجريدة الرسمية";
     o.appendChild(bar); o.appendChild(fr); document.body.appendChild(o);
     try { history.pushState({gz:1}, ""); } catch(e){}
@@ -72,35 +80,45 @@
     var t = (el.textContent || "").replace(/[^\u0621-\u064A]/g, "");
     return t;
   }
+  function gzClone(base, icon, label, sec, id){
+    var c = base.cloneNode(true);
+    c.removeAttribute("href");
+    c.classList.remove("la-on");
+    c.classList.add("la-sec");
+    if (id) c.id = id;
+    var ic = c.querySelector(".la-ic");
+    if (ic) ic.textContent = icon;
+    var set = false, kids = c.childNodes;
+    for (var i = kids.length - 1; i >= 0; i--){
+      if (kids[i].nodeType === 3 && (kids[i].textContent || "").trim()){
+        kids[i].textContent = " " + label; set = true; break;
+      }
+    }
+    if (!set) c.textContent = label;
+    c.style.cursor = "pointer";
+    c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); gzOpen(sec); };
+    return c;
+  }
   function gzInject(){
     if (document.getElementById("gz-tab")) return true;
     var cands = document.querySelectorAll("button,[role=tab],[role=button],a,li,div");
+    var base = null, nav = null;
     for (var i = 0; i < cands.length; i++){
       var el = cands[i];
       if (el.children.length > 3) continue;
       var lab = gzLabel(el);
       if (lab !== "القوانين" && lab !== "الأحكام" && lab !== "بحث") continue;
       if (!el.parentNode || el.parentNode.children.length < 2) continue;
-      var c = el.cloneNode(true);
-      c.id = "gz-tab";
-      c.removeAttribute("href");
-      var nodes = c.querySelectorAll("*");
-      var done = false;
-      for (var j = 0; j < nodes.length; j++){
-        var n = nodes[j];
-        if (n.children.length) continue;
-        var tx = n.textContent || "";
-        if (tx.indexOf(lab) >= 0){ n.textContent = tx.replace(lab, "الجريدة"); done = true; }
-      }
-      if (!done) c.textContent = "الجريدة";
-      c.style.cursor = "pointer";
-      c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); var go = document.getElementById("gz-ov"); if (go && go.style.display !== "none") { gzClose(); } else { gzOpen(); } };
-      el.parentNode.insertBefore(c, el.nextSibling);
-      var chip = document.getElementById("gz-chip");
-      if (chip) chip.style.display = "none";
-      return true;
+      base = el; nav = el.parentNode; break;
     }
-    return false;
+    if (!base) return false;
+    for (var k = 0; k < GZ_SECS.length; k++){
+      var s = GZ_SECS[k];
+      nav.appendChild(gzClone(base, s[1], s[2], s[0], k === 0 ? "gz-tab" : "gz-tab-" + s[0]));
+    }
+    var chip = document.getElementById("gz-chip");
+    if (chip) chip.style.display = "none";
+    return true;
   }
   var gzTries = 0;
   var gzTimer = setInterval(function(){

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Legal Assistant</title>
+<meta name="description" content="مساعدك القانوني: بحث موثّق في القانون المصري">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071a3f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Legal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<style>html,body{margin:0;background:#071a3f}</style>
+<script>window.__STANDALONE__=true</script><script>
+window.SpeechRecognition=window.webkitSpeechRecognition=function(){this.start=function(){var me=this;setTimeout(function(){var r=[{transcript:"الفتنة"}];r.isFinal=true;me.onresult({results:[r]});me.onend&&me.onend()},300)};this.stop=function(){}};
+var st=0;setInterval(function(){
+if(st==0){var b=document.querySelector('.la-mic');if(b){st=1;b.click();return}}
+var nums=[].slice.call(document.querySelectorAll('.la-num'));
+if(st==1&&nums.length>1){
+  st=2;
+  var cards=[].slice.call(document.querySelectorAll('.la-card'));
+  cards.forEach(function(c){
+    var badge=c.querySelector('.la-b-law');
+    var bt=(badge?badge.textContent:c.textContent);
+    if(bt.indexOf("25 لسنة 1966")<0){c.style.display='none'}
+  });
+  var want=nums.filter(function(n){return n.textContent.indexOf("138")==0 && n.closest('.la-card') && n.closest('.la-card').style.display!=='none'})[0];
+  if(!want){want=nums.filter(function(n){return n.closest('.la-card') && n.closest('.la-card').style.display!=='none'})[0]||nums[0]}
+  want.click();return}
+if(st==2){var bt=[].slice.call(document.querySelectorAll('button')).filter(function(b){return b.textContent.indexOf('الشرح')>=0 && b.closest('.la-card') && b.closest('.la-card').style.display!=='none'})[0];if(bt){st=3;bt.click()}}
+},400);
+</script>
+</head>
+<body><div id="root"></div>
+<script type="module" src="app.js"></script>
+</body></html>
