@@ -117,3 +117,8 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 - Law `msme` (تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر 152/2020): 101 readable articles have sharh; 12 placeholder rows skipped.
 - Crime card sets for arts 104, 105, 106, 107; the rest d/k/x.
 - `__SH2` store: 14,618 -> 14,719 entries.
+
+## 2026-12-03 — prodcooperative (102 articles)
+- Law `prodcooperative` (التعاون الإنتاجي 110/1975): 102 readable articles have sharh; 3 placeholder rows skipped.
+- Crime card set for art 97 (false statements/hiding documents); art 96 (deeming staff public officials) written as d/k/x.
+- `__SH2` store: 14,719 -> 14,821 entries.
