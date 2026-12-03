@@ -1,0 +1,55 @@
+name: gazette-ocr
+
+on:
+  workflow_dispatch:
+    inputs:
+      maxitems:
+        description: "issues to OCR this run"
+        default: "60"
+      pages:
+        description: "pages per issue to OCR"
+        default: "4"
+      workers:
+        description: "parallel OCR workers"
+        default: "4"
+      until_year:
+        description: "OCR issues dated up to this year"
+        default: "2021"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gazette-ocr
+  cancel-in-progress: false
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OCR tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-ara
+          tesseract --list-langs
+      - name: OCR scanned issues
+        run: |
+          python3 gazette/ocr.py --maxitems ${{ github.event.inputs.maxitems || '60' }} \
+            --pages ${{ github.event.inputs.pages || '4' }} \
+            --workers ${{ github.event.inputs.workers || '4' }} \
+            --until-year ${{ github.event.inputs.until_year || '2021' }} \
+            --budget 9600
+      - name: Commit index
+        run: |
+          git config user.name "gazette-bot"
+          git config user.email "gazette-bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain gazette/index.json)" ]; then
+            git add gazette/index.json
+            git commit -m "gazette: OCR decree headings $(date -u +%F)"
+            git pull --rebase origin main
+            git push
+          else
+            echo "no change"
+          fi
