@@ -98,7 +98,7 @@ def discover_pages(pages):
 def item_details(handle):
     """PDF bitstream + abstract summary + cover image from a public item page."""
     page = get(BASE + "/handle/" + handle)
-    out = {"pdf": "", "summary": "", "images": []}
+    out = {"pdf": "", "summary": "", "images": [], "date": ""}
     if not page:
         return out
     for m in re.finditer(r'href="(/bitstream/handle/%s/[^"]+?)"[^>]*>' % re.escape(handle), page):
@@ -110,6 +110,11 @@ def item_details(handle):
         u = BASE + html.unescape(m.group(1))
         if u not in out["images"]:
             out["images"].append(u)
+    dm = re.search(r"التاريخ[^0-9]{0,40}(\d{4}-\d{2}-\d{2})", page)
+    if not dm:
+        dm = re.search(r'"(\d{4}-\d{2}-\d{2})"', page)
+    if dm:
+        out["date"] = dm.group(1)
     a = re.search(r'<div class="abstract">(.*?)</div>', page, re.S)
     if a:
         out["summary"] = norm(a.group(1))[:4000]
@@ -171,7 +176,7 @@ def ia_items():
             "source": "archive.org",
             "kind": "issue",
             "title": t,
-            "date": date,
+            "date": det.get("date") or date,
             "url": "https://archive.org/details/" + ident,
             "pdf": "https://archive.org/download/%s/%s.pdf" % (ident, ident),
             "images": [],
@@ -205,7 +210,7 @@ def main():
             "source": "هيئة الاستعلامات",
             "kind": "issue",
             "title": title,
-            "date": date,
+            "date": det.get("date") or date,
             "url": BASE + "/handle/" + handle,
             "pdf": det["pdf"],
             "images": det["images"],
