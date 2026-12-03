@@ -21,3 +21,4 @@
 ## 2026-12-03 08:21
 - socialins1975 COMPLETE: 194 entries (all 194 available articles; article 23 unavailable in source).
 - Merged into App-WVN7EZ2G.js; next law: socialinsurance (177 articles).
+- socialinsurance (177) COMPLETE: 177 entries incl 6 crime cards (164-169).
