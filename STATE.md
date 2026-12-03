@@ -77,3 +77,9 @@ NEXT: presssynd(122), engineerssynd(104), doctorssynd(80), pharmasynd(80), teach
 ## 2026-12-03 — workersabroad (5), cashless (13), exportguarantee (18), ipauthority (19), egyptfund (20)
 - all rows; workersabroad "إصدار الثالثة" and cashless arts 7-8 use crime cards; rest d/k/x.
 - __SH2 13702 -> 13777.
+
+## 2026-12-03 — 24 small laws (50 + 35 articles)
+- small_laws sweep: egyptianproducts, insurancecompanies, pilotagearish, l11_1996, l115_1993, l12_1992, l14_2000, l14_2018, l159_2023, l161_1997, l169_1998, l182_2020, l19_2023, l232_1996, l24_2023, l36_1992, l4_2000, l85_2000, l94_1996
+- second group: waqf, researchers, policewelfare, landimprovement, l100_1987
+- cards used for waqf 5, landimprovement "إصدار الثالثة" and "إصدار السادسة"; l100_1987 amounts flagged غير مؤكد (source unreadable).
+- __SH2 13777 -> 13862.
