@@ -202,7 +202,7 @@
     }
     var st=document.getElementById("la-grp-css");
     if(!st){ st=document.createElement("style"); st.id="la-grp-css";
-      st.textContent=".la-grp{grid-column:1/-1;font-size:12px;font-weight:700;opacity:.65;padding:6px 4px 0;letter-spacing:0}";
+      st.textContent=".la-nav{grid-template-rows:none!important;grid-auto-rows:auto!important}.la-nav>.la-tab{min-height:72px}.la-grp{grid-column:1/-1;font-size:12px;font-weight:700;opacity:.7;padding:8px 4px 2px;letter-spacing:0}";
       document.head.appendChild(st); }
     var idx=0;
     GR.forEach(function(g,gi){
