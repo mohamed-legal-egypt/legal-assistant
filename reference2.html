@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قاعدة المعرفة — تحليل الوقائع</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#e3ded4;--gold:#9a7b2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI",Tahoma,system-ui,sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+header b{color:var(--gold)}
+input[type=search]{flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.concept h2{margin:0 0 6px;font-size:18px}
+.view{display:none}
+.view.on{display:block}
+.concept[data-view=researcher] .v-researcher,.concept[data-view=investigator] .v-investigator,.concept[data-view=judge] .v-judge{display:block}
+.mut{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.art{border-right:3px solid var(--gold);padding:6px 10px;margin:8px 0;background:#faf8f3;border-radius:8px}
+.art b{color:var(--gold)}
+ol,ul{margin:6px 18px 6px 0;padding:0}
+.tag{display:inline-block;background:#efece4;border-radius:6px;padding:2px 8px;font-size:13px;margin:2px 0 2px 4px}
+.note{background:#fff8e6;border:1px solid #eadfb8;border-radius:10px;padding:8px 12px;font-size:14px}
+#empty{display:none;padding:30px;text-align:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <b>قاعدة المعرفة</b>
+  <input id="q" type="search" placeholder="اكتب واقعة أو مفهومًا: نصب، رشوة، إيجار، نفقة…">
+</header>
+<div class="wrap">
+  <p class="note">اقتراح آلي يحتاج مراجعة. النصوص والمواد مستخرجة من قاعدة القوانين داخل التطبيق، ولا تُعد استشارة قانونية.</p>
+  <div id="list"></div>
+  <div id="empty">لا يوجد مفهوم مطابق.</div>
+</div>
+<script>
+var KB = null;
+function norm(s){return (s||"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ئ/g,"ي").replace(/ؤ/g,"و")}
+function esc(s){return (s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function render(filter){
+  var box=document.getElementById("list"), n=norm(filter||"").trim();
+  var rows=(KB||[]).filter(function(c){
+    if(!n) return true;
+    var hay=norm(c.t+" "+(c.q||"")+" "+(c.k||[]).join(" "));
+    return hay.indexOf(n)>=0;
+  }).slice(0,40);
+  document.getElementById("empty").style.display=rows.length?"none":"block";
+  box.innerHTML=rows.map(function(c){
+    var arts=(c.articles||[]).map(function(a){
+      return '<div class="art"><b>مادة '+esc(a.num)+'</b> <span class="mut">— '+esc(a.law)+'</span><div>'+esc(a.text)+'</div></div>';
+    }).join("")||'<p class="mut">لم تُحدَّد مادة لهذا المفهوم في قاعدة البيانات.</p>';
+    var qs=c.questions||{};
+    function li(arr){return '<ol>'+(arr||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'}
+    var kws=(c.k||[]).map(function(k){return '<span class="tag">'+esc(k)+'</span>'}).join("");
+    return '<div class="concept" data-view="researcher"><h2>'+esc(c.t)+'</h2><p class="mut">'+esc(c.q||"")+'</p>'+kws+
+      '<div class="tabs">'+['researcher:باحث / قارئ','investigator:محقق','judge:قاضٍ'].map(function(x){var p=x.split(':');return '<button data-view="'+p[0]+'" aria-pressed="'+(p[0]==='researcher')+'">'+p[1]+'</button>'}).join('')+'</div>'+
+      '<div class="view v-researcher">'+
+      '<h3>المواد المقترحة</h3>'+arts+
+      '<h3>عناصر الواقعة</h3><ul>'+(c.elements||[]).map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>'+
+      '<div class="view v-investigator"><h3>أسئلة المحقق — الشاهد</h3>'+li(qs.witness)+
+      '<h3>أسئلة المحقق — المتهم</h3>'+li(qs.accused)+
+      '<h3>أسئلة المحقق — الضابط</h3>'+li(qs.officer)+'</div>'+
+      '<div class="view v-judge"><h3>عناصر الواقعة</h3><ul>'+(c.elements||[]).map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul>'+
+      '<h3>ثغرات الدفاع المحتملة</h3>'+li(c.defenses)+
+      ((c.cases&&c.cases.length)?('<h3>أدلة عملية من وقائع منشورة</h3>'+c.cases.map(function(x){
+         return '<div class="art"><div>'+esc(x.text)+'</div><div class="mut">المصدر: <a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.date)+'</a></div></div>';
+       }).join('')):'')+
+      '</div></div>';
+  }).join("");
+}
+fetch("kbdata-v2.json").then(function(r){return r.json()}).then(function(d){KB=d;render("")}).catch(function(e){
+  document.getElementById("list").innerHTML='<p class="note">تعذر تحميل قاعدة المعرفة.</p>';
+});
+document.getElementById("q").addEventListener("input",function(e){render(e.target.value)});
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".tabs button"); if(!b) return;
+  var card=b.closest(".concept"); card.setAttribute("data-view",b.getAttribute("data-view"));
+  card.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed", String(x===b));});
+});
+</script>
+</body>
+</html>
