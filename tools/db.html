@@ -151,7 +151,7 @@ async function detail(c){
 const LAW={penal:'قانون العقوبات',arms:'قانون الأسلحة',drugs:'قانون المخدرات',itcrimes:'جرائم تقنية المعلومات',commercial:'القانون التجاري',civil:'القانون المدني',labor2025:'قانون العمل 2025',ps1920:'الأحوال الشخصية 1920',ps1929:'الأحوال الشخصية 1929',psproc:'الإجراءات الأحوال الشخصية',statecouncil:'مجلس الدولة',consumer:'حماية المستهلك',vat:'ضريبة القيمة المضافة',inctax:'الضريبة على الدخل',companies:'الشركات',eviction2022:'إخلاء الأماكن 2022',traffic:'المرور',laundering:'غسل الأموال',terror:'الإرهاب',antiquities:'الآثار',trafficking:'الاتجار بالبشر',environment:'البيئة',illicitgain:'الكسب غير المشروع',inheritance:'الميراث',fraud1941:'قانون الغش 1941',investmentfunds:'توظيف الأموال',socialins1975:'التأمينات 1975',wills:'الوصية'};
 function lawName(l){return LAW[l]||l}
 const DNAMES={criminal:'جنائي',real:'قضايا حقيقية',personal_status:'أحوال شخصية',civil:'مدني',rent_real_estate:'إيجارات',labour:'عمالي',commercial:'تجاري',administrative:'إداري',tax_customs:'ضرائب وجمارك',consumer_banking:'مستهلك وبنوك'};
-const STOPAT=60;
+const STOPAT=40;
 const STOPW=new Set('في من على عن الى مع كان كانت هذا هذه ذلك التي الذي الذين ما لا لم لن ان قد كل بعض غير بين بعد قبل عند حتى كما او ثم هو هي هم نحن كذلك حيث الا لكن يا اي به بها له لها منه منها عليه عليها اليه هناك هنا ايضا فقط جدا يكون تكون وقد وكان وفي ومن وعلى والى وهو وهي'.split(' '));
 function nrm(w){return w.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')}
 function qtoks(q){return (q.match(/[\u0621-\u064A]{3,}/g)||[]).map(nrm).filter(w=>!STOPW.has(w))}
@@ -188,7 +188,7 @@ async function searchAll(){
     pool=(dom?man.shards.filter(s=>s.d===dom):man.shards.slice()).map(s=>({k:s.k,_s:tscore(s),s}))
         .sort((a,b)=>b._s-a._s);
   }
-  const MAXS=Math.min(pool.length, dom?28:24), CH=8;
+  const MAXS=Math.min(pool.length, dom?12:12), CH=6;
   const hits=[]; const seenId=new Set(); const perConcept={}; let scanned=0;
   const nraw=raw.map(nrm);
   while(scanned<MAXS && hits.length<STOPAT){
@@ -214,7 +214,8 @@ async function searchAll(){
       if(hits.length>=STOPAT) break;
     }
     scanned+=batch.length;
-    st.textContent='جارٍ البحث في '+dn+' — فُحص '+scanned+' من '+MAXS+' شارد، نتائج '+hits.length;
+    if(hits.length){ L.innerHTML=''; L.appendChild(el('div','stat','نتائج '+hits.length+' من '+dn+' — جارٍ التوسيع… ('+scanned+'/'+MAXS+' شارد)')); hits.forEach(c=>L.appendChild(caseCard(c))); }
+    else st.textContent='جارٍ البحث في '+dn+' — فُحص '+scanned+' من '+MAXS+' شارد';
   }
   const secs=((performance.now()-t0)/1000).toFixed(1);
   L.innerHTML='';
