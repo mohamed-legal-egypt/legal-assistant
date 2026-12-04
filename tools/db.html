@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>قاعدة القضايا — المساعد القانوني</title>
+<link rel="stylesheet" href="tools.css">
+<style>
+:root{--bg:#0f1720;--card:#16212c;--line:#243240;--tx:#e8eef5;--mut:#9db0c3;--acc:#3fa9f5;--ok:#2ecc8f;--warn:#f5b942;--bad:#e2685f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:#0f1720f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 12px}
+h1{font-size:17px;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mut);font-size:12.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1;min-width:150px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0d151d;color:var(--tx);font-size:15px}
+button{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#1b2836;color:var(--tx);cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#04121d;font-weight:700}
+button:disabled{opacity:.5}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch}
+.chips button{white-space:nowrap;padding:7px 11px;font-size:13px}
+main{padding:10px 12px 90px}
+.shard{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px}
+.shard b{font-size:14.5px;font-weight:600}
+.shard .n{color:var(--mut);font-size:12.5px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin-bottom:10px}
+.badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-inline-end:6px}
+.b1{color:#7fe3bb;border-color:#2ecc8f55}.b2{color:#f5b942;border-color:#f5b94255}.b3{color:#9db0c3}
+.txt{white-space:pre-wrap;font-size:14.5px;margin:8px 0 0}
+.det{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:13.5px;color:#cfe0ef}
+.det h4{margin:8px 0 4px;font-size:13px;color:var(--acc)}
+.det ul{margin:0;padding-inline-start:18px}
+.det li{margin:2px 0}
+.art{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#0d151d}
+.art .h{color:var(--acc);font-size:12.5px;margin-bottom:4px}
+.more{width:100%;margin:6px 0 20px}
+.stat{color:var(--mut);font-size:12.5px;margin:6px 0}
+a{color:var(--acc)}
+.load{color:var(--warn);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>قاعدة القضايا</h1>
+  <div class="sub" id="tot">جارٍ التحميل…</div>
+  <div class="row" style="margin-top:8px">
+    <input type="search" id="q" placeholder="ابحث في القضايا المحمّلة…">
+    <button id="all">بحث في الكل</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="list"></main>
+<script>
+const MAN='data/manifest.json';
+let man=null, shards={}, loaded={}, cur='', items=[], shown=0, cite=null;
+const S=f=>f.replace(/^/,'');
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+async function gunzip(buf){
+  if(!('DecompressionStream' in window)) throw new Error('no-decompress');
+  const ds=new DecompressionStream('gzip');
+  const stream=new Blob([buf]).stream().pipeThrough(ds);
+  return await new Response(stream).text();
+}
+async function loadShard(k){
+  if(shards[k]) return shards[k];
+  const m=man.shards.find(s=>s.k===k);
+  const r=await fetch('data/'+k+'.json.gz');
+  if(!r.ok) throw new Error('fetch '+r.status);
+  const buf=await r.arrayBuffer();
+  let txt;
+  try{ txt=await gunzip(buf); }catch(e){ txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+  shards[k]=JSON.parse(txt); return shards[k];
+}
+function labelClass(l){ return l==='مولدة'?'b3':(l.indexOf('موثقة')>-1&&l.indexOf('غير')===-1?'b1':'b2') }
+function renderShardList(){
+  const L=document.getElementById('list'); L.innerHTML='';
+  const doms=[...new Set(man.shards.map(s=>s.d))];
+  const names={criminal:'جنائي',real:'قضايا حقيقية',personal_status:'أحوال شخصية',civil:'مدني',rent_real_estate:'إيجارات',labour:'عمالي',commercial:'تجاري',administrative:'إداري',tax_customs:'ضرائب وجمارك',consumer_banking:'مستهلك وبنوك'};
+  doms.forEach(d=>{
+    const h=el('div','stat','<b>'+names[d]+'</b>');
+    L.appendChild(h);
+    man.shards.filter(s=>s.d===d).sort((a,b)=>b.n-a.n).forEach(s=>{
+      const row=el('div','shard');
+      row.innerHTML='<div><b>'+s.t+'</b><div class="n">'+s.n.toLocaleString('ar-EG')+' قضية · '+Math.round(s.b/1024)+' ك.ب</div></div>';
+      const b=el('button',null,'تحميل'); b.onclick=()=>openShard(s.k);
+      row.appendChild(b); L.appendChild(row);
+    });
+  });
+}
+async function openShard(k){
+  cur=k; const L=document.getElementById('list');
+  L.innerHTML='<div class="load">جارٍ تحميل الشارد…</div>';
+  try{ items=await loadShard(k); }catch(e){ L.innerHTML='<div class="load">تعذر التحميل: '+e.message+'</div>'; return; }
+  shown=0; L.innerHTML=''; renderMore();
+}
+function renderMore(){
+  const L=document.getElementById('list');
+  const old=document.getElementById('morebtn'); if(old) old.remove();
+  const q=(document.getElementById('q').value||'').trim();
+  const src=q? items.filter(c=>c.x.includes(q)||c.t.includes(q)) : items;
+  const slice=src.slice(shown,shown+40);
+  slice.forEach(c=>L.appendChild(caseCard(c)));
+  shown+=slice.length;
+  const st=el('div','stat','المعروض '+shown.toLocaleString('ar-EG')+' من '+src.length.toLocaleString('ar-EG'));
+  L.appendChild(st);
+  if(shown<src.length){const b=el('button','more','المزيد');b.id='morebtn';b.onclick=renderMore;L.appendChild(b)}
+}
+function caseCard(c){
+  const d=el('div','card');
+  const lab=c.l||'مولدة';
+  let h='<div><span class="badge '+labelClass(lab)+'">'+lab+'</span><span class="badge">'+(c.t||'')+'</span><span class="badge">'+({prosecutor:'وكيل نيابة',judge:'قاضي',lawyer:'محامي'}[c.r]||c.r||'')+'</span></div>';
+  h+='<div class="txt">'+esc(c.x)+'</div>';
+  if(c.s) h+='<div class="det"><h4>المصدر</h4><div>'+esc(c.dt||'')+' · '+(c.co?esc(c.co)+' · ':'')+(c.v?esc(c.v)+' · ':'')+'<a href="'+c.s+'" target="_blank" rel="noopener">فتح الخبر</a></div></div>';
+  d.innerHTML=h;
+  const btn=el('button',null,'التفاصيل'); btn.style.marginTop='8px';
+  btn.onclick=async()=>{ if(d.querySelector('.det2')){d.querySelector('.det2').remove();return} btn.disabled=true; const box=await detail(c); d.appendChild(box); btn.disabled=false; };
+  d.appendChild(btn);
+  return d;
+}
+function esc(s){return (s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}
+async function loadCite(){
+  if(cite) return cite;
+  try{ const r=await fetch('cite-data.json'); const j=await r.json(); cite=j.d||{}; }catch(e){ cite={}; }
+  return cite;
+}
+async function detail(c){
+  const box=el('div','det det2');
+  let h='';
+  if(c.g&&c.g.length){
+    const C=await loadCite();
+    h+='<h4>المواد المرتبطة</h4>';
+    c.g.forEach(([law,num])=>{
+      const t=(C[law]||{})[num]||'';
+      h+='<div class="art"><div class="h">'+esc(lawName(law))+' — مادة '+esc(num)+'</div>'+esc(t.slice(0,900))+'</div>';
+    });
+  }
+  if(c.q&&c.q.length) h+='<h4>أسئلة التحقيق</h4><ul>'+c.q.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  if(c.k&&c.k.length) h+='<h4>الأسباب والمستندات</h4><ul>'+c.k.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  if(c.d&&c.d.length) h+='<h4>ثغرات الدفاع</h4><ul>'+c.d.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  if(!h) h='<div class="stat">لا تفاصيل إضافية.</div>';
+  box.innerHTML=h; return box;
+}
+const LAW={penal:'قانون العقوبات',arms:'قانون الأسلحة',drugs:'قانون المخدرات',itcrimes:'جرائم تقنية المعلومات',commercial:'القانون التجاري',civil:'القانون المدني',labor2025:'قانون العمل 2025',ps1920:'الأحوال الشخصية 1920',ps1929:'الأحوال الشخصية 1929',psproc:'الإجراءات الأحوال الشخصية',statecouncil:'مجلس الدولة',consumer:'حماية المستهلك',vat:'ضريبة القيمة المضافة',inctax:'الضريبة على الدخل',companies:'الشركات',eviction2022:'إخلاء الأماكن 2022',traffic:'المرور',laundering:'غسل الأموال',terror:'الإرهاب',antiquities:'الآثار',trafficking:'الاتجار بالبشر',environment:'البيئة',illicitgain:'الكسب غير المشروع',inheritance:'الميراث',fraud1941:'قانون الغش 1941',investmentfunds:'توظيف الأموال',socialins1975:'التأمينات 1975',wills:'الوصية'};
+function lawName(l){return LAW[l]||l}
+async function searchAll(){
+  const q=(document.getElementById('q').value||'').trim(); if(!q){alert('اكتب كلمة للبحث');return}
+  const L=document.getElementById('list'); L.innerHTML='';
+  const st=el('div','stat','جارٍ تحميل كل الشاردات للبحث…'); L.appendChild(st);
+  const hits=[];
+  for(const s of man.shards){
+    try{ const arr=await loadShard(s.k); const f=arr.filter(c=>c.x.includes(q)||c.t.includes(q)); f.slice(0,30).forEach(c=>hits.push(c)); }catch(e){}
+    st.textContent='تم فحص '+s.t+' — نتائج '+hits.length;
+  }
+  L.innerHTML='<div class="stat">نتائج البحث: '+hits.length.toLocaleString('ar-EG')+'</div>';
+  hits.slice(0,300).forEach(c=>L.appendChild(caseCard(c)));
+}
+(async()=>{
+  const r=await fetch(MAN); man=await r.json();
+  document.getElementById('tot').textContent=man.total.toLocaleString('ar-EG')+' قضية في '+man.shards.length+' شارد · التحميل عند الطلب';
+  renderShardList();
+  document.getElementById('q').addEventListener('input',()=>{ if(cur){shown=0;document.getElementById('list').innerHTML='';renderMore();} });
+  document.getElementById('all').onclick=searchAll;
+  document.getElementById('chips').remove();
+})();
+</script>
+</body>
+</html>
