@@ -370,4 +370,27 @@
 })();
 </script>
 
+<script>
+(function(){
+  function mount(){
+    var host=document.querySelector('.la-top');
+    if(!host) return false;
+    if(document.getElementById('la-net')) return true;
+    var s=document.createElement('span');
+    s.id='la-net'; s.className='la-net'; s.setAttribute('aria-live','polite');
+    host.appendChild(s);
+    function upd(){
+      var on=navigator.onLine!==false;
+      s.innerHTML='<i class="la-dot'+(on?' on':'')+'"></i>'+(on?'\u0645\u062a\u0635\u0644':'\u063a\u064a\u0631 \u0645\u062a\u0635\u0644');
+      s.title=on?'\u0645\u062a\u0635\u0644':'\u063a\u064a\u0631 \u0645\u062a\u0635\u0644';
+    }
+    upd();
+    window.addEventListener('online',upd);
+    window.addEventListener('offline',upd);
+    return true;
+  }
+  var n=0;
+  var t=setInterval(function(){ n++; if(mount()||n>240) clearInterval(t); },500);
+})();
+</script>
 </body></html>
