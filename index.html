@@ -186,6 +186,40 @@
     kbTries++;
     if (kbInject() || kbTries > 1200) clearInterval(kbTimer);
   }, 500);
+  /* ---- أدوات جديدة + ترتيب الشبكة في مجموعات ---- */
+  var TL=[["\u{1F5C2}\uFE0F","قضاياي","tools/cases.html","tl-cases"],["\u2705","مدقق الاستشهاد","tools/cite.html","tl-cite"],["\u23F1\uFE0F","حاسبة المواعيد والتقادم","tools/calc.html","tl-calc"]];
+  var GR=[["المراجع والبحث",["بحث","القوانين","الأحكام","الجريدة الرسمية","القرارات الوزارية","قرارات رئيس الجمهورية"]],["العمل على القضية",["مذكرة","التحقيق","الأسباب","تحليل الوقائع","قضاياي"]],["أدوات",["المواعيد","حاسبة المواعيد والتقادم","مدقق الاستشهاد","مكتبي"]]];
+  function toolsInject(){
+    var kb=document.getElementById("kb-tab"); if(!kb) return false;
+    var nav=kb.parentNode;
+    if(!document.getElementById("tl-calc")){
+      TL.forEach(function(t){
+        var c=gzClone(kb,t[0],t[1],"tl",t[3]);
+        c.classList.remove("la-sec"); c.classList.add("la-sec");
+        c.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); location.href=t[2]; };
+        nav.appendChild(c);
+      });
+    }
+    var st=document.getElementById("la-grp-css");
+    if(!st){ st=document.createElement("style"); st.id="la-grp-css";
+      st.textContent=".la-grp{grid-column:1/-1;font-size:12px;font-weight:700;opacity:.65;padding:6px 4px 0;letter-spacing:0}";
+      document.head.appendChild(st); }
+    var idx=0;
+    GR.forEach(function(g,gi){
+      var h=document.getElementById("la-grp-"+gi);
+      if(!h){ h=document.createElement("div"); h.id="la-grp-"+gi; h.className="la-grp"; h.textContent=g[0]; nav.appendChild(h); }
+      h.style.order=String(idx++);
+      g[1].forEach(function(lab){
+        var kids=nav.children;
+        for(var i=0;i<kids.length;i++){
+          if(kids[i].classList.contains("la-grp")) continue;
+          if(gzLabel(kids[i])===lab.replace(/[^\u0621-\u064A]/g,"")){ kids[i].style.order=String(idx++); break; }
+        }
+      });
+    });
+    return true;
+  }
+  setInterval(toolsInject,700);
   var gzTries = 0;
   var gzTimer = setInterval(function(){
     gzTries++;

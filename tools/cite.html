@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مدقق الاستشهاد</title><link rel="stylesheet" href="tools.css"></head><body>
+<header><h1>✅ مدقق الاستشهاد</h1><a href="../">رجوع</a></header>
+<div class="wrap">
+<p class="note">الصق نص مذكرة أو حكم أو سؤال فيه استشهادات مثل «المادة 234 من قانون العقوبات». يتحقق المدقق أن المادة موجودة في قاعدة القوانين داخل التطبيق ويعرض نصها. إذا وضعت نص المادة بين علامتي «» بعد الاستشهاد يقارن الكلمات تقريبياً. لا يتحقق من الأحكام ولا من القوانين غير الموجودة في القاعدة، ولا يغني عن المراجعة.</p>
+<div class="card"><textarea id="t" placeholder="مثال: طبقاً للمادة 112 من قانون العقوبات والمادة 15 من قانون الإجراءات الجنائية…"></textarea>
+<button class="btn" id="go">تدقيق</button> <span id="st" class="mut"></span></div>
+<div id="out"></div>
+</div>
+<script>
+var DB=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s||"").replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function N(s){return (s||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/[()\[\]]/g," ").replace(/\s+/g," ")}
+function getDB(){return DB?Promise.resolve(DB):fetch("cite-data.json").then(function(r){return r.json()}).then(function(j){DB=j;
+ DB.al={};DB.names={};j.laws.forEach(function(l){DB.names[l.k]=l.n;l.a.forEach(function(a){var x=N(a).trim();(DB.al[x]=DB.al[x]||[]).push(l.k)})});
+ DB.alk=Object.keys(DB.al).sort(function(a,b){return b.length-a.length});return DB})}
+function nn(x){return N(x).trim()}
+function findLaw(win){var best=null,bp=1e9;
+ for(var i=0;i<DB.alk.length;i++){var a=DB.alk[i],p=win.indexOf(a);if(p<0)continue;if(p<bp){bp=p;best=a}}
+ return best?{alias:best,keys:DB.al[best].filter(function(v,i,A){return A.indexOf(v)===i})}:null}
+function words(s){return N(s).split(/[^\u0621-\u064A0-9]+/).filter(function(w){return w.length>1})}
+function parse(raw){var T=N(raw),re=/(?:^|[\s(«"،,:؛.])(?:و|ف)?(?:ال|لل|ل|ب)?(?:مواد|ماده|م)\.?\s*(?:رقم\s*)?(\d+(?:\s*مكررا?(?:\s+[ا-ي\d]\b)?)?(?:\s*(?:و|،|,)\s*\d+(?:\s*مكررا?(?:\s+[ا-ي\d]\b)?)?)*)/g,m,hits=[];
+ while((m=re.exec(T))){hits.push({s:m.index,e:re.lastIndex,nums:m[1].split(/\s*(?:،|,)\s*|\s+و\s*(?=\d)/).map(function(x){return x.replace(/مكررا/,"مكرر").replace(/\s+/g," ").trim()}).filter(Boolean)})}
+ return hits.map(function(h,i){var end=i+1<hits.length?hits[i+1].s:T.length,win=T.slice(h.e,Math.min(end,h.e+80)),q=T.slice(h.e,Math.min(end,h.e+260)).match(/^[^«"]{0,90}[«"]([^»"]{12,})[»"]/);
+  return{nums:h.nums,law:findLaw(win),quote:q?q[1]:null,ctx:T.slice(h.s,Math.min(h.e+40,end)).trim()}})}
+function check(c){var rows=[];
+ if(!c.law)return[{bad:1,msg:"لم يُذكر اسم قانون بعد رقم المادة، أو أنه غير موجود في القاعدة."}];
+ c.keys=c.law.keys;
+ c.nums.forEach(function(n){c.keys.forEach(function(k){var t=DB.d[k][n];rows.push({n:n,k:k,t:t,q:c.quote&&t?Math.round(100*(function(){var a=words(c.quote),b=new Set(words(t)),h=0;a.forEach(function(w){if(b.has(w))h++});return a.length?h/a.length:0})()):null})})});
+ return rows}
+$("go").onclick=function(){var raw=$("t").value;if(!raw.trim())return;$("st").textContent="جارٍ التحميل…";
+ getDB().then(function(){$("st").textContent="";var cs=parse(raw);
+  if(!cs.length){$("out").innerHTML='<div class="card mut">لم أجد استشهاداً بصيغة «المادة رقم من قانون …».</div>';return}
+  var ok=0,bad=0,html=cs.map(function(c){var rows=check(c);
+   return '<div class="card"><div class="mut">'+esc(c.ctx)+'</div>'+rows.map(function(r){
+    if(r.msg){bad++;return '<div style="margin-top:8px"><span class="tag warn">غير محدد</span> '+r.msg+'</div>'}
+    if(!r.t){bad++;return '<div style="margin-top:8px"><span class="tag bad">غير موجودة</span> مادة '+esc(r.n)+' — '+esc(DB.names[r.k])+' <span class="mut">(لا توجد في القاعدة؛ قد تكون الصياغة مختلفة أو القانون ناقصاً)</span></div>'}
+    ok++;var qt=r.q===null?"":' <span class="tag '+(r.q>=80?'ok':'warn')+'">تشابه النص المقتبس تقريباً '+r.q+'%</span>';
+    return '<div style="margin-top:8px"><span class="tag ok">موجودة</span> مادة '+esc(r.n)+' — '+esc(DB.names[r.k])+qt+'<details><summary>عرض النص</summary><div class="art">'+esc(r.t)+'</div></details></div>'}).join("")+'</div>'}).join("");
+  $("out").innerHTML='<div class="card"><b>النتيجة:</b> '+cs.length+' استشهاد — موجودة '+ok+' — غير موجودة/غير محددة '+bad+'</div>'+html}).catch(function(){$("st").textContent="تعذر تحميل قاعدة المواد. تأكد من الاتصال."})};
+</script></body></html>
