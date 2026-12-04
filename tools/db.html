@@ -46,12 +46,20 @@ a{color:var(--acc)}
   <div class="row" style="margin-top:8px">
     <input type="search" id="q" placeholder="ابحث في القضايا المحمّلة…">
     <button id="all">بحث في الكل</button>
+    <select id="sd" style="font:inherit;font-size:13.5px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#1b2836;color:var(--tx)">
+      <option value="">كل الأنواع</option>
+      <option value="criminal">جنائي</option><option value="personal_status">أحوال شخصية</option>
+      <option value="civil">مدني</option><option value="rent_real_estate">إيجارات</option>
+      <option value="labour">عمالي</option><option value="commercial">تجاري</option>
+      <option value="administrative">إداري</option><option value="tax_customs">ضرائب وجمارك</option>
+      <option value="consumer_banking">مستهلك وبنوك</option><option value="real">قضايا حقيقية</option>
+    </select>
   </div>
   <div class="chips" id="chips"></div>
 </header>
 <main id="list"></main>
 <script>
-const MAN='data/v2/manifest.json?v=2';
+const MAN='data/v2/manifest.json?v=3';
 let man=null, shards={}, loaded={}, cur='', items=[], shown=0, cite=null;
 const S=f=>f.replace(/^/,'');
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -143,33 +151,75 @@ async function detail(c){
 const LAW={penal:'قانون العقوبات',arms:'قانون الأسلحة',drugs:'قانون المخدرات',itcrimes:'جرائم تقنية المعلومات',commercial:'القانون التجاري',civil:'القانون المدني',labor2025:'قانون العمل 2025',ps1920:'الأحوال الشخصية 1920',ps1929:'الأحوال الشخصية 1929',psproc:'الإجراءات الأحوال الشخصية',statecouncil:'مجلس الدولة',consumer:'حماية المستهلك',vat:'ضريبة القيمة المضافة',inctax:'الضريبة على الدخل',companies:'الشركات',eviction2022:'إخلاء الأماكن 2022',traffic:'المرور',laundering:'غسل الأموال',terror:'الإرهاب',antiquities:'الآثار',trafficking:'الاتجار بالبشر',environment:'البيئة',illicitgain:'الكسب غير المشروع',inheritance:'الميراث',fraud1941:'قانون الغش 1941',investmentfunds:'توظيف الأموال',socialins1975:'التأمينات 1975',wills:'الوصية'};
 function lawName(l){return LAW[l]||l}
 const DNAMES={criminal:'جنائي',real:'قضايا حقيقية',personal_status:'أحوال شخصية',civil:'مدني',rent_real_estate:'إيجارات',labour:'عمالي',commercial:'تجاري',administrative:'إداري',tax_customs:'ضرائب وجمارك',consumer_banking:'مستهلك وبنوك'};
-const STOPAT=50;
+const STOPAT=60;
+const STOPW=new Set('في من على عن الى مع كان كانت هذا هذه ذلك التي الذي الذين ما لا لم لن ان قد كل بعض غير بين بعد قبل عند حتى كما او ثم هو هي هم نحن كذلك حيث الا لكن يا اي به بها له لها منه منها عليه عليها اليه هناك هنا ايضا فقط جدا يكون تكون وقد وكان وفي ومن وعلى والى وهو وهي'.split(' '));
+function nrm(w){return w.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')}
+function qtoks(q){return (q.match(/[\u0621-\u064A]{3,}/g)||[]).map(nrm).filter(w=>!STOPW.has(w))}
+let idx=null,idxLoading=null;
+async function loadIdx(){
+  if(idx) return idx;
+  if(idxLoading) return idxLoading;
+  idxLoading=(async()=>{ const r=await fetch('data/v2/searchindex.json.gz?v=2'); if(!r.ok) throw new Error('idx '+r.status);
+    const buf=await r.arrayBuffer(); idx=JSON.parse(await gunzip(buf)); return idx; })();
+  return idxLoading;
+}
 async function searchAll(){
   const q=(document.getElementById('q').value||'').trim(); if(!q){alert('اكتب كلمة للبحث');return}
   const L=document.getElementById('list'); L.innerHTML='';
+  const t0=performance.now();
+  const selDom=document.getElementById('sd').value;
   const curShard=man.shards.find(s=>s.k===cur);
-  const dom=curShard?curShard.d:'criminal';
-  const words=q.split(/\s+/).filter(w=>w.length>1);
-  const tscore=s=>{let sc=0;const t=s.t||'';for(const w of words){if(t.includes(w))sc+=10;else if(w.length>=3&&t.includes(w.slice(0,2)))sc+=4;}return sc;};
-  const pool=man.shards.filter(s=>s.d===dom).sort((a,b)=>tscore(b)-tscore(a));
-  const dn=DNAMES[dom]||dom;
+  const dom=selDom||(curShard?curShard.d:'');
+  const dn=dom?(DNAMES[dom]||dom):'كل الأنواع';
+  const words=qtoks(q);
+  const raw=q.split(/\s+/).filter(w=>w.length>1);
   const st=el('div','stat','جارٍ البحث في '+dn+'…'); L.appendChild(st);
-  const hits=[]; let scanned=0; const MAXS=48; const CH=8;
-  while(scanned<MAXS && hits.length<STOPAT && scanned<pool.length){
+  let I=null; try{ I=await loadIdx(); }catch(e){}
+  let pool=[];
+  if(I&&words.length){
+    const sc=new Map();
+    for(const w of words){ const post=I.t[w]; if(!post) continue;
+      for(const [i,df] of post){ sc.set(i,(sc.get(i)||0)+Math.log(1+df)); } }
+    pool=[...sc.entries()].map(([i,v])=>({k:I.s[i],_s:v,s:man.shards[i]}))
+        .filter(x=>!dom||(x.s&&x.s.d===dom)).sort((a,b)=>b._s-a._s);
+  }
+  if(!pool.length){
+    const tscore=s=>{let sc=0;const t=s.t||'';for(const w of words){if(t.includes(w))sc+=10;else if(w.length>=3&&t.includes(w.slice(0,2)))sc+=4;}return sc;};
+    pool=(dom?man.shards.filter(s=>s.d===dom):man.shards.slice()).map(s=>({k:s.k,_s:tscore(s),s}))
+        .sort((a,b)=>b._s-a._s);
+  }
+  const MAXS=Math.min(pool.length, dom?28:24), CH=8;
+  const hits=[]; const seenId=new Set(); const perConcept={}; let scanned=0;
+  const nraw=raw.map(nrm);
+  while(scanned<MAXS && hits.length<STOPAT){
     const batch=pool.slice(scanned,Math.min(scanned+CH,MAXS));
-    const arrs=await Promise.all(batch.map(async s=>{try{return await loadShard(s.k)}catch(e){return null}}));
+    const arrs=await Promise.all(batch.map(async x=>{try{return await loadShard(x.k)}catch(e){return null}}));
     for(const arr of arrs){
       if(!arr) continue;
-      const f=arr.filter(c=>words.every(w=>c.x.includes(w)||c.t.includes(w)));
-      f.slice(0,STOPAT-hits.length).forEach(c=>hits.push(c));
+      const found=[];
+      for(const c of arr){
+        if(seenId.has(c.i)) continue;
+        const nt=c._nt||(c._nt=nrm(c.x||''));
+        if(!nraw.every(w=>nt.includes(w)||nrm(c.t||'').includes(w))) continue;
+        let sc=0;
+        for(const w of nraw){ const n=nt.split(w).length-1; sc+=Math.min(n,6); if(nrm(c.t||'').includes(w)) sc+=6; }
+        found.push([sc,c]);
+      }
+      found.sort((a,b)=>b[0]-a[0]);
+      for(const [sc,c] of found){
+        if(hits.length>=STOPAT) break;
+        const cc=c.c||'?'; if((perConcept[cc]||0)>=8) continue;
+        perConcept[cc]=(perConcept[cc]||0)+1; seenId.add(c.i); hits.push(c);
+      }
       if(hits.length>=STOPAT) break;
     }
     scanned+=batch.length;
-    st.textContent='جارٍ البحث في '+dn+' — فُحص '+scanned+' من '+pool.length+' شارد، نتائج '+hits.length;
+    st.textContent='جارٍ البحث في '+dn+' — فُحص '+scanned+' من '+MAXS+' شارد، نتائج '+hits.length;
   }
+  const secs=((performance.now()-t0)/1000).toFixed(1);
   L.innerHTML='';
-  const head=el('div','stat','نتائج البحث في '+dn+': '+hits.length.toLocaleString('ar-EG')+' — فُحص '+scanned+' من '+pool.length+' شارد'+(scanned<pool.length?' (لو مفيش نتائج كفاية، افتح نوع الجريمة وابحث جواه)':''));
-  L.appendChild(head);
+  L.appendChild(el('div','stat','نتائج البحث في '+dn+': '+hits.length.toLocaleString('ar-EG')+' — فُحص '+scanned+' شارد من '+pool.length+' في '+secs+' ثانية'));
+  if(!hits.length) L.appendChild(el('div','stat','مفيش نتائج بالكلمات دي في النوع المختار. جرّب كلمة واحدة أقصر أو غيّر النوع.'));
   hits.forEach(c=>L.appendChild(caseCard(c)));
 }
 (async()=>{
