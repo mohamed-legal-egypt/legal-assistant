@@ -154,13 +154,18 @@ async function searchAll(){
   const pool=man.shards.filter(s=>s.d===dom).sort((a,b)=>tscore(b)-tscore(a));
   const dn=DNAMES[dom]||dom;
   const st=el('div','stat','جارٍ البحث في '+dn+'…'); L.appendChild(st);
-  const hits=[]; let scanned=0; const MAXS=30;
-  for(const s of pool){
-    if(scanned>=MAXS) break;
-    try{ const arr=await loadShard(s.k); const f=arr.filter(c=>words.every(w=>c.x.includes(w)||c.t.includes(w))); f.slice(0,STOPAT-hits.length).forEach(c=>hits.push(c)); }catch(e){}
-    scanned++;
+  const hits=[]; let scanned=0; const MAXS=48; const CH=8;
+  while(scanned<MAXS && hits.length<STOPAT && scanned<pool.length){
+    const batch=pool.slice(scanned,Math.min(scanned+CH,MAXS));
+    const arrs=await Promise.all(batch.map(async s=>{try{return await loadShard(s.k)}catch(e){return null}}));
+    for(const arr of arrs){
+      if(!arr) continue;
+      const f=arr.filter(c=>words.every(w=>c.x.includes(w)||c.t.includes(w)));
+      f.slice(0,STOPAT-hits.length).forEach(c=>hits.push(c));
+      if(hits.length>=STOPAT) break;
+    }
+    scanned+=batch.length;
     st.textContent='جارٍ البحث في '+dn+' — فُحص '+scanned+' من '+pool.length+' شارد، نتائج '+hits.length;
-    if(hits.length>=STOPAT) break;
   }
   L.innerHTML='';
   const head=el('div','stat','نتائج البحث في '+dn+': '+hits.length.toLocaleString('ar-EG')+' — فُحص '+scanned+' من '+pool.length+' شارد'+(scanned<pool.length?' (لو مفيش نتائج كفاية، افتح نوع الجريمة وابحث جواه)':''));
