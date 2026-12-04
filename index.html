@@ -20,7 +20,7 @@
 </head>
 <body><div id="root"></div>
 <a id="gz-chip" href="gazette/" style="display:none;position:fixed;top:8px;left:8px;z-index:99999;padding:9px 14px;border-radius:999px;background:#9a7b2f;color:#fff;font:600 13px/1 system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.28)">الجريدة الرسمية</a>
-<a id="kb-chip" href="reference3.html" style="position:fixed;top:8px;right:8px;z-index:99999;padding:9px 14px;border-radius:999px;background:#1f6f4a;color:#fff;font:600 13px/1 system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.28)">تحليل الوقائع</a>
+<a id="kb-chip" href="reference3.html" style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:99999;padding:9px 14px;border-radius:999px;background:#1f6f4a;color:#fff;font:600 13px/1 system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.28)">تحليل الوقائع</a>
 
 <script>
 (function(){
@@ -138,6 +138,32 @@
       } else if (tries > 40) clearInterval(iv);
     }, 120);
   }, true);
+  /* ---- تاب حقيقى فى شبكة الأيقونات: تحليل الوقائع ---- */
+  function kbInject(){
+    if (document.getElementById("kb-tab")) return true;
+    var cands = document.querySelectorAll("button,[role=tab],[role=button],a,li,div");
+    var base = null, nav = null;
+    for (var i = 0; i < cands.length; i++){
+      var el = cands[i];
+      if (el.children.length > 3) continue;
+      var lab = gzLabel(el);
+      if (lab !== "القوانين" && lab !== "الأحكام" && lab !== "بحث") continue;
+      if (!el.parentNode || el.parentNode.children.length < 2) continue;
+      base = el; nav = el.parentNode; break;
+    }
+    if (!base) return false;
+    var c = gzClone(base, "\u{1F52C}", "تحليل الوقائع", "kb", "kb-tab");
+    c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); location.href = "reference3.html"; };
+    nav.appendChild(c);
+    var chip = document.getElementById("kb-chip");
+    if (chip) chip.style.display = "none";
+    return true;
+  }
+  var kbTries = 0;
+  var kbTimer = setInterval(function(){
+    kbTries++;
+    if (kbInject() || kbTries > 1200) clearInterval(kbTimer);
+  }, 500);
   var gzTries = 0;
   var gzTimer = setInterval(function(){
     gzTries++;
