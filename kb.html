@@ -64,6 +64,9 @@ function render(filter){
       '<h3>أسئلة المحقق — المتهم</h3>'+li(qs.accused)+
       '<h3>أسئلة المحقق — الضابط</h3>'+li(qs.officer)+
       '<h3>ثغرات الدفاع المحتملة</h3>'+li(c.defenses)+
+      ((c.cases&&c.cases.length)?('<h3>أدلة عملية من وقائع منشورة</h3>'+c.cases.map(function(x){
+         return '<div class="art"><div>'+esc(x.text)+'</div><div class="mut">المصدر: <a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.date)+'</a></div></div>';
+       }).join('')):'')+
       '</div>';
   }).join("");
 }
