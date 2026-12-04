@@ -150,19 +150,20 @@ async function searchAll(){
   const curShard=man.shards.find(s=>s.k===cur);
   const dom=curShard?curShard.d:'criminal';
   const words=q.split(/\s+/).filter(w=>w.length>1);
-  const tscore=s=>{let sc=0;const t=s.t||'';for(const w of words){if(t.includes(w))sc+=10;}return sc;};
+  const tscore=s=>{let sc=0;const t=s.t||'';for(const w of words){if(t.includes(w))sc+=10;else if(w.length>=3&&t.includes(w.slice(0,2)))sc+=4;}return sc;};
   const pool=man.shards.filter(s=>s.d===dom).sort((a,b)=>tscore(b)-tscore(a));
   const dn=DNAMES[dom]||dom;
   const st=el('div','stat','جارٍ البحث في '+dn+'…'); L.appendChild(st);
-  const hits=[]; let scanned=0;
+  const hits=[]; let scanned=0; const MAXS=30;
   for(const s of pool){
+    if(scanned>=MAXS) break;
     try{ const arr=await loadShard(s.k); const f=arr.filter(c=>words.every(w=>c.x.includes(w)||c.t.includes(w))); f.slice(0,STOPAT-hits.length).forEach(c=>hits.push(c)); }catch(e){}
     scanned++;
     st.textContent='جارٍ البحث في '+dn+' — فُحص '+scanned+' من '+pool.length+' شارد، نتائج '+hits.length;
     if(hits.length>=STOPAT) break;
   }
   L.innerHTML='';
-  const head=el('div','stat','نتائج البحث في '+dn+': '+hits.length.toLocaleString('ar-EG')+' — فُحص '+scanned+' من '+pool.length+' شارد');
+  const head=el('div','stat','نتائج البحث في '+dn+': '+hits.length.toLocaleString('ar-EG')+' — فُحص '+scanned+' من '+pool.length+' شارد'+(scanned<pool.length?' (لو مفيش نتائج كفاية، افتح نوع الجريمة وابحث جواه)':''));
   L.appendChild(head);
   hits.forEach(c=>L.appendChild(caseCard(c)));
 }
