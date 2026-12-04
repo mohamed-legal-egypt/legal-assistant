@@ -51,7 +51,7 @@ a{color:var(--acc)}
 </header>
 <main id="list"></main>
 <script>
-const MAN='data/manifest.json';
+const MAN='data/v2/manifest.json';
 let man=null, shards={}, loaded={}, cur='', items=[], shown=0, cite=null;
 const S=f=>f.replace(/^/,'');
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -64,7 +64,7 @@ async function gunzip(buf){
 async function loadShard(k){
   if(shards[k]) return shards[k];
   const m=man.shards.find(s=>s.k===k);
-  const r=await fetch('data/'+k+'.json.gz');
+  const r=await fetch('data/v2/'+k+'.json.gz');
   if(!r.ok) throw new Error('fetch '+r.status);
   const buf=await r.arrayBuffer();
   let txt;
