@@ -142,17 +142,27 @@ async function detail(c){
 }
 const LAW={penal:'قانون العقوبات',arms:'قانون الأسلحة',drugs:'قانون المخدرات',itcrimes:'جرائم تقنية المعلومات',commercial:'القانون التجاري',civil:'القانون المدني',labor2025:'قانون العمل 2025',ps1920:'الأحوال الشخصية 1920',ps1929:'الأحوال الشخصية 1929',psproc:'الإجراءات الأحوال الشخصية',statecouncil:'مجلس الدولة',consumer:'حماية المستهلك',vat:'ضريبة القيمة المضافة',inctax:'الضريبة على الدخل',companies:'الشركات',eviction2022:'إخلاء الأماكن 2022',traffic:'المرور',laundering:'غسل الأموال',terror:'الإرهاب',antiquities:'الآثار',trafficking:'الاتجار بالبشر',environment:'البيئة',illicitgain:'الكسب غير المشروع',inheritance:'الميراث',fraud1941:'قانون الغش 1941',investmentfunds:'توظيف الأموال',socialins1975:'التأمينات 1975',wills:'الوصية'};
 function lawName(l){return LAW[l]||l}
+const DNAMES={criminal:'جنائي',real:'قضايا حقيقية',personal_status:'أحوال شخصية',civil:'مدني',rent_real_estate:'إيجارات',labour:'عمالي',commercial:'تجاري',administrative:'إداري',tax_customs:'ضرائب وجمارك',consumer_banking:'مستهلك وبنوك'};
+const STOPAT=50;
 async function searchAll(){
   const q=(document.getElementById('q').value||'').trim(); if(!q){alert('اكتب كلمة للبحث');return}
   const L=document.getElementById('list'); L.innerHTML='';
-  const st=el('div','stat','جارٍ تحميل كل الشاردات للبحث…'); L.appendChild(st);
-  const hits=[];
-  for(const s of man.shards){
-    try{ const arr=await loadShard(s.k); const f=arr.filter(c=>c.x.includes(q)||c.t.includes(q)); f.slice(0,30).forEach(c=>hits.push(c)); }catch(e){}
-    st.textContent='تم فحص '+s.t+' — نتائج '+hits.length;
+  const curShard=man.shards.find(s=>s.k===cur);
+  const dom=curShard?curShard.d:'criminal';
+  const pool=man.shards.filter(s=>s.d===dom);
+  const dn=DNAMES[dom]||dom;
+  const st=el('div','stat','جارٍ البحث في '+dn+'…'); L.appendChild(st);
+  const hits=[]; let scanned=0;
+  for(const s of pool){
+    try{ const arr=await loadShard(s.k); const f=arr.filter(c=>c.x.includes(q)||c.t.includes(q)); f.slice(0,STOPAT-hits.length).forEach(c=>hits.push(c)); }catch(e){}
+    scanned++;
+    st.textContent='جارٍ البحث في '+dn+' — فُحص '+scanned+' من '+pool.length+' شارد، نتائج '+hits.length;
+    if(hits.length>=STOPAT) break;
   }
-  L.innerHTML='<div class="stat">نتائج البحث: '+hits.length.toLocaleString('ar-EG')+'</div>';
-  hits.slice(0,300).forEach(c=>L.appendChild(caseCard(c)));
+  L.innerHTML='';
+  const head=el('div','stat','نتائج البحث في '+dn+': '+hits.length.toLocaleString('ar-EG')+' — فُحص '+scanned+' من '+pool.length+' شارد');
+  L.appendChild(head);
+  hits.forEach(c=>L.appendChild(caseCard(c)));
 }
 (async()=>{
   const r=await fetch(MAN); man=await r.json();
