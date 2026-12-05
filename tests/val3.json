@@ -1,0 +1,481 @@
+{
+ "name": "val3",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Fresh validation set written after CONC4 shipped; none of its items was used to author or tune any pattern. Used to validate CONC4 honestly.",
+ "scoring": "top1 = first rendered result card matches any expected (law,num).",
+ "counts": {
+  "covered": 19,
+  "uncovered": 4,
+  "judgment": 12
+ },
+ "items": [
+  {
+   "id": "v01",
+   "kind": "real",
+   "query": "التقط المتهم محفظة السيدة من فوق الطاولة في المطعم وخرج بها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "theft"
+  },
+  {
+   "id": "v02",
+   "kind": "real",
+   "query": "أوقف المتهم المجني عليه في الطريق الصحراوي وهدده بسلاح أبيض حتى سلمه نقوده.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "robbery"
+  },
+  {
+   "id": "v03",
+   "kind": "real",
+   "query": "ادعى المتهم أنه وسيط عقاري وقبض مبلغاً من المجني عليه لتأجير شقة لا يملكها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "fraud"
+  },
+  {
+   "id": "v04",
+   "kind": "real",
+   "query": "طعن المتهم المجني عليه بسكين في ذراعه فأحدث جرحاً استلزم العلاج شهراً.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "241"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "assault"
+  },
+  {
+   "id": "v05",
+   "kind": "real",
+   "query": "ضبط المتهم وبحوزته لفافة من الهيروين معدة للبيع وميزان حساس.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "drugs"
+  },
+  {
+   "id": "v06",
+   "kind": "real",
+   "query": "أذاع المتهم عبر مكبر صوت في القرية أن المجني عليه زنى وهو يعلم بكذب ما قاله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    },
+    {
+     "law": "penal",
+     "num": "303"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "defamation"
+  },
+  {
+   "id": "v07",
+   "kind": "real",
+   "query": "أشعل المتهم النار في دكان المجني عليه ليلاً فأتى الحريق على ما فيه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "arson"
+  },
+  {
+   "id": "v08",
+   "kind": "real",
+   "query": "حرر المتهم شيكاً لصالح المجني عليه ثم استرد رصيده من البنك قبل موعد الصرف.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "cheque"
+  },
+  {
+   "id": "v09",
+   "kind": "real",
+   "query": "سلّم صاحب الشركة للمتهم سيارة على سبيل الأمانة فباعها وامتنع عن ردها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "embezzlement"
+  },
+  {
+   "id": "v10",
+   "kind": "real",
+   "query": "خطف المتهم طفلاً وطلب من أهله فدية مقابل إطلاقه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "kidnapping"
+  },
+  {
+   "id": "v11",
+   "kind": "real",
+   "query": "انفجرت أسطوانة غاز في محل المتهم بسبب إهماله في صيانتها فتضرر المحل المجاور.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "civil tort"
+  },
+  {
+   "id": "v12",
+   "kind": "real",
+   "query": "اشترى المجني عليه هاتفاً فوجد به عيباً ورفض البائع إعادته أو رد ثمنه خلال ثلاثين يوماً.",
+   "expected": [
+    {
+     "law": "consumer",
+     "num": "21"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "consumer"
+  },
+  {
+   "id": "v13",
+   "kind": "real",
+   "query": "نفذ المقاول أعمال السباكة على وجه معيب فتسببت في تسرب المياه وتلف التشطيبات.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "650"
+    },
+    {
+     "law": "civil",
+     "num": "648"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "contracting"
+  },
+  {
+   "id": "v14",
+   "kind": "real",
+   "query": "أنهى صاحب العمل خدمة الموظفة وهي في إجازة الوضع.",
+   "expected": [
+    {
+     "law": "labor2025",
+     "num": "55"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "labour maternity"
+  },
+  {
+   "id": "v15",
+   "kind": "real",
+   "query": "لم يقدم الممول إقراره الضريبي وأخفى إيرادات نشاطه عن مصلحة الضرائب.",
+   "expected": [
+    {
+     "law": "inctax",
+     "num": "133"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "tax"
+  },
+  {
+   "id": "v16",
+   "kind": "real",
+   "query": "بلغ الصغير خمس عشرة سنة وطلب البقاء في يد أمه الحاضنة.",
+   "expected": [
+    {
+     "law": "ps1929",
+     "num": "20"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "custody"
+  },
+  {
+   "id": "v17",
+   "kind": "real",
+   "query": "أوقف ضابط الشرطة المتهم في القسم خمسة أيام دون عرضه على النيابة العامة.",
+   "expected": [
+    {
+     "law": "crimproc2025",
+     "num": "112"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "procedure detention"
+  },
+  {
+   "id": "v18",
+   "kind": "real",
+   "query": "سلم المؤجر العين وهي غير صالحة للسكن فطلب المستأجر إنقاص الأجرة.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "565"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "rent defect"
+  },
+  {
+   "id": "v19",
+   "kind": "real",
+   "query": "قبض البائع الثمن وامتنع عن تسليم الشقة للمشتري.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "431"
+    },
+    {
+     "law": "civil",
+     "num": "435"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "sale delivery"
+  },
+  {
+   "id": "v20",
+   "kind": "real",
+   "query": "باع المتهم حقائب تحمل علامة تجارية مقلدة بهدف التداول التجاري.",
+   "expected": [
+    {
+     "law": "ip",
+     "num": "32"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "trademark counterfeit, no concept"
+  },
+  {
+   "id": "v21",
+   "kind": "real",
+   "query": "استعمل المتهم علامة تجارية مسجلة لغيره دون إذن منه.",
+   "expected": [
+    {
+     "law": "ip",
+     "num": "66"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "trademark rights, no concept"
+  },
+  {
+   "id": "v22",
+   "kind": "real",
+   "query": "امتنع الموكل عن سداد أتعاب المحامي بعد انتهاء الخدمة.",
+   "expected": [
+    {
+     "law": "advocacy",
+     "num": "82"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "lawyer fees, no concept"
+  },
+  {
+   "id": "v23",
+   "kind": "real",
+   "query": "طلب المحكوم عليه وقف تنفيذ الحكم عليه أثناء نظر الاستئناف.",
+   "expected": [
+    {
+     "law": "civproc",
+     "num": "287"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "execution during appeal, no concept"
+  },
+  {
+   "id": "w01",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن أحرق المتهم عمداً دفاتر وسجلات أصلية",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "365"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=judge; unused gold item"
+  },
+  {
+   "id": "w02",
+   "kind": "judgment",
+   "query": "في شأن موكلي: أثرى المدعى عليه دون سبب مشروع على حساب المدعي",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "179"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w03",
+   "kind": "judgment",
+   "query": "في شأن موكلي: تمسك المدعى عليه ببطلان العقد لعدم مشروعية السبب",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "141"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w04",
+   "kind": "judgment",
+   "query": "أعان المتهم جانيَ جناية على الفرار مع علمه بارتكابها",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "145"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w05",
+   "kind": "judgment",
+   "query": "عرض المتهم رشوة على موظف عام فلم تقبل منه",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "109 مكرر"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w06",
+   "kind": "judgment",
+   "query": "أحرق المتهم وهو موظف عام أموالاً منقولة للجهة التي يعمل بها",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "117 مكرر"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w07",
+   "kind": "judgment",
+   "query": "تسبب المتهم عمداً في إتلاف خط من خطوط الكهرباء المملوكة للحكومة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "162 مكرر"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w08",
+   "kind": "judgment",
+   "query": "استولى المتهم وهو موظف عام بغير حق على مال جهة عامة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "113"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w09",
+   "kind": "judgment",
+   "query": "خطف المتهم طفلاً من غير تحيل ولا إكراه",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "289"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w10",
+   "kind": "judgment",
+   "query": "أحرز المتهم سلاحاً نارياً بغير ترخيص من وزير الداخلية",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=lawyer; unused gold item"
+  },
+  {
+   "id": "w11",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن أوهم المتهم المجني عليه بوجود مشروع كاذب واستولى منه على مبلغ مالي",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=prosecutor; unused gold item"
+  },
+  {
+   "id": "w12",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن تسبب المتهم خطأً في موت المجني عليه نتيجة إهماله وعدم احترازه أثناء قيادة السيارة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "238"
+    }
+   ],
+   "provenance": "val3 2026-12-06 (written after CONC4 shipped; not used to author or tune any pattern)",
+   "note": "role=prosecutor; unused gold item"
+  }
+ ]
+}
