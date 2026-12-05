@@ -453,3 +453,22 @@ ONLY; ship CONC6 (table + no code change) only if val6 confirms, then live-verif
 remove the debug hooks in the same bundle.
 Structural lesson for the report: concept granularity and article ORDER decide the answer. A concept whose first
 article is a definition (103 = تعريف الموظف العام) can only ever bury the specific incrimination.
+
+## SHIPPED: CONC6 (2026-12-06 01:32) — commit ab1940c, App-CONC6.js, sw cache legal-238099
+val6 (fresh, written after the edits were designed, expectations read from the corpus, not used to design them):
+  in-page   old 13/30 (43.3%) -> new 15/30 (50.0%), top3 21 -> 23, real 4/12 -> 6/12
+  LIVE      CONC6 rendered order 15/30 (50.0%) top3 23/30  <- matches the simulation exactly
+Also measured before shipping: val5 17/32 -> 23/32 (contaminated: val5 chose the edits), val3 12->13, val4 flat,
+heldout 22->21 (-1), live52 33->33 (judgment 9->10).
+What changed (data only, no code): theft += حقيبه ; fraud += اقنع ; weapons += مسدس, بغير ترخيص ;
+civil_tort += بسبب اهمال, نتيجه اهمال ; bribery articles reordered to 104 مكرر, 104, 103, 103 مكرر ;
+public_funds reordered to 113, 112, 116 مكرر (أ). Reason: the block puts a concept's FIRST article at top1, so a
+definition-first list can never surface the specific incrimination.
+Deploy verified: app.js imports App-CONC6.js, Pages serves it (14,368,525 bytes, 200), SW+caches cleared then
+reloaded, performance entries show only App-CONC6.js, title renders, __laSearchCore live. Temporary push token
+deleted and verified 401.
+ROLLBACK: revert to commit 279ef40 (App-CONC5.js) and sw cache legal-238098.
+NEXT: live-remeasure live52/heldout/val3/val4 on CONC6 (rendered order) to confirm the sim's flat/-1 prediction,
+then continue concept coverage work on the fresh failure list (a01 حقيبة snatch, a02 knife robbery, a07
+publication defamation, a09 delivery refusal, a10 tax, b01 threat wording, b02 تسهيل استيلاء, b03/b08 minor
+offences). Debug hooks still in the bundle; remove in the final cleanup bundle.
