@@ -368,3 +368,54 @@ Bottleneck: ce() is a flat keyword-overlap scorer with no IDF; example "أخذ �
 Not done at all: citation checker (P1), provenance labels (P3), gazette coverage (P4), edit gate (P5),
   Android/Windows binaries (P6 - cannot build or verify here).
 Performance baseline: 4.0s cold start, 296MB heap, first search 2.3s, warm search ~0.1s.
+
+## JUDGMENT REGRESSION: DIAGNOSED + FIX MEASURED IN-SIM (2026-12-06 01:15) — NOT SHIPPED
+Question from main: judgment phrasing fell 14/20 -> 10/20. Confirmed real and worse than reported: on the live
+CONC5 bundle the 20 judgment items of live52 score 9/20 top1 (res5, fixed 700/1800ms method).
+Cause, proven item by item: the concept floor INJECTS a concept's 3-6 articles at positions 1..k, so when the
+wrong concept fires it buries the right article. q21 (استولى وهو موظف عام ... مال جهة عامة): ce()'s own top1 is
+penal/113 at 256 = the expected article, but the public-funds concept block pushed it to position 7. Same shape
+on q20, q24, q25, q27, q29, y06, y08, w05, w06, w08. Without injection ce() gets 16/20 judgment on live52 —
+but only 5/18 real, because on narratives the right article is not in ce()'s 25 candidates at all and injection
+is the only thing that retrieves it (x01: ce top1 = trafficking/23 at 118, penal/311 absent).
+So the trade is real: injection buys narratives, costs judgment when the concept mis-fires. The lever is a
+concept-confidence gate, not removing the floor.
+
+Signal found: rare-term coverage of ce()'s own top1. Narrative/judgment split on live52: cov median 0.04 (real)
+vs 0.38 (judgment); val4 0.13 vs 0.32. High cov = the top article is textually anchored = ce is right.
+Rule that measured best (k4/b3): inject the concept block only if
+  cov(ce top1) < T  OR  cov(concept's lead article) >= 0.5 * cov(ce top1).
+Cheap cov = share of the query's non-common tokens present in the article; common = df/N > 2% (313 tokens),
+so it needs only a small stoplist asset, no IDF table at runtime.
+
+Measured in-page (sim14/15/16, same ce() and same concept table as live; per-item results in /tmp/sim16.json):
+  set        live (z0)            b3 gate            delta
+  val2       20/32 (j 2/10)       23/32 (j 5/10)     +3
+  val3       12/35 (j 4/12)       15/35 (j 7/12)     +3
+  val4       12/30 (j 3/8)        13/30 (j 4/8)      +1
+  heldout    22/30 (j 10/11)      21/30 (j 10/11)    -1
+  live52     33/52 (j 9/20)       39/52 (j 15/20)    +6
+  total      99/179               111/179            +12
+IDF-weighted cov (k4) scored the same 111/179, so the cheap stoplist version is not a compromise.
+Rejected variants: intersect-only injection (real 16/18 -> 5/18), concept selection by ce support (no gain),
+injection capped at 3 articles (no top1 gain), pure coverage re-rank (z5, 14/52 live52).
+CONTAMINATION: every set above has now been used to choose the rule, so none of them can validate it.
+NEXT (before any push): write tests/val5.json (~32 fresh items, registers mixed, expectations re-read from the
+corpus), measure z0 vs b3 on val5 ONLY, and ship CONC6 only if val5 confirms. Then live-verify + rendered-order
+measurement, then remove the debug hooks in the same bundle.
+
+## val5 (FRESH, 2026-12-06 01:15) — the b3 gate does NOT generalize. NOT SHIPPED.
+tests/val5.json: 32 fresh items (12 real narratives, 12 judgment phrasings, 6 generated, 2 keyword), written
+AFTER the gate was designed and BEFORE it was measured on them; every expected article's text was read from the
+app corpus (__laDocs) to confirm it says what the item needs. Fixes applied while verifying: j02 -> penal 113
+("أو سهل ذلك لغيره"), j09 -> penal 326 (التهديد بالحصول على مال), j11 wording -> 241 (عجز > 20 يوماً).
+Result (in-page sim17, same ce() and concept table as live):
+  z0 (live, always inject) 17/32 top1 (53.1%), top3 20/32, real 6/12, judgment 7/12, generated 2/6, keyword 2/2
+  b3 (gated injection)     17/32 top1 (53.1%), top3 20/32, IDENTICAL per item - the gate changed nothing.
+So the +12 on the older sets was set-specific: it fires only where ce()'s top1 is already right and the concept
+block buries it, which is common in live52 (my oldest, most-tuned set) and rare in fresh material.
+CONCLUSION: do not ship the gate. The fresh baseline for the live bundle is val5 53.1%, val3 37.1%, val4 43.3%.
+The remaining failures on val5 are of a different kind - wrong concept or no concept at all (r01 got penal 115
+مكرر, r03 got vat/1, r06 got arms/26, r08 got penal/238 instead of civil/163, g02 got penal/280 instead of 336).
+NEXT: the core retrieval prototype (index + IDF over the whole corpus, not just ce()'s 25 candidates) measured
+against ce() on val5 as the fresh set. If it does not beat 53.1% on val5, the 09:30 report says so plainly.

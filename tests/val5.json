@@ -1,0 +1,431 @@
+{
+ "name": "val5",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Fresh validation for the concept-injection gate (CONC6). Written before the gate was measured on it.",
+ "scoring": "top1 = first result card matches any expected (law,num).",
+ "counts": {
+  "real": 12,
+  "judgment": 12,
+  "generated": 6,
+  "keyword": 2
+ },
+ "items": [
+  {
+   "id": "r01",
+   "kind": "real",
+   "query": "حمل المتهم حقيبة السيدة من جانبها على الرصيف ومضى بها راكضا.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r02",
+   "kind": "real",
+   "query": "اعترض المتهم طريق المحصل وأشهر مطواة في وجهه وأخذ ما معه من نقود.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r03",
+   "kind": "real",
+   "query": "أقنع المتهم المجني عليه بأنه يملك شركة استيراد وحصل منه على مبلغ لتشغيله في التجارة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r04",
+   "kind": "real",
+   "query": "ألقى المتهم زجاجة بنزين على دكان جاره وأضرم فيه النار ليلا.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r05",
+   "kind": "real",
+   "query": "ضبط المتهم وبحوزته كمية من الهيروين مقسمة في أكياس صغيرة معدة للبيع.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r06",
+   "kind": "real",
+   "query": "حاز المتهم مسدسا بغير ترخيص داخل سيارته.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r07",
+   "kind": "real",
+   "query": "نشر المتهم على صفحته أن المدعي اختلس أموال الجمعية دون سند.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r08",
+   "kind": "real",
+   "query": "سقطت لافتة من واجهة المحل على سيارة المجني عليه بسبب إهمال التثبيت.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r09",
+   "kind": "real",
+   "query": "أشعل المتهم النار في مخزن الأقمشة المملوك لجاره بسبب خلاف قديم.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r10",
+   "kind": "real",
+   "query": "سرق المتهم دراجة المجني عليه من أمام المسجد في وضح النهار.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r11",
+   "kind": "real",
+   "query": "استولى المتهم على هاتف المجني عليه بعد أن شده من يده وفر.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "r12",
+   "kind": "real",
+   "query": "أوهم المتهم المواطنين بأنه وسيط عقاري وحصل منهم على مبالغ لحجز وحدات غير موجودة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j01",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن طلب المتهم وهو موظف عام مبلغا من صاحب المحل مقابل إنهاء معاملته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "104 مكرر"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j02",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم وهو موظف عام سهل لغيره الاستيلاء على مال جهة عمله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "113"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j03",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن أحدث المتهم بالمجني عليه عاهة مستديمة بضربة على رأسه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "240"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j04",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم خطف المجني عليه بالإكراه وطلب فدية من أهله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j05",
+   "kind": "judgment",
+   "query": "في شأن موكلي: مكث في مركز الشرطة ستة أيام دون عرضه على النيابة.",
+   "expected": [
+    {
+     "law": "crimproc2025",
+     "num": "112"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j06",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن الممول أخفى إيرادات نشاطه في إقرار ضريبي غير صحيح.",
+   "expected": [
+    {
+     "law": "inctax",
+     "num": "133"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j07",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم زور محررا رسميا وقدمه لجهة إدارية للانتفاع به.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j08",
+   "kind": "judgment",
+   "query": "في شأن موكلي: احتجز المدعى عليه شقيقه في غرفة بالشقة دون أمر من سلطة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "280"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j09",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم هدد المجني عليه بإيذائه هو وأسرته إن لم يدفع المبلغ.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "326"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j10",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم أحرز سلاحا ناريا بغير ترخيص.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j11",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم اعتدى بالضرب على المجني عليه فأحدث به إصابات متعددة عجز بسببها عن العمل ثلاثة أسابيع.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "241"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "j12",
+   "kind": "judgment",
+   "query": "في شأن موكلي: ضبط المتهم وبحوزته نبات الحشيش بقصد الاتجار.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "g01",
+   "kind": "generated",
+   "query": "تقدم محمد عبد الرحمن ببلاغ لقسم شرطة أول المدينة يفيد بأنه أثناء عودته من العمل فوجئ بشخصين يستوقفانه ويشهران في وجهه سلاحا أبيض ويستوليان على حقيبته التي تحوي مبلغا ماليا وهاتفه المحمول ثم فرا هاربين، وبضبط المتهمين اعترفا بالواقعة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "g02",
+   "kind": "generated",
+   "query": "أبلغت سيدة بقسم الشرطة بأنها تعرفت على شخص يعمل وسيطا لشراء السيارات ودفعت له مبلغا لشراء سيارة له ثم اختفى دون تسليم السيارة أو رد المبلغ، وبمواجهته اعترف بتلقي المبلغ.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "g03",
+   "kind": "generated",
+   "query": "أثناء مرور قوة أمنية بدائرة قسم ثان المدينة اشتبهت في أحد الأشخاص وعثر معه على كمية من مسحوق الهيروين معدة للبيع ومبلغ مالي من حصيلة البيع.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "g04",
+   "kind": "generated",
+   "query": "ورد بلاغ بنشوب حريق بمخزن مملوك لأحد التجار، وتبين من التحريات أن شخصا أضرم النار في المخزن انتقاما من المالك لخلاف بينهما على إيجار المحل.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "g05",
+   "kind": "generated",
+   "query": "أقام المدعي دعوى يطالب فيها بالتعويض عن الأضرار التي لحقت بسيارته نتيجة سقوط جزء من سور عقار المدعى عليه بسبب إهمال الأخير في صيانته وترميمه.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "g06",
+   "kind": "generated",
+   "query": "أخطرت إدارة الشركة الموظفة بإنهاء خدمتها وهي في إجازة الوضع، دون سبب مشروع ودون الحصول على موافقة الجهة الإدارية المختصة.",
+   "expected": [
+    {
+     "law": "labor2025",
+     "num": "55"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "k01",
+   "kind": "keyword",
+   "query": "تبديد أمانة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  },
+  {
+   "id": "k02",
+   "kind": "keyword",
+   "query": "قذف",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val5 2026-12-06 (written after the b3 gate was designed, before measuring it; expectations read from the app corpus article text)",
+   "note": ""
+  }
+ ]
+}
