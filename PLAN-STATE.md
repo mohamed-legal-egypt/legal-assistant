@@ -302,3 +302,31 @@ Remaining val3 misses (the real problem, all in the core ranker, not the concept
   cluster on neighbouring articles (penal 103/104 for 109 مكرر/113/117 مكرر).
 NEXT: build val4 (fresh, 30+) to validate CONC5 without tuning on it, then attack the core ranker:
 multi-concept merge (stop letting one wrong concept win) and phrase-level keys, measured on val4.
+
+## MEASUREMENT METHOD FIXED (2026-12-06 00:20) — earlier numbers re-checked
+Bug: the batch script set the input and clicked 120ms later; React state sometimes had not committed, so a
+query could be scored on the PREVIOUS query's results. Fixed: 700ms settle before the click, 1800ms after.
+Re-ran all sets on the live CONC5 bundle with the fixed method:
+  val3 13/35 = 37.1% (top3 42.9%, top8 68.6%)   val2 21/32 = 65.6%   live52 33/52 = 63.5%
+  heldout 22/30 = 73.3%   val4 (new, written after CONC5 shipped) 13/30 = 43.3% (top3 50.0%, top8 63.3%)
+The val2/val3/live52/heldout numbers reproduced exactly; the earlier val4 run (33.3%) was the one damaged by
+the lag, so 43.3% is the val4 baseline.
+
+## NEGATIVE RESULTS (simulated in-page against the live bundle's own ce() and concept table)
+Sim harness reproduces the real DOM numbers within ~1 item per set (val4 13/30 both; val3 14 vs 13), so it is
+usable for A/B of concept-layer variants without a push.
+  min spec>=6 before a concept may fire: val4 43%->27%, live52 63%->35%. Much worse. Rejected.
+  two concepts fire (top2): top1 unchanged everywhere, top3 +0..+4. Not worth the risk. Rejected.
+  law-family prior (criminal family boost, procedure-law penalty 0.3-0.5): top1 unchanged on all five sets.
+  Rejected. (It does reorder results - e.g. x01's fourth card moves - but the garbage sits in non-procedure
+  laws like trafficking/23 and dataprotection/49.)
+
+## DIAGNOSIS of the remaining failures (the real bottleneck)
+ce() is a flat keyword-overlap scorer with no IDF. Measured example: "أخذ المتهم ساعة المجني عليه من فوق
+منضدة المتجر" returns trafficking/23 (score 118), dataprotection/49 (98), crimproc/208 مكرر (93) - articles
+that merely repeat common words (المتهم، المجني عليه، من، فوق). The correct article penal/311 scores below
+them. Fixing this needs IDF-weighted scoring (a document-frequency table) or a real inverted index, which is
+a core rewrite, not a patch - and the offline BM25 prototype scored far worse (heldout 10% vs 53%), so it has
+to be built and measured carefully, not rushed.
+STATE FOR THE 09:30 REPORT: fresh-set top1 = 37.1% (val3) and 43.3% (val4); tuned pools 63.5-73.3%; the
+concept layer is at its ceiling and the core scorer is the bottleneck.
