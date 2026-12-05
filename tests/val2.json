@@ -1,0 +1,463 @@
+{
+ "name": "val2",
+ "version": 1,
+ "created": "2026-12-05",
+ "purpose": "Fresh validation set for the app search path. Written AFTER the 24 concept patterns shipped; none of its items was used to author or tune any pattern. Only for before/after measurement on the shipped bundle.",
+ "scoring": "top1 = first result card matches any expected (law,num); top3/top8 = expected appears within first 3/8 cards.",
+ "counts": {
+  "covered": 11,
+  "uncovered": 11,
+  "judgment": 10
+ },
+ "groups": {
+  "A": "covered-domain fact patterns, new wording",
+  "B": "domains with no concept pattern (baseline coverage)",
+  "C": "judgment phrasings from gold.json not used in live52/heldout30 (semi-independent)"
+ },
+ "items": [
+  {
+   "id": "a01",
+   "kind": "real",
+   "query": "في مقهى، أخذ المتهم حقيبة المجني عليه من على الكرسي المجاور وانصرف بها وفيها محفظته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (theft), new wording"
+  },
+  {
+   "id": "a02",
+   "kind": "real",
+   "query": "اعترض المتهم طريق المجني عليه ليلاً وأشهر في وجهه مطواة وطلب منه ما معه من نقود فأعطاه إياها خوفاً من الإيذاء.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    },
+    {
+     "law": "penal",
+     "num": "315"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (robbery)"
+  },
+  {
+   "id": "a03",
+   "kind": "real",
+   "query": "أوهم المتهم المجني عليه بأنه يملك سيارة للبيع وقبض منه مقدماً ثمنها ثم اختفى ولم يسلمه شيئاً.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (fraud)"
+  },
+  {
+   "id": "a04",
+   "kind": "real",
+   "query": "ألقى المتهم كرسياً على المجني عليه فأصاب ساعده بكسر استلزم علاجه أكثر من عشرين يوماً.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "241"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (assault)"
+  },
+  {
+   "id": "a05",
+   "kind": "real",
+   "query": "ضبطت بحوزة المتهم كمية من الحشيش مقسمة في أكياس صغيرة ومبلغ مالي، وأقر بأنه يبيعها للزبائن.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (drugs)"
+  },
+  {
+   "id": "a06",
+   "kind": "real",
+   "query": "نشر المتهم على صفحته أن جاره المعلم سرق أموال المدرسة، ونفى المجني عليه ذلك أمام أهالي القرية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    },
+    {
+     "law": "penal",
+     "num": "303"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (defamation)"
+  },
+  {
+   "id": "a07",
+   "kind": "real",
+   "query": "أعطى المتهم المجني عليه شيكاً مقابل أثاث اشتراه منه، ولما قدمه للبنك رفض الصرف لعدم وجود رصيد.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (cheque)"
+  },
+  {
+   "id": "a08",
+   "kind": "real",
+   "query": "على إثر خلاف على حدود الأرض أشعل المتهم النار في مخزن المجني عليه الملاصق لمسكنه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (arson)"
+  },
+  {
+   "id": "a09",
+   "kind": "real",
+   "query": "احتجز المتهم المجني عليه في شقة ثلاثة أيام لمنعه من السفر حتى يسدد ديناً، دون أمر من جهة مختصة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "280"
+    },
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (kidnapping concept family)"
+  },
+  {
+   "id": "a10",
+   "kind": "real",
+   "query": "أمين المخزن استولى على بضائع سلمها له صاحب العمل على سبيل الأمانة وباعها لحسابه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    },
+    {
+     "law": "penal",
+     "num": "340"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (embezzlement)"
+  },
+  {
+   "id": "a11",
+   "kind": "real",
+   "query": "استأجر المجني عليه شقة ثم توقف عن سداد الأجرة ثلاثة أشهر.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    },
+    {
+     "law": "civil",
+     "num": "563"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, covered domain (lease)"
+  },
+  {
+   "id": "b01",
+   "kind": "real",
+   "query": "سقط جزء من سور عقار المتهم على سيارة المجني عليه فأتلفها بسبب إهماله في صيانته.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, domain with NO concept (civil tort)"
+  },
+  {
+   "id": "b02",
+   "kind": "real",
+   "query": "نفذ المقاول سقف المنزل على وجه معيب فتسربت منه مياه الأمطار وأتلفت الأثاث.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "648"
+    },
+    {
+     "law": "civil",
+     "num": "650"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (contracting)"
+  },
+  {
+   "id": "b03",
+   "kind": "real",
+   "query": "اشترى المجني عليه غسالة فتبين بها عيب صناعي خلال أسبوع، ورفض البائع استبدالها أو رد ثمنها.",
+   "expected": [
+    {
+     "law": "consumer",
+     "num": "21"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (consumer)"
+  },
+  {
+   "id": "b04",
+   "kind": "real",
+   "query": "قبض رجال الضبط على المتهم ووضعوه في مركز الشرطة أربعة أيام قبل عرضه على النيابة العامة.",
+   "expected": [
+    {
+     "law": "crimproc2025",
+     "num": "112"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (criminal procedure)"
+  },
+  {
+   "id": "b05",
+   "kind": "real",
+   "query": "لم يُبلغ مأمور الضبط أهل المتهم المقبوض عليه بتقييد حريته ولم يمكنه من الاتصال بمحاميه.",
+   "expected": [
+    {
+     "law": "crimproc2025",
+     "num": "41"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (criminal procedure)"
+  },
+  {
+   "id": "b06",
+   "kind": "real",
+   "query": "طلب الأب إسقاط حضانة الأم لابنته البالغة ستة عشر عاماً.",
+   "expected": [
+    {
+     "law": "ps1929",
+     "num": "20"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (personal status)"
+  },
+  {
+   "id": "b07",
+   "kind": "real",
+   "query": "فصل صاحب العمل العاملة أثناء إجازة الوضع.",
+   "expected": [
+    {
+     "law": "labor2025",
+     "num": "55"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (labour)"
+  },
+  {
+   "id": "b08",
+   "kind": "real",
+   "query": "أخفى الممول جزءاً من أرباحه وقدم إقراراً ضريبياً ناقصاً.",
+   "expected": [
+    {
+     "law": "inctax",
+     "num": "133"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (tax)"
+  },
+  {
+   "id": "b09",
+   "kind": "real",
+   "query": "باع البائع شقة للمشتري وقبض الثمن وامتنع عن تسليمها.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "431"
+    },
+    {
+     "law": "civil",
+     "num": "435"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (sale delivery)"
+  },
+  {
+   "id": "b10",
+   "kind": "real",
+   "query": "طلب المستأجر إنقاص الأجرة لأن العين أصبحت غير صالحة للانتفاع بها.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "565"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (lease art.565)"
+  },
+  {
+   "id": "b11",
+   "kind": "real",
+   "query": "طلق الزوج زوجته دون رضاها ولا بسبب من قبلها، فطلبت متعة فوق نفقة العدة.",
+   "expected": [
+    {
+     "law": "ps1929",
+     "num": "18 مكرر"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "fact pattern, NO concept (personal status)"
+  },
+  {
+   "id": "c01",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن أحرق المتهم عمداً دفاتر وسجلات أصلية",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "365"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=prosecutor; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c02",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن أثرى المدعى عليه دون سبب مشروع على حساب المدعي",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "179"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c03",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن تمسك المدعى عليه ببطلان العقد لعدم مشروعية السبب",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "141"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c04",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن أعان المتهم جانيَ جناية على الفرار مع علمه بارتكابها",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "145"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c05",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن عرض المتهم رشوة على موظف عام فلم تقبل منه",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "109 مكرر"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c06",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن أحرق المتهم وهو موظف عام أموالاً منقولة للجهة التي يعمل بها",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "117 مكرر"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=prosecutor; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c07",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن تسبب المتهم عمداً في إتلاف خط من خطوط الكهرباء المملوكة للحكومة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "162 مكرر"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c08",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن استولى المتهم وهو موظف عام بغير حق على مال جهة عامة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "113"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c09",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن خطف المتهم طفلاً من غير تحيل ولا إكراه",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "289"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  },
+  {
+   "id": "c10",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن أحرز المتهم سلاحاً نارياً بغير ترخيص من وزير الداخلية",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val2 2026-12-05 (written after the 24 concepts shipped; not used to author or tune any pattern)",
+   "note": "role=judge; gold.json item not used in live52/heldout30; pool inspected in earlier experiments (semi-independent)"
+  }
+ ]
+}
