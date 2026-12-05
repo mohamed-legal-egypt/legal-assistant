@@ -432,3 +432,24 @@ CAVEAT: 'ce alone' here is plain score order; the live UI additionally runs __or
 the shipped no-concept behaviour - but the direction is unambiguous across three sets and two independent builds.
 CONCLUSION: the honest fix is concept-layer breadth and selection (more domains, better keyword sets, and
 choosing the right concept when several fire), not a new ranker. That is the next step.
+
+## CONCEPT-LAYER EDITS measured (2026-12-06 01:19) — best candidate so far, needs val6 before shipping
+Diagnosed every val5 item with the concept that actually fired (probe7 output):
+  no concept fired at all: r01 (حمل الحقيبة), r03 (أقنع...حصل على مبلغ), r06 (حاز مسدسا), r11 (شده من يده), g02
+  wrong concept fired:     r07 اختلس أموال -> public_funds (expected قذف 302), r08/g05 سقوط+اهمال ->
+                           homicide_negligent (expected civil 163), j01/j02 موظف عام -> bribery block whose
+                           FIRST article is 103 (the definition) so the specific 104 مكرر / 113 never reach top1.
+Edits applied in /tmp/concepts37.json (concepts36 + these):
+  theft += حقيبه ; fraud += اقنع ; weapons += مسدس, بغير ترخيص ; civil_tort += بسبب اهمال, نتيجه اهمال
+  bribery article order -> 104 مكرر, 104, 103, 103 مكرر   (definition last, not first)
+  public_funds article order -> 113, 112, 116 مكرر (أ)
+Measured in-page (sim19, same ce() as live):
+  val5  17/32 (53.1%) -> 23/32 (71.9%)   real 6/12 -> 10/12, judgment 7/12 -> 8/12
+  val3  12/35 -> 13/35   val4 12/30 -> 12/30   heldout 22/30 -> 21/30   live52 33/52 -> 33/52 (judgment 9->10)
+  4-set total 63 -> 69.
+CONTAMINATION: val5 was the set I read to choose these edits, so val5 cannot validate them. NEXT: write val6
+(~30 fresh items, expectations read from the corpus, registers mixed), measure concepts36 vs concepts37 on val6
+ONLY; ship CONC6 (table + no code change) only if val6 confirms, then live-verify, rendered-order measure, and
+remove the debug hooks in the same bundle.
+Structural lesson for the report: concept granularity and article ORDER decide the answer. A concept whose first
+article is a definition (103 = تعريف الموظف العام) can only ever bury the specific incrimination.
