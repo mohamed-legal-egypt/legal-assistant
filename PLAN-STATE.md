@@ -345,3 +345,26 @@ The index build in-page took ~1-2s over 19,866 docs; if this is ever shipped the
 offline into a compact asset, not built at startup (P2: no hangs).
 NOTE: 'cov' reranks only ce's 25 candidates plus docs whose coverage >= 50% of the query's idf mass, so the
 ceiling is set by ce's candidate set. A real fix needs the index to BE the retriever.
+
+## PERFORMANCE MEASUREMENT (2026-12-06 00:38) — 390px mobile viewport, cloud browser
+  app.js: 4.07MB decoded (served from cache), App-CONC5.js: 14.37MB decoded / 4.13MB gzip, fetch 2.19s
+  bundle ready at 3.90s after navigation; JS heap after load 296MB; warm search 80-112ms
+  first search after load 2.29s (builds caches), later searches ~0.1s
+  => P2 baseline in hand. 296MB heap and 4s cold start are the real "hangs" cause on a phone.
+
+## 09:30 REPORT DRAFT (send via the 09:20 wake)
+Numbers (all rendered-order, measured on the live bundle):
+  fresh sets: val3 37.1% top1 (13/35), val4 43.3% (13/30)
+  tuned pools: live52 63.5%, val2 65.6%, heldout30 73.3%
+  top3/top8 on val3: 42.9% / 68.6%; on val4: 50.0% / 63.3%
+Shipped and live (each measured, rollback = previous commit + cache version):
+  c8b4e8d score-ordered results; 54c7b2f CONC4 35 concepts; 279ef40 CONC5 concept priority order.
+  Live now: App-CONC5.js, cache legal-238098.
+Honest negatives: min-spec gate, two-concept merge, law-family prior, plain BM25, IDF-coverage re-rank
+  all failed to beat the live configuration on the fresh sets (numbers in this file).
+Bottleneck: ce() is a flat keyword-overlap scorer with no IDF; example "أخذ المتهم ساعة المجني عليه..."
+  ranks trafficking art.23 (118) and data-protection art.49 (98) above penal 311. Needs a real retrieval
+  core (precomputed index + IDF), which is a multi-hour build with real regression risk.
+Not done at all: citation checker (P1), provenance labels (P3), gazette coverage (P4), edit gate (P5),
+  Android/Windows binaries (P6 - cannot build or verify here).
+Performance baseline: 4.0s cold start, 296MB heap, first search 2.3s, warm search ~0.1s.
