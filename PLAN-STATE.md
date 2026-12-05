@@ -259,3 +259,46 @@ Every article verified present in laws_all.json. app.js import -> App-CONC4.js; 
 node --check passes.
 NEXT RUN: push CONC4 (temp token flow), reload twice, measure val2 + live52 + heldout in rendered order,
 then either keep (if val2 top1 rises and live52 does not fall) or roll back to CONC3 / legal-238096.
+
+## CONC4 shipped + measured (2026-12-05 23:47) — commit 54c7b2f, App-CONC4.js, cache legal-238097
+Rendered-order measurement (same method as the baseline), after unregistering the stale service worker:
+  val2:    top1 8/32 25.0% -> 17/32 53.1%;  top3 40.6% -> 71.9%;  top8 65.6% -> 90.6%
+  live52:  top1 29/52 55.8% -> 31/52 59.6%; top3 67.3% -> 69.2%;  top8 82.7% -> 84.6%
+  heldout: top1 16/30 53.3% -> 16/30 53.3%; top3 66.7% -> 73.3%
+CAVEAT: the new concept domains were chosen FROM val2's group-B misses, so val2's jump is partly by
+construction. The untuned evidence is live52 +2 items and heldout +0 top1 / +6 top3.
+
+## val3 (fresh, written after CONC4 shipped) — the honest validation of CONC4
+tests/val3.json: 35 items (19 covered-domain fact patterns, 4 no-concept domains, 12 unused gold judgment
+phrasings), none used to author or tune anything.
+  CONC4 live: top1 9/35 = 25.7%, top3 42.9%, top8 68.6%
+=> CONC4 does NOT generalise beyond the wording the concept keywords cover. 53% on val2 was fitting.
+Observed failure modes on val3: (1) no concept fires when the wording avoids the keys (v01 "التقط محفظة",
+v03, v12, v17); (2) the WRONG concept wins because only the single best concept is used (v02 robbery text ->
+threats 326/327; v04 stab wound -> homicide; v18 rent defect -> lease); (3) articles inside a fired concept
+were re-sorted by article number, so the primary article was not first (v09 341 at 2, v10 290 at 3, v14 55 at 2).
+
+## CONC5 prepared (2026-12-06 00:00) — committed 279ef40, pushed, App-CONC5.js, cache legal-238098
+Change: concept articles keep the concept's own priority order (removed q.sort(__ordE)); maternity 55 before
+54; contracting 650 first. node --check passes. Live load check pending CDN cache expiry (Pages serves
+app.js with max-age=600; App-CONC5.js was 404 for ~45s then 200).
+NEXT: confirm the page loads App-CONC5.js, measure val3 + val2 + live52, keep if val3 top1 rises.
+
+## CONC5 live and measured (2026-12-06 00:05) — App-CONC5.js, cache legal-238098, commit 279ef40
+Rendered order, live page, after clearing the old service worker:
+  val3:    top1 9/35 25.7% -> 13/35 37.1%; top3 42.9% (flat); top8 68.6%
+  val2:    top1 17/32 53.1% -> 21/32 65.6%
+  live52:  top1 31/52 59.6% -> 33/52 63.5%
+  heldout: top1 16/30 53.3% -> 22/30 73.3%
+No set regressed. CAVEAT: the ordering fix was diagnosed from val3 misses, so val3 is a tuning set for it;
+live52/heldout are old tuning pools; the honest generalisation evidence is "no regression anywhere".
+DEPLOY NOTE: GitHub Pages serves app.js with max-age=600 and the app's service worker is cache-first, so a
+pushed bundle can take ~10 minutes to reach a browser that already has the old SW. Verification needs:
+unregister SW + clear caches, fetch app.js with cache:'reload' while the SW is inactive, then reload.
+Remaining val3 misses (the real problem, all in the core ranker, not the concept layer):
+  v01 theft wording with no concept key; v02 robbery -> threats concept; v04 stab -> homicide concept;
+  v03 fraud -> itcrimes; v11 tort -> penal 238; v12 consumer -> civil sale; v17 detention -> crimproc 18;
+  v18 rent -> lease; v19 delivery -> sale; v20/v21 IP; v22 fees; v23 execution; and all 12 judgment items
+  cluster on neighbouring articles (penal 103/104 for 109 مكرر/113/117 مكرر).
+NEXT: build val4 (fresh, 30+) to validate CONC5 without tuning on it, then attack the core ranker:
+multi-concept merge (stop letting one wrong concept win) and phrase-level keys, measured on val4.
