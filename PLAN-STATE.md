@@ -230,3 +230,32 @@ Tried and rejected: generic keyword additions (عرض/شرف/سب/امين/سر�
 NEXT: (1) strengthen the cheque pattern (رصيد/شيك بدون رصيد/ساحب) and re-check live; (2) build a FRESH validation set
 (30+ items, new wording, new areas) so the held-out number can be confirmed honestly; (3) keep the 9:30 progress report
 honest: pool 62.7%, held-out 60% (upper bound), live spot checks.
+
+## FRESH VALIDATION (2026-12-05 23:26) — rendered-order measurement, the honest baseline
+Built tests/val2.json: 32 items written AFTER the patterns, never used to author or tune one
+(11 covered-domain fact patterns, 11 no-concept domains, 10 unused gold judgment phrasings).
+Measured by typing each query into the live page and reading the result cards in rendered order.
+  live52 (tuning pool): top1 29/52 = 55.8%  top3 67.3%  top8 82.7%
+  val2  (fresh):        top1  8/32 = 25.0%  top3 40.6%  top8 65.6%   (covered 36% / no-concept 18% / judgment 20%)
+  heldout30:            top1 16/30 = 53.3%  top3 66.7%  top8 70.0%
+CORRECTION: the 62.7% reported earlier came from an in-page SIMULATION of the concept floor, not the
+rendered order. Rendered order for the same bundle is 55.8%. Only rendered-order numbers from now on.
+WHY val2 is low: concept matching is literal substring on the normalized query, so fresh wording misses
+("احتجز" vs "احتجاز", "اعترض طريق" vs "اعتراض الطريق"), and with no concept firing the plain keyword
+scorer is weak (detention query -> itcrimes art.9 first).
+NEGATIVE RESULT (offline, no push): plain BM25 over the same corpus with a light stemmer scores far WORSE
+(heldout 10.0% top1 vs 53.3%). Do not swap ce() for plain BM25.
+ALSO: runtime injection cannot test concept DATA — the bundle is an ES module, so `var __LA_CONCEPTS`
+is module-scoped and `window.__LA_CONCEPTS` does nothing (test came back byte-identical: val2 8/32,
+live52 29/52, heldout 16/30). Concept data changes must be shipped to be measured.
+
+## CONC4 prepared (2026-12-05 23:31) — committed locally, NOT pushed
+App-CONC4.js = App-CONC3.js with the concept table expanded 24 -> 35 (adds civil_tort 163, contracting
+648/650/651, consumer 21/24, illegal_detention 280, proc_detention 112/113, arrest_rights 41, custody
+ps1929 20, maternity labour2025 54/55, tax_evasion inctax 133/134, sale_delivery 431/435, rent_defect
+565, divorce_mutaa 18 مكرر) and drops the generic keys that made wrong concepts fire (cyber: موقع/حساب/
+بيانات/بريد/واتساب/فيسبوك/انترنت; theft: اختلس -> embezzlement; forgery: شيك -> cheque).
+Every article verified present in laws_all.json. app.js import -> App-CONC4.js; sw.js -> legal-238097.
+node --check passes.
+NEXT RUN: push CONC4 (temp token flow), reload twice, measure val2 + live52 + heldout in rendered order,
+then either keep (if val2 top1 rises and live52 does not fall) or roll back to CONC3 / legal-238096.
