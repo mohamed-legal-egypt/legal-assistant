@@ -1,0 +1,405 @@
+{
+ "name": "val6",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Second fresh set to validate the concept-table edits (concepts36 vs concepts37).",
+ "scoring": "top1 = first result card matches any expected (law,num).",
+ "counts": {
+  "real": 12,
+  "judgment": 12,
+  "generated": 4,
+  "keyword": 2
+ },
+ "items": [
+  {
+   "id": "a01",
+   "kind": "real",
+   "query": "أمسك المتهم بمحفظة المجني عليه من جيبه الخلفي في الحافلة ونزل مسرعا.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a02",
+   "kind": "real",
+   "query": "أشهر المتهم سكينا في وجه صاحب الكشك وأخذ إيراد اليوم.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a03",
+   "kind": "real",
+   "query": "أقنع المتهم المجني عليه بأنه مندوب شركة وأخذ منه مبلغا لتوريد بضاعة لم تصل.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a04",
+   "kind": "real",
+   "query": "أضرم المتهم النار في مخزن جاره ليلا.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a05",
+   "kind": "real",
+   "query": "عثر مع المتهم على أقراص مخدرة بقصد الاتجار.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a06",
+   "kind": "real",
+   "query": "حمل المتهم بندقية خرطوش دون ترخيص.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a07",
+   "kind": "real",
+   "query": "نشر المتهم على صفحته أن المدعي سارق.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a08",
+   "kind": "real",
+   "query": "تسربت مياه من شقة المدعى عليه إلى شقة المدعي بسبب إهمال في السباكة.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a09",
+   "kind": "real",
+   "query": "رفض البائع تسليم الثلاجة للمشتري بعد دفع الثمن.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "431"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a10",
+   "kind": "real",
+   "query": "أخفى المتهم إيرادات نشاطه في دفاتر غير رسمية.",
+   "expected": [
+    {
+     "law": "inctax",
+     "num": "133"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a11",
+   "kind": "real",
+   "query": "تأخر المقاول عن تنفيذ أعمال العزل على الوجه المتفق عليه.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "650"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "a12",
+   "kind": "real",
+   "query": "زور المتهم شهادة جامعية وقدمها لجهة العمل للانتفاع بها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b01",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم أخذ مالا من المجني عليه بتهديده بإفشاء أمور مخدشة لشرفه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "326"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b02",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم استولى على مال جهة عمله بصفته موظفا عاما.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "113"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b03",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم ضرب المجني عليه فأحدث به جرحا توقف عن العمل بسببه خمسة عشر يوما.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "242"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b04",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المستأجر امتنع عن سداد الأجرة المتفق عليها.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b05",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن الممول لم يقدم إقراره الضريبي في الميعاد.",
+   "expected": [
+    {
+     "law": "inctax",
+     "num": "133"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b06",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم قذف المجني عليه في صحيفة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b07",
+   "kind": "judgment",
+   "query": "في شأن موكلي: نفذ المقاول الأعمال على وجه معيب فتسربت المياه.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "650"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b08",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم حاز جوهرا مخدرا بقصد التعاطي.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "37"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b09",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم تسبب خطأ في موت المجني عليه أثناء قيادته بسرعة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "238"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b10",
+   "kind": "judgment",
+   "query": "في شأن موكلي: لم يعرض المقبوض عليه على النيابة العامة فور القبض.",
+   "expected": [
+    {
+     "law": "crimproc2025",
+     "num": "112"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b11",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم خطف طفلا ولم يكن الخطاب مصحوبا بطلب فدية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "289"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "b12",
+   "kind": "judgment",
+   "query": "في شأن موكلي: رفض البائع تسليم المبيع بعد قبض الثمن.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "431"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "c01",
+   "kind": "generated",
+   "query": "أبلغ أحد المواطنين قسم الشرطة بأنه أثناء سيره في شارع فرعي اعترضه شخصان وطلبا منه هاتفه فرفض فأشهر أحدهما سلاحا أبيض في وجهه واستوليا على الهاتف والمحفظة ولاذا بالفرار.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "c02",
+   "kind": "generated",
+   "query": "تقدم تاجر ببلاغ ضد شخص تعامل معه بموجب شيك لسداد ثمن بضاعة وتبين أن الحساب مغلق وقت تقديم الشيك للصرف.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "c03",
+   "kind": "generated",
+   "query": "ورد بلاغ بنشوب حريق في محل ملابس، وتبين أن أحد الأشخاص ألقى مادة سريعة الاشتعال وأشعل النار فيه انتقاما من المالك.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "c04",
+   "kind": "generated",
+   "query": "تقدمت موظفة بشكوى بأن الشركة أنهت خدمتها أثناء تمتعها بإجازة الوضع، وقدمت مستندات تثبت الإنهاء والمخاطبة الإدارية.",
+   "expected": [
+    {
+     "law": "labor2025",
+     "num": "55"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "d01",
+   "kind": "keyword",
+   "query": "نصب",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  },
+  {
+   "id": "d02",
+   "kind": "keyword",
+   "query": "حيازة سلاح",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val6 2026-12-06 (written after concepts37 was designed; expectations read from the app corpus article text; not used to design the edits)",
+   "note": ""
+  }
+ ]
+}
