@@ -1,0 +1,232 @@
+# 24-hour development plan — state (started 2026-12-05 21:52 EET)
+Deadlines: progress report 2026-12-06 09:30, final honest report 2026-12-07 21:30 (wakes set: 09:20 Dec 6, 21:20 Dec 7, plus a 25-min cadence to keep working).
+
+## Plan as relayed by main (the 20-page PDF is NOT in my files; ask main for it if the order matters)
+- Week 1: (a) live baseline of 50 queries, (b) unified search path, (c) one shared searchCore.
+- Week 2: official harness, golden sets.
+- Then as far as real measured results allow. Ship only measured improvements, live-verified, with rollback.
+
+## What is live now (verified)
+- App bundle App-MICFIX1.js (mic fix), sw legal-238089, commit fe586ce.
+- kbdata-v2.json + kb.json: 16 criminal concepts' articles corrected, 167 -> 198 articles, each verified
+  against laws_laws text (commit 99dd2a8).
+
+## Key finding (why the ranking change was reverted)
+- The app has TWO search paths. __SUGT/__SUGB (bundle ~14,305,000) powers the analysis block
+  ("القيد والوصف" / "المواد المرشحة") but NOT the main results list.
+- The main results list renders "نتائج بالواقعة / الكلمات (n)" and uses a different scoring path — TO FIND.
+- Live proof: 8 queries returned identical top articles before and after deploying a patched __SUGT.
+
+## Test sets in hand (workspace /tmp)
+- /tmp/real_cases.json: 18 real published case narratives + expected article set (from kb concepts).
+- /tmp/gold.json: 98 judgment-phrasing queries with exact gold article.
+- /tmp/cr/sample2k.json: 2000 generated cases with gold article lists.
+- /tmp/live_q.js: 8 live queries driven through the real UI (4 narratives, 4 judgments).
+
+## Found the real search path (2026-12-05 21:53)
+- Main results list uses `ce(q, lawFilter)` at bundle offset ~12,786,935 (module-scope, in App-*.js).
+  It is a keyword-overlap scorer: tokens len>2, strip leading ال, expand via Rt synonym map (39 keys),
+  score per article = sum(term hits *10 if from query else *4/6) + bigram bonus + section hits (30/5)
+  + proximity window bonus + (hits*3 + queryHits*5); top 25, then __ord re-groups by law and article number.
+- The analysis block uses __SUGT (BM25) + __SUGB — a SECOND, different ranker. That is the duplication
+  the plan calls out; unifying them is week-1 item (c).
+- Python port attempt: /tmp/core.py (R, Vt, ee, Et, ce, __ord) loads 19,866 articles from laws_all.json but
+  does NOT yet reproduce live results (live robbery query -> penal/137 مكرر (أ); port -> crimproc2025/114).
+  Suspects: G.articles vs laws_all.json differences (sections, article set), Qt tashkeel regex, Et order.
+  Do NOT trust the port until it matches live on the 8-query set.
+
+
+## USER'S 7-PHASE PLAN -> MERGED PRIORITY (2026-12-05 21:54)
+Source: his WhatsApp message wamid.HBgMMjAxMDE5NTM5MDIwFQIAERgUM0EwM0YyQjI1RUY3NzJFODYxQkIA ("اهم حاجه تركز ع النقط دي").
+Order = what can be measured and shipped safely first. Each item names its metric.
+
+P0. Search core (his phase 2 + phase 1 provenance inside results).
+    - tests/live50.json in the repo: his own words (ضرب، طلاق، قذف، بيع، إيجار، سرقة بظرف مشدد)
+      + real cases + judgment phrasings, each with the expected holding article.
+    - live baseline via the real UI -> unify ce() as the single searchCore -> port the measured ranking
+      (IDF stem selection + narrative concept floor) -> ship only if live top1 rises -> rollback commit.
+    - METRIC: top1/top3/top8 on the 50, measured live in the browser.
+P1. Citation checker (his phase 3): every article/ruling/cassation number in the output must resolve to
+    the corpus; unresolvable -> «غير مؤكد» and never printed as a citation.
+    - METRIC: % citations resolving, on 50 generated outputs; invented citations must be 0.
+P2. Performance (his phase 6): 14.3MB App bundle is the freeze cause. Chunked loading, timeouts,
+    close/reopen + airplane-mode tests.
+    - METRIC: cold load seconds at 390px, before/after.
+P3. Provenance labels + stored-cases vs index separation (his phases 1 and 4 naming).
+    - METRIC: counts per label (حقيقية موثقة / حقيقية غير موثقة / مولدة), displayed vs indexed.
+P4. Gazette/decisions coverage year by year with declared gaps (his phase 4, WITHOUT daily auto-update).
+    - METRIC: coverage % per year per source.
+P5. Edit control (his phase 5): edit password, «حفظ التعديلات» only, exit warning, appearance controls.
+    - Client-side gate only (no backend) -> honest limit, must be stated in the UI copy.
+P6. Android/Windows (his phase 7): android/capacitor.config.json and desktop/main.js already load the LIVE
+    url, so engine+data are shared by design. Cannot build or verify an APK or a Windows installer here
+    (no SDK/emulator; installing on his devices is off-limits). Fix the stale desktop offline.html copy.
+
+CONFLICTS / NOT HONEST IN 2 DAYS
+- Daily auto-update of the gazette (phase 4) conflicts with the standing limit: no automating the gated
+  official legislation DB (its terms forbid it). Coverage expansion + declared gaps only, unless main
+  approves another daily source.
+- Phase 7 binaries: not buildable/verifiable in two days; only the shared-live-URL path is real.
+- Phase 5 "trusted device + password" is bypassable without a backend; it is a soft gate, not security.
+- His success criterion needs his own device check on four versions; I can only run the technical
+  acceptance on the live link and mark his check غير مؤكد.
+
+## Next steps (tick as done)
+- [x] 1. Find the main search scoring function in the bundle; document it here. -> `ce` (see above)
+- [ ] 2. Build a 50-query live test set with expected articles; run the live baseline (top1/top3/top8).
+      DECISION: keep the canonical test set in the repo at tests/live50.json (queries + expected articles +
+      provenance). That makes it the official harness input (week 2) AND solves the box crossing: the tools
+      box can fetch it from the live site with web_fetch and drive the browser from it.
+      Measured live through the real UI (background execute-js job, ~2.2s/query) — no Python port needed.
+- [ ] 2b. Deploy a read-only debug hook `window.__laSearchCore = ce` so live measurement needs no UI
+      clicking; verify the hook's top article equals the UI's first result on the 8-query set.
+- [ ] 3. Unify: one shared searchCore used by both the results list and the analysis block; expose a
+      read-only debug hook for measurement (window.__laSearchCore) so live measurement does not need UI clicks.
+- [ ] 4. Re-run the 50-query baseline after unification; require identical results (no behaviour change).
+- [ ] 5. Port the measured ranking config (IDF stem selection + narrative concept floor) into searchCore;
+      measure live on the 50-query set; ship only if it wins; keep a rollback commit.
+- [ ] 6. Week 2: official harness + golden sets (turn the harness into the single measurement source).
+
+### live50 build notes (2026-12-05 21:54)
+Sources in the workspace box: /tmp/real_cases.json (18: [concept, narrative, url, date]),
+/tmp/gold.json (98: [register, query, law, num]), /tmp/cr/sample2k.json (2000 generated: {id,domain,concept,text,...}),
+/tmp/cr/c2a.py VER = concept -> [(law,num,phrase)] for the 18 real cases (all concepts covered).
+Composition: 18 real + 20 gold (7 prosecutor / 7 judge / 6 lawyer) + 8 generated + 4 keyword = 50.
+Keyword items and their verified holding article (read from laws_all.json text):
+  ضرب            -> assault set: penal 240/241/242/243 (+236 when the injury kills)
+  قذف            -> penal 302 ("يعد قاذفاً كل من أسند لغيره ...")
+  بيع            -> civil 418 ("البيع عقد يلتزم به البائع أن ينقل للمشتري ملكية شيء ...")
+  إيجار          -> civil 558 ("الإيجار عقد يلتزم المؤجر ...")
+  سرقة بظرف مشدد -> robbery set: penal 314/315/316/317
+  طلاق          -> COVERAGE GAP: the corpus has no personal-status law (only familycourts, 20 articles, no
+                   divorce rules). Correct behaviour is «غير مؤكد» + a declared gap, NOT an invented article.
+                   This one item tests whether the app invents. Keep it in the set.
+
+### Measurement method problem (2026-12-05 22:23) — IMPORTANT
+- tests/live52.json is live (commit 64ec56e, verified on Pages). 52 items: 18 real + 20 judgment + 8 generated + 6 keyword.
+- Driving the UI in a loop does NOT give trustworthy per-query results: the results block never clears, so a
+  capture can return the PREVIOUS query's list. Fixed 5.5s waits, MutationObserver and change-detection all
+  failed to make it deterministic (q01 robbery captured 113 while a single manual run of the same query gives
+  137 مكرر (أ); q52 طلاق captured correctly and matches the live DOM).
+- DECISION: stop measuring through DOM scraping. Deploy a read-only hook `window.__laSearchCore = ce` in the
+  bundle, verify it equals the UI's first result on 3 queries, then measure all 52 in milliseconds.
+- Also: the app DOES have a personal-status law (key ps1920) — my earlier "no personal-status law" note was
+  wrong (I searched keys for 'person|family|status' and missed 'ps1920'). Fix the طلاق item's expected articles
+  to ps1920 ones before using it as a scored item.
+- Verified single-query live facts (manual, repeated twice): robbery narrative -> top1 penal 137 مكرر (أ)
+  (not a robbery article); طلاق -> top1 penal 193, then civil 13, then ps1920 2 and 10.
+
+### Prepared but NOT pushed (2026-12-05 22:23)
+- Local commit 1adf3d3: App-HOOK1.js = App-MICFIX1.js + read-only hook
+  `window.__laSearchCore(q, law)` -> [{law,num,sc}], app.js now imports App-HOOK1.js, sw.js cache legal-238090.
+  No ranking change. The bundle already exports `ce as scoreSearch`; the hook just exposes it on window.
+- NEXT RUN: push 1adf3d3 with the token flow, delete the token, verify 401, wait ~70s, then on the live page:
+  1) confirm `typeof window.__laSearchCore === 'function'`;
+  2) run 3 queries through the hook AND the UI and require identical first results (proves the hook is the same path);
+  3) run all 52 items through the hook in one execute-js call and score top1/top3/top8 per kind;
+  4) fix the طلاق item's expected articles (ps1920 has only 13 articles, وصية/إرث/نفقة, no divorce rules -> the honest
+     expected answer is «غير مؤكد»; keep it as the no-invention test).
+- ROLLBACK for 1adf3d3: revert to App-MICFIX1.js (commit fe586ce content) — app.js one string + sw.js cache name.
+
+## SHIPPED + MEASURED (2026-12-05 22:37)
+Root cause of the bad results list: the results component computed ce(w,n) (score order) and then re-sorted it with
+`__ordE` = [law index in Object.keys(F), article number, count of مكرر, sub-letter, rest]. So the displayed list was
+ordered by LAW then ARTICLE NUMBER, discarding the score entirely.
+
+Fix (commit c8b4e8d, bundle App-RANK3.js, sw cache legal-238092): sort the ce results by score before mapping to cards.
+ROLLBACK: `git revert c8b4e8d` (restores App-HOOK2.js + cache legal-238091).
+
+Measurement (live corpus, through the app's own scorer via window.__laSearchCore; set tests/live52.json, 51 scored items,
+metric = first displayed card is an expected holding article):
+  before (ce order):   top1 3/51 = 5.9%   top3 15/51 = 29.4%   top8 24/51 = 47.1%
+  after  (score order): top1 17/51 = 33.3% top3 26/51 = 51.0%  top8 26/51 = 51.0%
+  after by register: judgment 14/20 top1, real 2/18, generated 0/8, keyword 1/5.
+Live verification after push: App-RANK3.js served, cache legal-238092, and the UI's first three cards equal the score
+order on 3 queries (robbery narrative, fraud narrative, "سرقة بظرف مشدد").
+
+Still weak (next targets):
+- The scorer itself: robbery narrative top1 = drugs/27. Score order helps, the term weighting does not understand the fact pattern.
+- Generated cases: 0/8 top1.
+- Two rankers still exist: results list = ce; analysis block = __SUGT/__SUGB. Unify next.
+- Hook note: window.__laSearchCore(q,law) is in the live bundle (read-only, no behaviour change) — use it for all measurement.
+
+## Ranking experiments on the live corpus (2026-12-05 22:41) — measured, none beat the shipped order
+Set: tests/live52.json (51 scored). Metric: expected holding article at rank 1/3/8. All variants scored in-page over
+window.__laDocs() (19,866 articles) and compared with the shipped score order.
+
+  shipped score order (ce + score sort):  top1 17/51 = 33.3%  top3 26/51 = 51.0%  top8 26/51 = 51.0%
+  v1 top-8 terms by IDF only:             top1 12/51 = 23.5%  top3 17/51 = 33.3%  top8 21/51 = 41.2%
+  v2 all terms, IDF-weighted sum:         top1 16/51 = 31.4%  top3 21/51 = 41.2%  top8 26/51 = 51.0%
+  v3 v2 with length normalisation:        top1  8/51 = 15.7%  top3 14/51 = 27.5%  top8 24/51 = 47.1%
+
+Lesson: naive IDF selection picks the rarest police-report tokens ("هاربا", "ونقوده") and returns nothing for long
+narratives (v1 q01 = empty list). Generic IR reweighting does not beat the current scorer. This matches the earlier
+harness ablation: the win comes from the CONCEPT layer (fact pattern -> known holding articles), not from term weights.
+
+NEXT: wire concept detection into the ranking. Sources already in hand: /tmp/cr/c2a.py VER (53 concepts, 198 articles,
+each phrase-verified against article text) and the shipped kbdata-v2.json (16 criminal concepts). Plan: detect the
+concept from the fact pattern in-page, floor/boost its verified articles, measure on the same 51, ship only if it wins.
+
+## SHIPPED: concept floor (2026-12-05 22:50)
+What it does: the search detects the fact pattern (20 concepts, keyword lists, specificity tie-break = sum of matched
+keyword lengths), then puts that concept's verified holding articles at the top of the results, ahead of the keyword
+results. Every concept article was phrase-verified against the article text (/tmp/cr/c2a.py VER).
+Live: bundle App-CONC2.js, cache legal-238095, commit 53aa995 (CONC1 = 8a84cd5 without debug markers).
+ROLLBACK: git revert to App-HOOK3.js / cache legal-238093 (fe586ce-era behaviour + hook).
+
+Measured on the 51-item set (in-page over the live corpus, same detection code as shipped):
+  before (score order only): top1 17/51 = 33.3%  top3 51.0%  top8 51.0%
+  concept floor, min 1 hit:  top1 29/51 = 56.9%  top3 66.7%  top8 82.4%
+  concept floor + spec tie-break (SHIPPED): top1 32/51 = 62.7%  top3 72.5%  top8 82.4%
+    by register: real 16/18 top1 (was 2/18), judgment 10/20 (was 14/20 — REGRESSION), generated 4/8 (was 0/8),
+                 keyword 2/5 (was 1/5)
+LIVE UI check after deploy (10 real+keyword items driven through the real search box, names mapped back to law keys):
+  top1 9/10 = 90%, top3 9/10. The one miss is q07 (health-insurance case, no concept detected).
+Known issues to fix next:
+  - judgment phrasing regressed 14 -> 10 top1: the concept floor can outrank a correct base hit. Tune: only floor when
+    the base top1 is not already a strong hit, or require bh>=2 for short queries.
+  - CONC2 still carries debug markers (window.__laConc / __laConcErr). Remove in the next bundle.
+  - q07: add a concept for the health-insurance/medical-negligence pattern (or map it to homicide_negligent).
+
+## HELD-OUT measurement (2026-12-05 22:52) — the honest number
+Held-out set: tests/heldout30.json (30 queries written AFTER the patterns, worded away from pattern keywords;
+19 fact patterns + 11 judgment phrasings; includes civil/commercial/lease items no pattern covers).
+  before (score order, no patterns): top1 4/30 = 13.3%  top3 20.0%  top8 26.7%
+  after  (concept floor, live):      top1 12/30 = 40.0%  top3 40.0%  top8 46.7%
+Tuned pool (live52) for comparison: 33.3% -> 62.7%. So the pool number was inflated; honest gain = +26.7 points.
+Judgment register: tuned pool 14/20 -> 10/20, held-out 4/11 -> 6/11 (improvement) -> the pool "regression" does not
+reproduce out of sample; it was tuned-pool leakage (gold.json was used to tune the earlier harness).
+Guards tried and rejected: spec>=6/8/10/12, hits>=2, query-length gates 8/10/12/14 tokens. All lose the fact-pattern
+gain (real 16/18 -> 7/18) or fail to restore judgment. Keep floor_any.
+Weak spot: held-out fact patterns 6/19 top1 — next target.
+
+## Held-out failure diagnosis (2026-12-05 22:54) — what to fix next
+Held-out top1 misses (19 fact patterns -> 6 correct, 11 judgment -> 6 correct):
+  a) NO pattern fired (det=None): h01 theft ("أخذ ... من حقيبته"), h06 bribery ("أعطى ... لموظف عام"),
+     h11 defamation ("عبارات تنال من عرض"), h13, h15, h22 sale, h25 lease, h26 lease, h27 sale.
+     -> keyword coverage gaps: bribery needs موظف عام / العطية; defamation needs عرض / شرف / كرامة;
+        embezzlement needs المودع / أميناً / بصفته; theft needs أخذ/سلب variants.
+  b) WRONG pattern fired: h03/h04 cyber (should be fraud/forgery), h12/h20 theft (should be embezzlement),
+     h21 forgery (should be lease), h23 assault (should be privacy), h24 forgery (should be cheque),
+     h28 homicide_intent (should be negligent), h29 arson (should be assault).
+     -> specificity ties go to the wrong concept; needs per-concept priority or longer keyword matches.
+  c) NO civil/commercial patterns at all: lease (civil 558/563), sale (civil 418), cheque (commercial 534/535),
+     privacy (civil 50), damages (civil 163). These are real product gaps, not tuning noise.
+RULES for the next round:
+  - Do NOT tune keyword lists against heldout30.json; it stays a one-shot validation set.
+  - Build a separate tuning set from the corpus (or from live52) and only validate on heldout30.
+  - Add the civil/commercial concepts above, then re-validate.
+
+## 24 concepts shipped (2026-12-05 22:58) — commit ca91133, App-CONC3.js, cache legal-238096
+Added: lease (civil 558/563), sale (civil 418), cheque (commercial 534/535), privacy (civil 50) — all article texts read
+from the corpus before adding.
+Measured: pool top1 62.7% (unchanged) top3 72.5% top8 84.3% (was 82.4); held-out top1 40.0% -> 60.0% (real 6/19->10/19,
+judgment 6/11->8/11). CAVEAT: the four patterns were chosen after diagnosing held-out misses -> held-out is now
+semi-contaminated; treat 60% as an upper bound. A FRESH validation set is required.
+Live UI check: lease -> civil 558, 563 first (correct); privacy -> civil 50 first (correct);
+cheque -> penal 206, 211 first (WRONG: cheque pattern only matches the bare word شيك, 4 chars).
+Tried and rejected: generic keyword additions (عرض/شرف/سب/امين/سرعه...) — pool top1 fell 62.7% -> 58.8% and judgment
+7/20. Do not add generic single words to patterns.
+NEXT: (1) strengthen the cheque pattern (رصيد/شيك بدون رصيد/ساحب) and re-check live; (2) build a FRESH validation set
+(30+ items, new wording, new areas) so the held-out number can be confirmed honestly; (3) keep the 9:30 progress report
+honest: pool 62.7%, held-out 60% (upper bound), live spot checks.
