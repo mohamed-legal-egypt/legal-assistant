@@ -1,0 +1,466 @@
+{
+ "name": "heldout30",
+ "version": 1,
+ "created": "2026-12-05",
+ "purpose": "Held-out set: written after the concept patterns, deliberately worded away from the pattern keywords. Only for before/after measurement.",
+ "counts": {
+  "real": 19,
+  "judgment": 11
+ },
+ "items": [
+  {
+   "id": "h01",
+   "kind": "real",
+   "query": "أخذ المتهم هاتف المجني عليه من حقيبته داخل المترو دون علمه وفر مسرعاً.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h02",
+   "kind": "real",
+   "query": "أرسل المتهم رسائل للمجني عليه يهدده فيها بإفشاء صور خاصة عنه إن لم يدفع مبلغاً من المال.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "326"
+    },
+    {
+     "law": "penal",
+     "num": "327"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h03",
+   "kind": "real",
+   "query": "انتحل المتهم صفة موظف بالبنك وأقنع المجني عليه بتحويل مبلغ إلى حساب آخر.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h04",
+   "kind": "real",
+   "query": "قدّم المتهم للمجني عليه ورقة منسوبة إلى جهة حكومية بعد إحداث تغيير في بياناتها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    },
+    {
+     "law": "penal",
+     "num": "215"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h05",
+   "kind": "real",
+   "query": "ضبط المتهم وبحوزته كمية من مخدر الكوكايين مقسمة في أكياس صغيرة مع ميزان.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    },
+    {
+     "law": "drugs",
+     "num": "38"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h06",
+   "kind": "real",
+   "query": "أعطى المتهم مبلغاً من المال لموظف عام مقابل إنجاز معاملة له بالمخالفة لواجبات وظيفته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    },
+    {
+     "law": "penal",
+     "num": "103 مكرر"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h07",
+   "kind": "real",
+   "query": "أحدث المتهم بالمجني عليه إصابة بآلة حادة نتج عنها عاهة مستديمة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "240"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h08",
+   "kind": "real",
+   "query": "طعن المتهم المجني عليه بسكين في صدره قاصداً إزهاق روحه فتوفي على الفور.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "234"
+    },
+    {
+     "law": "penal",
+     "num": "230"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h09",
+   "kind": "real",
+   "query": "احتجاز المتهم المجني عليه في غرفة مقفلة وطلب من أسرته مبلغاً مقابل إطلاق سراحه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    },
+    {
+     "law": "penal",
+     "num": "289"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h10",
+   "kind": "real",
+   "query": "أشعل المتهم النار في مسكن المجني عليه أثناء الليل فأتت على محتوياته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    },
+    {
+     "law": "penal",
+     "num": "257"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h11",
+   "kind": "real",
+   "query": "نشر المتهم على صفحته عبارات تنال من عرض المجني عليه وكرامته أمام الناس.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    },
+    {
+     "law": "penal",
+     "num": "306"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h12",
+   "kind": "real",
+   "query": "اختلس المتهم المبلغ المودع تحت يده بصفته أميناً على خزينة الشركة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    },
+    {
+     "law": "penal",
+     "num": "342"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h13",
+   "kind": "judgment",
+   "query": "وحيث إن الواقعة كما استقرت في يقين المحكمة تتمثل في قيام المتهم بالاستيلاء على المنقول المملوك للمجني عليه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h14",
+   "kind": "judgment",
+   "query": "وحيث إن أركان جريمة التزوير قد توافرت في حق المتهم بإحداث تغيير في محرر رسمي.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h15",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت أن المتهم أعطى العطية لموظف عام للإخلال بواجبات وظيفته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h16",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم قتل المجني عليه عمداً مع سبق الإصرار والترصد.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "230"
+    },
+    {
+     "law": "penal",
+     "num": "234"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h17",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم حاز جوهراً مخدراً بقصد الاتجار به.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h18",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم أسند إلى المجني عليه أموراً مخلة بشرفه أمام عدد من الناس.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h19",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم استولى على مال الغير باستخدام طرق احتيالية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h20",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم اختلس المال المسلّم إليه بسبب وظيفته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    },
+    {
+     "law": "penal",
+     "num": "112"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h21",
+   "kind": "real",
+   "query": "رفض المؤجر تسليم العين المؤجرة للمستأجر بعد توقيع عقد الإيجار واستلام الأجرة.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h22",
+   "kind": "real",
+   "query": "امتنع البائع عن نقل ملكية الشيء المبيع للمشتري بعد تمام البيع ودفع الثمن.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "418"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h23",
+   "kind": "real",
+   "query": "اعتدى المتهم على حرمة الحياة الخاصة للمجني عليه بالتقاط صور له في مكان خاص.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "50"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h24",
+   "kind": "real",
+   "query": "حرر المتهم شيكاً على البنك دون أن يكون له رصيد قائم وقابل للسحب.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    },
+    {
+     "law": "commercial",
+     "num": "535"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h25",
+   "kind": "real",
+   "query": "أخل المستأجر بالتزامه بسداد الأجرة الشهرية في المواعيد المتفق عليها.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    },
+    {
+     "law": "civil",
+     "num": "563"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h26",
+   "kind": "judgment",
+   "query": "وحيث إن العلاقة بين الطرفين علاقة إيجارية يحكمها عقد الإيجار المبرم بينهما.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h27",
+   "kind": "judgment",
+   "query": "وحيث إن البيع قد تم بين الطرفين ونقلت الملكية إلى المشتري بتمام العقد.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "418"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h28",
+   "kind": "real",
+   "query": "تسبب المتهم بخطئه في موت المجني عليه أثناء قيادته السيارة بسرعة زائدة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "238"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h29",
+   "kind": "real",
+   "query": "أطلق المتهم النار من سلاحه على المجني عليه فأصابه في ساقه دون قصد قتله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "241"
+    },
+    {
+     "law": "penal",
+     "num": "242"
+    },
+    {
+     "law": "penal",
+     "num": "240"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  },
+  {
+   "id": "h30",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم تسبب خطأً في إصابة المجني عليه بإهمال منه أثناء العمل.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "244"
+    },
+    {
+     "law": "penal",
+     "num": "238"
+    }
+   ],
+   "provenance": "held-out 2026-12-05",
+   "note": ""
+  }
+ ]
+}
