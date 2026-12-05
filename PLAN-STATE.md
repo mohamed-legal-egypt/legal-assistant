@@ -330,3 +330,18 @@ a core rewrite, not a patch - and the offline BM25 prototype scored far worse (h
 to be built and measured carefully, not rushed.
 STATE FOR THE 09:30 REPORT: fresh-set top1 = 37.1% (val3) and 43.3% (val4); tuned pools 63.5-73.3%; the
 concept layer is at its ceiling and the core scorer is the bottleneck.
+
+## IDF-COVERAGE PROTOTYPE (2026-12-06 00:31) — tested in-page, NOT shipped
+Built an in-page inverted index over __laDocs() (19,866 articles, stemmed tokens, stopword-filtered) and
+re-ranked ce()'s candidates by rare-term coverage (sum of idf of query terms present / total idf).
+  set      ce (live)   cov-only      mix 50/50     ce*(0.25+cov)
+  val4     43%         43%           43%           43%
+  val3     37%         43%           43%           43%
+  val2     66%         72%           69%           72%
+  live52   63%         67%           65%           65%
+  heldout  73%         70%           73%           73%
+Mixed: +2..+6 on three sets, -1 on heldout, flat on val4. Within noise except val3/val2. NOT SHIPPED.
+The index build in-page took ~1-2s over 19,866 docs; if this is ever shipped the index must be precomputed
+offline into a compact asset, not built at startup (P2: no hangs).
+NOTE: 'cov' reranks only ce's 25 candidates plus docs whose coverage >= 50% of the query's idf mass, so the
+ceiling is set by ce's candidate set. A real fix needs the index to BE the retriever.
