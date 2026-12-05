@@ -21,14 +21,13 @@
   function applyColors() {
     var c = E.colors, st = document.getElementById('la-ed-css');
     if (!st) { st = document.createElement('style'); st.id = 'la-ed-css'; document.head.appendChild(st); }
-    var page = c.page || DEF.page, panel = c.panel || DEF.panel,
-        tiles = c.tiles || DEF.tiles, input = c.input || DEF.input, bd = c.border || DEF.border;
-    st.textContent =
-      'html,body,#root,.la-page{background:' + page + '!important}' +
-      '.la-app{background:' + panel + '!important}' +
-      '.la-nav,.la-card,.la-role{background:' + tiles + '!important}' +
-      '.la-input{background:' + input + '!important}' +
-      '.la-card,.la-role,.la-input,.la-nav{border-color:' + bd + '!important}';
+    var r = [];
+    if (c.page) r.push('html,body,#root,.la-page{background:' + c.page + '!important}');
+    if (c.panel) r.push('.la-app{background:' + c.panel + '!important}');
+    if (c.tiles) r.push('.la-nav,.la-card,.la-role:not(.la-on){background:' + c.tiles + '!important}');
+    if (c.input) r.push('.la-input{background:' + c.input + '!important}');
+    if (c.border) r.push('.la-card,.la-role:not(.la-on),.la-input,.la-nav{border-color:' + c.border + '!important}');
+    st.textContent = r.join('');
   }
 
   /* ---------- النصوص ---------- */
