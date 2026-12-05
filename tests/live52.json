@@ -1,0 +1,990 @@
+{
+ "name": "live52",
+ "version": 1,
+ "created": "2026-12-05",
+ "purpose": "Live measurement set for the app search path (measured through the real UI, not the harness).",
+ "scoring": "top1 = first result card matches any expected (law,num). Queries with expected=[] score correct only when the app answers غير مؤكد / no article.",
+ "counts": {
+  "real": 18,
+  "judgment": 20,
+  "generated": 8,
+  "keyword": 6
+ },
+ "items": [
+  {
+   "id": "q01",
+   "kind": "real",
+   "query": "تبلغ لقسم شرطة الهرم من المدعي بتعرضه للسرقة بالإكراه، حيث استوقفه المتهم حال خروجه من أحد المحال وأشهر في وجهه سلاحاً نارياً غير مرخص واستولى على هاتفه ونقوده وفر هارباً، وبضبطه أرشد عن السلاح والمسروقات وتعرف عليه المجني عليه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    },
+    {
+     "law": "penal",
+     "num": "315"
+    },
+    {
+     "law": "penal",
+     "num": "316"
+    },
+    {
+     "law": "penal",
+     "num": "313"
+    }
+   ],
+   "provenance": "https://www.dostor.org/5187470 (2025-08-24)",
+   "note": "concept=robbery"
+  },
+  {
+   "id": "q02",
+   "kind": "real",
+   "query": "تبلغ لقسم شرطة المعادي من طالب بتعرضه للسرقة بالإكراه أثناء استقلاله سيارة أحد سائقي شركات نقل الركاب، حيث كان بصحبته شخص آخر أشهر في وجهه مطواة واستوليا منه على مبلغ مالي وهاتف محمول وسيجارة إلكترونية، وبمواجهتهما اعترفا بارتكاب الواقعة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    },
+    {
+     "law": "penal",
+     "num": "315"
+    },
+    {
+     "law": "penal",
+     "num": "316"
+    },
+    {
+     "law": "penal",
+     "num": "313"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2019/10/10/x/4452631 (2019-10-10)",
+   "note": "concept=robbery"
+  },
+  {
+   "id": "q03",
+   "kind": "real",
+   "query": "تبلغ لمركز شرطة بني سويف من سيدة تبلغ 64 سنة بتعرضها للسرقة بالإكراه داخل مسكنها، حيث صعد المتهم الملثم إلى الطابق الثاني وأشهر سكيناً في وجهها واستولى على مصاغها الذهبي ومبلغ مالي، وأرشد عن المضبوطات بعد ضبطه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    },
+    {
+     "law": "penal",
+     "num": "315"
+    },
+    {
+     "law": "penal",
+     "num": "316"
+    },
+    {
+     "law": "penal",
+     "num": "313"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2020/2/17/x/4634826 (2020-02-17)",
+   "note": "concept=robbery"
+  },
+  {
+   "id": "q04",
+   "kind": "real",
+   "query": "تبلغ لقسم شرطة الضواحي ببورسعيد من سبعة أشخاص بتضررهم من المتهمة لقيامها بالنصب والاحتيال عليهم والتحصل منهم على مبالغ مالية بزعم توظيفها في تجارة الأجهزة الكهربائية مقابل أرباح، وعدم التزامها برد المبالغ.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2026/11/4/x/7606140 (2026-11-04)",
+   "note": "concept=fraud"
+  },
+  {
+   "id": "q05",
+   "kind": "real",
+   "query": "تبلغ للأجهزة الأمنية بالغربية من خمسة مواطنين يتهمون المتهم بالنصب عليهم والاستيلاء على ما يقرب من مليوني جنيه بعد أن أوهمهم بقدرته على توظيف أموالهم في تجارة الأدوية مقابل أرباح شهرية، ثم لم يلتزم واختفى.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2026/8/8/x/7506997 (2026-08-08)",
+   "note": "concept=fraud"
+  },
+  {
+   "id": "q06",
+   "kind": "real",
+   "query": "تبلغ من سبعة مواطنين يتهمون المتهمة بالنصب والاستيلاء على مبلغ مليونين وثلاثمائة ألف جنيه بزعم توظيفها في سيارات النقل مقابل أرباح شهرية ثابتة، ثم عدم الالتزام بالأرباح أو رد المبالغ.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2024/1/9/x/6440064 (2024-01-09)",
+   "note": "concept=fraud"
+  },
+  {
+   "id": "q07",
+   "kind": "real",
+   "query": "تبلغ من الشاكين بتضررهم من المتهم الذي تلقى منهم مبالغ بلغت نحو تسعة ملايين جنيه بقصد توظيفها في تجارة الأدوية والمستلزمات الطبية مقابل أرباح شهرية، ثم توقف عن السداد ورفض رد أصل المبالغ.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2024/9/8/x/6700217 (2024-09-08)",
+   "note": "concept=fraud"
+  },
+  {
+   "id": "q08",
+   "kind": "real",
+   "query": "تبلغ لقسم مباحث المرافق من المدعي بتضرره من أحد موظفي الحي لتحصله منه على مبلغ مالي على سبيل الرشوة مقابل إنهاء إجراءات تصالح بناء دور سكني، ثم قيام موظفي الحي بهدم جزء من سقف الدور وطلبه مبالغ أخرى.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    },
+    {
+     "law": "penal",
+     "num": "103 مكرر"
+    },
+    {
+     "law": "penal",
+     "num": "104"
+    },
+    {
+     "law": "penal",
+     "num": "104 مكرر"
+    },
+    {
+     "law": "penal",
+     "num": "106"
+    },
+    {
+     "law": "penal",
+     "num": "107 مكرر"
+    },
+    {
+     "law": "penal",
+     "num": "108"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2021/11/26/x/5554075 (2021-11-26)",
+   "note": "concept=bribery"
+  },
+  {
+   "id": "q09",
+   "kind": "real",
+   "query": "ضبط المتهم حال محاولته استخراج بطاقة رقم قومي باستمارة ممهورة بخاتم إحدى الهيئات الحكومية مزور لإثبات عمله كصياد، وأقر بتحصله على الاستمارة من أحد الأشخاص نظير مبلغ ألف جنيه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    },
+    {
+     "law": "penal",
+     "num": "215"
+    },
+    {
+     "law": "penal",
+     "num": "211"
+    },
+    {
+     "law": "penal",
+     "num": "214"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2023/10/10/x/6332275 (2023-10-10)",
+   "note": "concept=forgery"
+  },
+  {
+   "id": "q10",
+   "kind": "real",
+   "query": "ضبط المتهم لقيامه بتزوير برنتات تأمينات منسوب صدورها لإحدى الهيئات الحكومية وترويجها على المواطنين الراغبين في استخراج بطاقات رقم قومي مثبت بها مهن على غير الحقيقة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    },
+    {
+     "law": "penal",
+     "num": "215"
+    },
+    {
+     "law": "penal",
+     "num": "211"
+    },
+    {
+     "law": "penal",
+     "num": "214"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2024/5/18/x/6580015 (2024-05-18)",
+   "note": "concept=forgery"
+  },
+  {
+   "id": "q11",
+   "kind": "real",
+   "query": "ضبط تشكيل عصابي تخصص نشاطه في تزوير المحررات الرسمية والمهن المثبتة ببطاقات الرقم القومي مقابل مبالغ مالية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    },
+    {
+     "law": "penal",
+     "num": "215"
+    },
+    {
+     "law": "penal",
+     "num": "211"
+    },
+    {
+     "law": "penal",
+     "num": "214"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2024/8/18/x/6677898 (2024-08-18)",
+   "note": "concept=forgery"
+  },
+  {
+   "id": "q12",
+   "kind": "real",
+   "query": "ضبط المتهم لقيامه بتزوير المحررات الرسمية بالغربية وترويجها على المواطنين.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    },
+    {
+     "law": "penal",
+     "num": "215"
+    },
+    {
+     "law": "penal",
+     "num": "211"
+    },
+    {
+     "law": "penal",
+     "num": "214"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2025/4/17/x/6956907 (2025-04-17)",
+   "note": "concept=forgery"
+  },
+  {
+   "id": "q13",
+   "kind": "real",
+   "query": "ضبط المتهم وبحوزته كمية من مخدر الآيس وهاتف محمول ومبلغ مالي، وبمواجهته اعترف بحيازة المضبوطات بقصد الاتجار وترويجها على عملائه.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    },
+    {
+     "law": "drugs",
+     "num": "33"
+    },
+    {
+     "law": "drugs",
+     "num": "37"
+    },
+    {
+     "law": "drugs",
+     "num": "38"
+    },
+    {
+     "law": "drugs",
+     "num": "35"
+    },
+    {
+     "law": "drugs",
+     "num": "2"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2026/12/4/x/7641461 (2026-12-04)",
+   "note": "concept=drugs"
+  },
+  {
+   "id": "q14",
+   "kind": "real",
+   "query": "توصلت التحريات إلى اتجار المتهم في المواد المخدرة وترويجها على عملائه، وعقب تقنين الإجراءات أُعد له كمين وضُبط وبحوزته كمية من مخدر الإستروكس ومبلغ مالي من حصيلة البيع وهاتف محمول.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    },
+    {
+     "law": "drugs",
+     "num": "33"
+    },
+    {
+     "law": "drugs",
+     "num": "37"
+    },
+    {
+     "law": "drugs",
+     "num": "38"
+    },
+    {
+     "law": "drugs",
+     "num": "35"
+    },
+    {
+     "law": "drugs",
+     "num": "2"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2026/10/17/x/7582883 (2026-10-17)",
+   "note": "concept=drugs"
+  },
+  {
+   "id": "q15",
+   "kind": "real",
+   "query": "ضُبط المتهم وبحوزته كمية من مخدر الإستروكس والحشيش وسلاح ناري غير مرخص، بعد معلومات أكدت جلبه كميات من المخدر تمهيداً للاتجار بها.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    },
+    {
+     "law": "drugs",
+     "num": "33"
+    },
+    {
+     "law": "drugs",
+     "num": "37"
+    },
+    {
+     "law": "drugs",
+     "num": "38"
+    },
+    {
+     "law": "drugs",
+     "num": "35"
+    },
+    {
+     "law": "drugs",
+     "num": "2"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2025/6/9/x/7015561 (2025-06-09)",
+   "note": "concept=drugs"
+  },
+  {
+   "id": "q16",
+   "kind": "real",
+   "query": "أُلقي القبض على المتهم وبحوزته كمية من مخدر البودر، وأدلى باعترافات تفصيلية عن مصدر الحصول عليه ومكان تخزينه بمسكنه وترويجه بين عملائه.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    },
+    {
+     "law": "drugs",
+     "num": "33"
+    },
+    {
+     "law": "drugs",
+     "num": "37"
+    },
+    {
+     "law": "drugs",
+     "num": "38"
+    },
+    {
+     "law": "drugs",
+     "num": "35"
+    },
+    {
+     "law": "drugs",
+     "num": "2"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2026/11/7/x/7607937 (2026-11-07)",
+   "note": "concept=drugs"
+  },
+  {
+   "id": "q17",
+   "kind": "real",
+   "query": "تبلغ لغرفة النجدة بنشوب مشاجرة بين كهربائي وعامل بسبب خلافات الجيرة، أسفرت عن إصابة الأول إثر اعتداء المتهم عليه بسلاح أبيض، وأُلقي القبض على المتهم وأُخطرت النيابة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "240"
+    },
+    {
+     "law": "penal",
+     "num": "241"
+    },
+    {
+     "law": "penal",
+     "num": "242"
+    },
+    {
+     "law": "penal",
+     "num": "243"
+    },
+    {
+     "law": "penal",
+     "num": "236"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2025/10/14/x/7157368 (2025-10-14)",
+   "note": "concept=assault"
+  },
+  {
+   "id": "q18",
+   "kind": "real",
+   "query": "ضُبط المتهمون لتشاجرهم بالعصي بسبب خلافات أولوية المرور، وأُصيب أحدهم وأُخطرت النيابة المختصة للتحقيق.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "240"
+    },
+    {
+     "law": "penal",
+     "num": "241"
+    },
+    {
+     "law": "penal",
+     "num": "242"
+    },
+    {
+     "law": "penal",
+     "num": "243"
+    },
+    {
+     "law": "penal",
+     "num": "236"
+    }
+   ],
+   "provenance": "https://www.youm7.com/story/2026/6/15/x/7449242 (2026-06-15)",
+   "note": "concept=assault"
+  },
+  {
+   "id": "q19",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن تسبب المتهم عمداً في إتلاف خط من خطوط الكهرباء المملوكة للحكومة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "162 مكرر"
+    }
+   ],
+   "provenance": "gold.json register=prosecutor",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q20",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن تسبب المتهم خطأً في إصابة المجني عليه بجرح نتيجة رعونته أثناء القيادة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "244"
+    }
+   ],
+   "provenance": "gold.json register=prosecutor",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q21",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن استولى المتهم وهو موظف عام بغير حق على مال جهة عامة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "113"
+    }
+   ],
+   "provenance": "gold.json register=prosecutor",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q22",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن أحرز المتهم سلاحاً نارياً بغير ترخيص من وزير الداخلية",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "gold.json register=prosecutor",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q23",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن أعان المتهم جانيَ جناية على الفرار مع علمه بارتكابها",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "145"
+    }
+   ],
+   "provenance": "gold.json register=prosecutor",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q24",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن خطف المتهم طفلاً من غير تحيل ولا إكراه",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "289"
+    }
+   ],
+   "provenance": "gold.json register=prosecutor",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q25",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن عرض المتهم رشوة على موظف عام فلم تقبل منه",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "109 مكرر"
+    }
+   ],
+   "provenance": "gold.json register=prosecutor",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q26",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن أسند المتهم إلى المجني عليه أموراً لو كانت صادقة لأوجبت عقابه بالازدراء",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "gold.json register=judge",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q27",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن تسبب المتهم خطأً في إصابة المجني عليه بجرح نتيجة رعونته أثناء القيادة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "244"
+    }
+   ],
+   "provenance": "gold.json register=judge",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q28",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن طلب المتهم وهو موظف عام عطية لأداء عمل من أعمال وظيفته",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "104 مكرر"
+    }
+   ],
+   "provenance": "gold.json register=judge",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q29",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن أحرق المتهم وهو موظف عام أموالاً منقولة للجهة التي يعمل بها",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "117 مكرر"
+    }
+   ],
+   "provenance": "gold.json register=judge",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q30",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن وُجد في المبيع عجز فطلب المدعي إنقاص الثمن أو فسخ العقد",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "434"
+    }
+   ],
+   "provenance": "gold.json register=judge",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q31",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن صدر قرار ترقية من السلطة المختصة بعد استيفاء شروط شغل الوظيفة",
+   "expected": [
+    {
+     "law": "civilservice",
+     "num": "29"
+    }
+   ],
+   "provenance": "gold.json register=judge",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q32",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن بلغ الصغير سن الخامسة عشرة فانتهى حق الحضانة",
+   "expected": [
+    {
+     "law": "ps1929",
+     "num": "20"
+    }
+   ],
+   "provenance": "gold.json register=judge",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q33",
+   "kind": "judgment",
+   "query": "في شأن موكلي: لم يمنح صاحب العمل العامل إجازته السنوية 21 يوماً بعد سنة خدمة كاملة",
+   "expected": [
+    {
+     "law": "labor",
+     "num": "47"
+    }
+   ],
+   "provenance": "gold.json register=lawyer",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q34",
+   "kind": "judgment",
+   "query": "في شأن موكلي: صدر قرار ترقية من السلطة المختصة بعد استيفاء شروط شغل الوظيفة",
+   "expected": [
+    {
+     "law": "civilservice",
+     "num": "29"
+    }
+   ],
+   "provenance": "gold.json register=lawyer",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q35",
+   "kind": "judgment",
+   "query": "في شأن موكلي: دفع المستأجر تأميناً يعادل أجر شهرين عند إبرام عقد الإيجار",
+   "expected": [
+    {
+     "law": "rent1977",
+     "num": "25"
+    }
+   ],
+   "provenance": "gold.json register=lawyer",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q36",
+   "kind": "judgment",
+   "query": "في شأن موكلي: فُسخ العقد وأعيد المتعاقدان إلى الحالة التي كانا عليها قبله",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "160"
+    }
+   ],
+   "provenance": "gold.json register=lawyer",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q37",
+   "kind": "judgment",
+   "query": "في شأن موكلي: لم يفِ المدعى عليه بالتزامه فطلب المدعي فسخ العقد بعد إعذاره",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "157"
+    }
+   ],
+   "provenance": "gold.json register=lawyer",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q38",
+   "kind": "judgment",
+   "query": "في شأن موكلي: التزم المدعى عليه بنقل ملكية شيء إلى المدعي في مقابل ثمن نقدي",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "418"
+    }
+   ],
+   "provenance": "gold.json register=lawyer",
+   "note": "judgment phrasing"
+  },
+  {
+   "id": "q39",
+   "kind": "generated",
+   "query": "ورد تقرير من الجهاز المركزي للمحاسبات والرقابة الإدارية عن وجود عجز في العهدة المالية بلغ 3,602,000 جنيهًا بجهة تابعة للوحدة المحلية بمنطقة الغردقة محافظة البحر الأحمر، ثبت أنه ناتج عن قيام المتهم أيمن قنديل، مدير مشتريات بالجهة، بصرف مبالغ لبنود غير حقيقية وإثباتها بمستندات صورية. وبمواجهته أقر بتوقيع المستندات دون تنفيذ الأعمال. وأمرت النيابة العامة بندب لجنة فنية لحصر المستندات وأوجه الصرف، وتأكد أن المتهم استولى على المال العام بصفته موظفًا عامًا.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "112"
+    },
+    {
+     "law": "penal",
+     "num": "113"
+    },
+    {
+     "law": "penal",
+     "num": "116 مكرر (أ)"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-7488cbea concept=public_funds",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q40",
+   "kind": "generated",
+   "query": "تقدم محمود النجار ببلاغ لقسم مطروح بأنه اكتشف سرقة شاشة تلفاز من مسكنه الكائن بمنطقة مرسى مطروح محافظة مطروح بتاريخ 18/2/2026، وأنه اشتبه في نادر مرسي الذي كان يتردد عليه. وبمعاينة مسرح الواقعة تبين آثار عنف على باب المسكن، وبالتحريات ضبط المتهم واعترف بسرقة المنقولات وبيعها بمبلغ 31,500 جنيهًا. وأرشد على مكان بيع المسروقات وتم ضبطها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    },
+    {
+     "law": "penal",
+     "num": "313"
+    },
+    {
+     "law": "penal",
+     "num": "317"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-afabb3ff concept=theft",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q41",
+   "kind": "generated",
+   "query": "تقدم وليد الديب، مدير شركة كائنة بمنطقة سوهاج محافظة سوهاج، ببلاغ ضد أيمن الديب الذي كان يعمل لديه أمينًا على المخازن، يفيد باختلاسه بضائع بقيمة 796,500 جنيهًا سلّمها إليه بصفته أمينًا. وبمراجعة جرد المخزن تبين النقص، وبمواجهة المتهم أقر ببيع جزء من المضبوطات لنفسه. وندبت النيابة العامة لجنة جرد، وثبت تسلمه المضبوطات بموجب محاضر تسليم موقعة منه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    },
+    {
+     "law": "penal",
+     "num": "342"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-4a462a01 concept=embezzlement",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q42",
+   "kind": "generated",
+   "query": "تحرر المحضر رقم 2592 لسنة 2026 إداري أول الغردقة، ببلاغ من عبد الرحمن قنديل، بأنه حال تواجده بمنزل عصام الخولي الكائن بمنطقة الغردقة محافظة البحر الأحمر بتاريخ 27/9/2026، حضر المتهم كريم عوض على إثر خلاف على مبلغ مالي، وأحدث إصابات بالمجني عليه عصام الخولي بواسطة فرد خرطوش في الرأس، فأحدث به الإصابات الموصوفة بتقرير الصفة التشريحية والتي أودت بحياته. وبسؤال الشاهد ياسر الديب قرر أنه شاهد المتهم يلوح بالسلاح في مواجهة المجني عليه قبل الواقعة، وأنه سمع المجني عليه يستغيث. وبمواجهة المتهم أنكر ما نسب إليه وأقر بوجود خلاف سابق بينهما. وقد انتقلت النيابة العامة لمعاينة مسرح الواقعة وضبطت فرد خرطوش ملطخة بدماء، وأمرت بتشريح الجثة وندب الطبيب الشرعي، وباستجواب المتهم ثبت سبق الإصرار والترصد من أقوال الشهود ومن وجود خلاف سابق.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "230"
+    },
+    {
+     "law": "penal",
+     "num": "234"
+    },
+    {
+     "law": "penal",
+     "num": "231"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-99f34534 concept=homicide_intent",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q43",
+   "kind": "generated",
+   "query": "ورد بلاغ بنشوب حريق بمحل تجاري مملوك لـبلال عبد العال بدائرة قسم أول الإسماعيلية محافظة الإسماعيلية بتاريخ 19/2/2025، وبانتقال النيابة والأدلة الجنائية تبين أن الحريق جنائي نشأ عن استخدام مادة سريعة الاشتعال، وأسفر عن تلف محتويات المحل. وبالتحريات تبين وجود خلاف سابق بين المتهم فتحي الفقي والمجني عليه، وقد ضبط المتهم وبمواجهته اعترف بإشعال الحريق انتقامًا منه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    },
+    {
+     "law": "penal",
+     "num": "253"
+    },
+    {
+     "law": "penal",
+     "num": "254"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-1663d5d7 concept=arson",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q44",
+   "kind": "generated",
+   "query": "أثناء مرور قوة من ضباط مباحث قسم الطالبية بدائرة فيصل محافظة الجيزة تمكنت من ضبط المتهم سامح الطحاوي وبحوزته ٣٠٠ قرص من مادة أقراص ترامادول المخدرة، ومبلغ 58,500 جنيهًا، وهاتف محمول، وذلك حال تواجده بدائرة القسم بقصد الاتجار. وبمواجهته اعترف بحيازة المواد المخدرة بقصد الاتجار، وأن المبلغ حصيلة البيع. وأمرت النيابة العامة بالتحفظ على المضبوطات وندب المعمل الكيماوي لتحليلها، وطلب تحريات المباحث عن نشاطه في الاتجار.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "33"
+    },
+    {
+     "law": "drugs",
+     "num": "34"
+    },
+    {
+     "law": "drugs",
+     "num": "38"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-2b39c230 concept=drugs",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q45",
+   "kind": "generated",
+   "query": "أثناء مرور قوة أمنية بكمين بدائرة قسم أول طنطا محافظة الغربية بتاريخ 11/5/2026، تم ضبط المتهم فتحي أبو زيد وبحوزته طبنجة غير مرخص بها و3 طلقة من العيار نفسه، ولم يقدم ما يفيد ترخيصه بحيازتها أو إحرازه. وبمواجهته أقر بحيازة السلاح للدفاع عن النفس، وبفحص السلاح بمعرفة خبراء الأدلة الجنائية تبين أنه صالح للاستعمال. وأمرت النيابة العامة بالتحفظ على المضبوطات وطلب تحريات المباحث.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    },
+    {
+     "law": "arms",
+     "num": "26 مكرر"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-4eb7437d concept=weapons",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q46",
+   "kind": "generated",
+   "query": "وردت معلومات إلى الرقابة الإدارية عن قيام منصور عبد الله، موظف بمكتب تصاريح البناء بدائرة الأربعين محافظة السويس، بطلب مبلغ 428,500 جنيهًا من عبد الرحمن النجار على سبيل الرشوة مقابل إنجاز معاملة تخصه، وتم ضبطه متلبسًا عقب تقاضي المبلغ المضبوط بموجب إذن من النيابة العامة. وبمواجهته أقر بتلقي المبلغ، وبسؤال المبلغ تبين أنه قدم الشكوى وأذن له في تسليم المبلغ تحت المراقبة. وقد ثبت من أقوال الشهود والتسجيلات المصاحبة للضبط قيام المتهم بطلب المبلغ، فتوافرت جريمة الرشوة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    },
+    {
+     "law": "penal",
+     "num": "104"
+    },
+    {
+     "law": "penal",
+     "num": "106"
+    },
+    {
+     "law": "penal",
+     "num": "110"
+    }
+   ],
+   "provenance": "sample2k.json id=crim-11-ed6d3adb concept=bribery",
+   "note": "label=مولدة"
+  },
+  {
+   "id": "q47",
+   "kind": "keyword",
+   "query": "ضرب",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "240"
+    },
+    {
+     "law": "penal",
+     "num": "241"
+    },
+    {
+     "law": "penal",
+     "num": "242"
+    },
+    {
+     "law": "penal",
+     "num": "243"
+    }
+   ],
+   "provenance": "user keyword; article text verified in laws_all.json",
+   "note": ""
+  },
+  {
+   "id": "q48",
+   "kind": "keyword",
+   "query": "قذف",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "user keyword; article text verified in laws_all.json",
+   "note": ""
+  },
+  {
+   "id": "q49",
+   "kind": "keyword",
+   "query": "بيع",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "418"
+    }
+   ],
+   "provenance": "user keyword; article text verified in laws_all.json",
+   "note": ""
+  },
+  {
+   "id": "q50",
+   "kind": "keyword",
+   "query": "إيجار",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    }
+   ],
+   "provenance": "user keyword; article text verified in laws_all.json",
+   "note": ""
+  },
+  {
+   "id": "q51",
+   "kind": "keyword",
+   "query": "سرقة بظرف مشدد",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    },
+    {
+     "law": "penal",
+     "num": "315"
+    },
+    {
+     "law": "penal",
+     "num": "316"
+    },
+    {
+     "law": "penal",
+     "num": "317"
+    }
+   ],
+   "provenance": "user keyword; article text verified in laws_all.json",
+   "note": ""
+  },
+  {
+   "id": "q52",
+   "kind": "keyword",
+   "query": "طلاق",
+   "expected": [],
+   "provenance": "user keyword; CORPUS GAP: no personal-status law loaded -> correct answer is غير مؤكد, not an article",
+   "note": ""
+  }
+ ]
+}
