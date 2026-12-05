@@ -419,3 +419,16 @@ The remaining failures on val5 are of a different kind - wrong concept or no con
 مكرر, r03 got vat/1, r06 got arms/26, r08 got penal/238 instead of civil/163, g02 got penal/280 instead of 336).
 NEXT: the core retrieval prototype (index + IDF over the whole corpus, not just ce()'s 25 candidates) measured
 against ce() on val5 as the fresh set. If it does not beat 53.1% on val5, the 09:30 report says so plainly.
+
+## CORE-RETRIEVAL PROTOTYPE (2026-12-06 01:18) — measured, and it is NOT the fix
+In-page, over the full corpus (__laDocs 19,866 articles, IDF from a df table over the same docs):
+  ce alone (plain score order, no concept block)  val5 1/32 (3.1%)  val3 7/35 (20%)  val4 6/30 (20%)
+  BM25-lite alone (presence-weighted IDF / length) val5 3/32 (9.4%)  val3 10/35 (28.6%)  val4 9/30 (30%)
+  50/50 hybrid (ce score + bm25, union)            val5 1/32        val3 11/35 (31.4%)  val4 9/30 (30%)
+Shipped configuration (concept block + ce order)   val5 17/32 (53.1%)  val3 13/35 (37.1%)  val4 13/30 (43.3%)
+=> A retrieval-core rewrite would REGRESS the app. The concept layer, not the scorer, is what carries accuracy:
+   the same ce() with no concept block drops to 3-20%. Matches the earlier offline BM25 result (heldout 10%).
+CAVEAT: 'ce alone' here is plain score order; the live UI additionally runs __ord grouping, so the 3% is not
+the shipped no-concept behaviour - but the direction is unambiguous across three sets and two independent builds.
+CONCLUSION: the honest fix is concept-layer breadth and selection (more domains, better keyword sets, and
+choosing the right concept when several fire), not a new ranker. That is the next step.
