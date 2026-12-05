@@ -44,3 +44,7 @@ body{font-size:17px}
 .la-role{font-size:13.5px}
 .la-net{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:1;color:#ffffffb3;margin-inline-start:8px;white-space:nowrap}.la-dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:#e05c5c;box-shadow:0 0 0 2px #e05c5c33}.la-dot.on{background:#3fb27f;box-shadow:0 0 0 2px #3fb27f40}
 @media(max-width:600px){.la-top{flex-direction:column;align-items:center;text-align:center;gap:6px}.la-brand{flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%}.la-clock{margin-inline-start:0!important;text-align:center;justify-content:center;display:flex;gap:10px;align-items:baseline;width:100%}.la-title{text-align:center}}
+
+/* مساحة للميك في خانة السؤال عشان النص مايجيش تحته */
+.la-srch .la-input{padding-left:46px!important}
+.la-srch .la-mic{z-index:2}
