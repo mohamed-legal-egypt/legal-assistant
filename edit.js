@@ -16,6 +16,8 @@
   E.articles = E.articles || {};
 
   var DEF = { page: '#0a1124', panel: '#141e41', tiles: '#1c2b56', input: '#22335f', border: '#2a3a6b' };
+  var dirty = false;
+  function markDirty() { dirty = true; }
 
   /* ---------- الألوان ---------- */
   function applyColors() {
@@ -144,7 +146,10 @@
     var bar = el('div', S.bar);
     var t = el('span', 'flex:1;font-size:15px;font-weight:700', 'تعديل التطبيق');
     var x = el('button', S.btn, 'رجوع'); x.type = 'button';
-    x.onclick = function () { ov.style.display = 'none'; };
+    x.onclick = function () {
+      if (dirty && !confirm('فيه تعديلات مش محفوظة. تقفل من غير ما تحفظ؟')) return;
+      dirty = false; ov.style.display = 'none';
+    };
     bar.appendChild(t); bar.appendChild(x);
 
     var body = el('div', S.body);
@@ -164,21 +169,21 @@
       var c = document.createElement('input'); c.type = 'color'; c.value = E.colors[m[0]] || DEF[m[0]];
       c.setAttribute('style', 'width:46px;height:38px;border:1px solid #2b4272;border-radius:10px;background:#0d2550;padding:2px');
       var hx = el('input', S.inp); hx.value = c.value; hx.dir = 'ltr'; hx.spellcheck = false;
-      c.oninput = function () { hx.value = c.value; };
-      hx.oninput = function () { if (/^#[0-9a-fA-F]{6}$/.test(hx.value)) c.value = hx.value; };
+      c.oninput = function () { hx.value = c.value; markDirty(); };
+      hx.oninput = function () { if (/^#[0-9a-fA-F]{6}$/.test(hx.value)) c.value = hx.value; markDirty(); };
       row.appendChild(c); row.appendChild(hx);
       body.appendChild(row);
       inputs[m[0]] = { c: c, h: hx };
     });
     var row2 = el('div', S.row);
-    var b1 = el('button', S.btn, 'حفظ الألوان'); b1.type = 'button';
+    var b1 = el('button', S.btn, 'حفظ التعديلات'); b1.type = 'button';
     b1.onclick = function () {
       Object.keys(inputs).forEach(function (k) { E.colors[k] = inputs[k].h.value || DEF[k]; });
-      save(); applyColors(); flash(b1, 'اتحفظ');
+      save(); applyColors(); dirty = false; flash(b1, 'اتحفظ');
     };
     var b2 = el('button', S.btn2, 'إرجاع الأصلي'); b2.type = 'button';
     b2.onclick = function () {
-      E.colors = {}; save(); applyColors();
+      E.colors = {}; save(); applyColors(); dirty = false;
       Object.keys(inputs).forEach(function (k) { inputs[k].c.value = DEF[k]; inputs[k].h.value = DEF[k]; });
       flash(b2, 'اترجعت');
     };
@@ -210,13 +215,13 @@
     list.forEach(function (k) {
       var wrap = el('div', 'margin:10px 0;border-top:1px solid #1c2b56;padding-top:8px');
       wrap.appendChild(el('div', 'font-size:12px;opacity:.6;margin-bottom:4px', k));
-      var i = el('input', S.txt); i.value = E.texts[k] || ''; i.placeholder = k;
+      var i = el('input', S.txt); i.value = E.texts[k] || ''; i.placeholder = k; i.oninput = markDirty;
       wrap.appendChild(i);
       body.appendChild(wrap);
       inputs.push({ k: k, i: i });
     });
     var row = el('div', S.row);
-    var b1 = el('button', S.btn, 'حفظ النصوص'); b1.type = 'button';
+    var b1 = el('button', S.btn, 'حفظ التعديلات'); b1.type = 'button';
     b1.onclick = function () {
       inputs.forEach(function (o) {
         var v = (o.i.value || '').trim();
@@ -224,6 +229,7 @@
         else if (!v) delete E.texts[o.k];
       });
       save();
+      dirty = false;
       location.reload();
     };
     var b2 = el('button', S.btn2, 'إرجاع كل النصوص'); b2.type = 'button';
@@ -256,16 +262,18 @@
         var tn = f ? bodyOf(f.card) : null;
         area.value = tn ? tn.nodeValue : '';
       }
-      sel.onchange = fill; fill();
+      sel.onchange = function () { fill(); };
+      fill();
+      area.oninput = markDirty;
       var row = el('div', S.row);
-      var b1 = el('button', S.btn, 'حفظ تعديل المادة'); b1.type = 'button';
+      var b1 = el('button', S.btn, 'حفظ التعديلات'); b1.type = 'button';
       b1.onclick = function () {
         var f = found[parseInt(sel.value, 10) || 0];
         if (!f) return;
         var v = (area.value || '').trim();
         if (v.length < 10) { flash(b1, 'النص قصير'); return; }
         E.articles[f.key] = { text: v, stamp: String(Date.now()) };
-        save(); applyArticles(); flash(b1, 'اتحفظ');
+        save(); applyArticles(); dirty = false; flash(b1, 'اتحفظ');
       };
       row.appendChild(b1);
       body.appendChild(row);
@@ -290,10 +298,10 @@
     var a = el('input', S.txt); a.type = 'password'; a.placeholder = 'كلمة السر الحالية'; a.autocomplete = 'current-password';
     var b = el('input', S.txt); b.type = 'password'; b.placeholder = 'كلمة السر الجديدة'; b.autocomplete = 'new-password';
     var c = el('input', S.txt); c.type = 'password'; c.placeholder = 'تأكيد كلمة السر الجديدة'; c.autocomplete = 'new-password';
-    [a, b, c].forEach(function (i) { i.setAttribute('style', S.txt + ';margin:6px 0'); body.appendChild(i); });
+    [a, b, c].forEach(function (i) { i.setAttribute('style', S.txt + ';margin:6px 0'); i.oninput = markDirty; body.appendChild(i); });
     var msg = el('div', 'font-size:12px;min-height:18px;margin:6px 0;color:#ff8a8a');
     body.appendChild(msg);
-    var go = el('button', S.btn, 'تغيير كلمة السر'); go.type = 'button';
+    var go = el('button', S.btn, 'حفظ كلمة السر الجديدة'); go.type = 'button';
     go.onclick = function () {
       msg.style.color = '#ff8a8a';
       var v0 = a.value || '', v1 = b.value || '', v2 = c.value || '';
@@ -305,7 +313,7 @@
         if (h !== GATE_HASH && !(p2 && h === p2)) { msg.textContent = 'كلمة السر الحالية غير صحيحة'; return; }
         return digest(v1).then(function (h2) {
           try { localStorage.setItem(KEY2, h2); localStorage.setItem(KEY, h2); } catch (e) {}
-          msg.style.color = '#7cf0a5'; msg.textContent = 'اتغيرت. استخدمها المرة الجاية عند الفتح.';
+          msg.style.color = '#7cf0a5'; msg.textContent = 'اتغيرت. استخدمها المرة الجاية عند الفتح.'; dirty = false;
           a.value = ''; b.value = ''; c.value = '';
         });
       }).catch(function () { msg.textContent = 'المتصفح لا يدعم التحقق هنا'; });
@@ -334,7 +342,8 @@
     var ov = build();
     var body = document.getElementById('la-ed-body');
     body.innerHTML = '';
-    body.appendChild(el('div', S.note, 'كل التعديلات هنا على الجهاز ده بس، ومفيش نشر.'));
+    body.appendChild(el('div', 'font-size:12.5px;line-height:1.9;background:#122c5c;border:1px solid #2b4272;border-radius:10px;padding:10px 12px;margin-bottom:6px', 'مفيش أي تعديل بيتطبق أو بيتحفظ غير لما تدوس زر الحفظ بتاع القسم. وكل التعديلات على الجهاز ده بس، ومفيش نشر.'));
+    dirty = false;
     try { sectionColors(body); } catch (e) {}
     try { sectionTexts(body); } catch (e) {}
     try { sectionArticles(body); } catch (e) {}
