@@ -963,3 +963,7 @@ val12 from 21 to 12. The concept block stays exactly as it is.
 WHAT THIS MEANS FOR THE HEADLINE NUMBER: 56.9% is measured on registers the concepts were built for. On 24 fresh questions
 across thin registers the same build scores 12/24 while plain lexical ranking scores 16/24. So the concept layer buys a lot
 where concepts exist and costs accuracy where they do not. That sentence belongs in any honest report.
+
+NOTE: val16 is no longer independent. I used it on 2026-12-06 06:56 to choose between concept gates, so any future change
+must be validated on a fresh set (val18) that I have not looked at. val16 stays valid for reporting what is already shipped
+and for the 16-vs-12 lexical-vs-concepts comparison, which is a measurement, not a tuned choice.
