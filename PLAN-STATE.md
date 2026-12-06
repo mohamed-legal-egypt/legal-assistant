@@ -1360,3 +1360,8 @@ Bundle: App-CONC11.js, 14,425,721 bytes, 180 concepts (177 unique ids, the same 
 passes, reparsed to 180, and the 12 new entries were diffed against tests/concepts54.json inside the built file (0 diffs).
 app.js -> App-CONC11.js, sw V='legal-238111'. tests/concepts54.json committed.
 Expected live after the push: about 500/597 (the in-page baseline was 361 -> 442 -> 476 -> 500).
+
+## PUSH ATTEMPT 15:21 — BLOCKED BY SUDO MODE
+Token page still shows "Confirm access" (GitHub Mobile or emailed code). No token created, browser released, reported failed on github.com.
+Local: 15 commits ahead, HEAD ea7066a, App-CONC11.js (180 concepts). Live site unchanged (60 concepts).
+Ask: Mohamed taps the GitHub Mobile approval. Retry only when main says he is ready; otherwise at the 21:20 report.
