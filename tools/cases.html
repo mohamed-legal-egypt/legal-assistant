@@ -1,15 +1,43 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>قضاياي</title><link rel="stylesheet" href="tools.css"><style>
+:root{--ink:#111;--mut:#3d3d44;--red:#9b1c1c;--grn:#056b25;--gld:#8a5a00;--navy:#0d2550}
+body{font-size:17px;color:#111;line-height:1.65}
+header{background:linear-gradient(180deg,#0d2550,#0a1c3d);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+header h1{font-size:19px}
+.wrap{padding:12px}
+.note{background:#fdf3d7;border:1px solid #e3cf8f;color:#2b2200;font-size:15px;border-radius:12px}
+.card{border:1px solid #d9d3c4;border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h2{font-size:20px;color:var(--red);margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--gld)}
+label{font-size:15px;font-weight:700;color:#222;margin:14px 0 5px}
+input,select,textarea{font-size:17px;color:#111;border:1.5px solid #b9b2a0;border-radius:12px;padding:12px 13px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--grn);box-shadow:0 0 0 3px rgba(5,107,37,.18)}
+textarea{min-height:90px}
+.row{gap:10px}
 .row>*{min-width:0}
-.row input,.row select{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;height:46px}
-.row select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b6b70' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 12px center}
-.roles{display:flex;gap:8px;margin:6px 0 2px}
-.rolebtn{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);line-height:1.3}
-.rolebtn .ic{display:block;font-size:26px}
-.rolebtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.rolebox{border:1px dashed var(--gold);border-radius:12px;padding:4px 12px 12px;margin-top:10px;background:#fcfaf4}
-.rolebox h3{margin:8px 0 0;font-size:15px;color:var(--gold)}
-.rolebox textarea{min-height:70px}
-.xl{font-size:14px;margin-top:4px}.xl b{color:var(--navy)}
+.row input,.row select{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;height:50px}
+.row select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 14px center}
+.btn{background:var(--grn);font-size:17px;padding:13px 26px;border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.sec{background:#e9e4d6;color:#111;box-shadow:none}
+.btn.del{background:#fbe0dd;color:var(--red);box-shadow:none}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 4px}
+.rolebtn{border:2px solid #cfc8b6;background:#fff;border-radius:14px;padding:12px 4px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;color:#111;line-height:1.25}
+.rolebtn .ic{display:block;font-size:30px;margin-bottom:2px}
+.rolebtn[data-r=p]{border-color:var(--red);color:var(--red)}
+.rolebtn[data-r=j]{border-color:var(--grn);color:var(--grn)}
+.rolebtn[data-r=l]{border-color:var(--gld);color:var(--gld)}
+.rolebtn.on{color:#fff}
+.rolebtn[data-r=p].on{background:var(--red)}.rolebtn[data-r=j].on{background:var(--grn)}.rolebtn[data-r=l].on{background:var(--gld)}
+.rolebox{border:2px solid var(--gld);border-radius:14px;padding:0 14px 14px;margin-top:14px;background:#fffdf7;overflow:hidden}
+.rolebox h3{margin:0 -14px 4px;padding:10px 14px;font-size:17px;color:#fff;background:var(--gld)}
+.rolebox.rp{border-color:var(--red)}.rolebox.rp h3{background:var(--red)}
+.rolebox.rj{border-color:var(--grn)}.rolebox.rj h3{background:var(--grn)}
+.rolebox textarea{min-height:76px}
+.mut{color:var(--mut);font-size:15px}
+.big{font-size:21px;color:var(--navy)}
+.tag{font-size:14px}
+.card.r-p{border-right:6px solid var(--red)}.card.r-j{border-right:6px solid var(--grn)}.card.r-l{border-right:6px solid var(--gld)}
+.xl{font-size:16px;margin-top:5px;color:#111}.xl b{color:var(--navy)}
+.rl{display:inline-block;color:#fff;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:700;margin-top:6px}
+.rl.p{background:var(--red)}.rl.j{background:var(--grn)}.rl.l{background:var(--gld)}
 </style></head><body>
 <header><h1>🗂️ قضاياي</h1><a href="../">رجوع</a></header>
 <div class="wrap">
@@ -44,21 +72,21 @@ function drawRole(){
  Array.prototype.forEach.call(document.querySelectorAll(".rolebtn"),function(b){b.classList.toggle("on",b.dataset.r===role)});
  var box=$("rolebox");if(!role){box.innerHTML="";return}
  var R=ROLES[role];
- box.innerHTML='<div class="rolebox"><h3>بيانات '+R.n+'</h3>'+R.f.map(function(f){var id="x-"+f[0],v=esc(XV[f[0]]||"");
+ box.innerHTML='<div class="rolebox r'+role+'"><h3>بيانات '+R.n+'</h3>'+R.f.map(function(f){var id="x-"+f[0],v=esc(XV[f[0]]||"");
   var inp=f[2]==="area"?'<textarea id="'+id+'">'+v+'</textarea>':f[2]==="date"?'<input id="'+id+'" type="date" value="'+v+'">':f[2]==="sel"?'<select id="'+id+'">'+f[3].map(function(o){return '<option'+(o===XV[f[0]]?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select>':'<input id="'+id+'" value="'+v+'">';
   return '<label>'+f[1]+'</label>'+inp}).join("")+'</div>'}
 function pickX(){var o={};if(role)ROLES[role].f.forEach(function(f){if(XV[f[0]])o[f[0]]=XV[f[0]]});return o}
 function grabX(){if(!role)return;ROLES[role].f.forEach(function(f){var e=$("x-"+f[0]);if(e)XV[f[0]]=e.value.trim()})}
 function xHtml(c){if(!c.role||!ROLES[c.role])return"";var R=ROLES[c.role],x=c.x||{};
  var rows=R.f.filter(function(f){return x[f[0]]}).map(function(f){return '<div class="xl"><b>'+f[1].replace(/ \(.*$/,"")+':</b> '+esc(f[2]==="date"?fmt(x[f[0]]):x[f[0]])+'</div>'}).join("");
- return '<div class="mut" style="margin-top:6px">الدور: '+R.n+'</div>'+rows}
+ return '<div><span class="rl '+c.role+'">'+R.n+'</span></div>'+rows}
 $("roles").onclick=function(e){var b=e.target.closest(".rolebtn");if(!b)return;grabX();role=(role===b.dataset.r)?null:b.dataset.r;drawRole()};
 function render(){
  var s=L.slice().sort(function(a,b){var x=a.st==="منتهية",y=b.st==="منتهية";if(x!==y)return x?1:-1;return (a.next||"9999")<(b.next||"9999")?-1:1});
  if(!s.length){$("list").innerHTML='<div class="card mut">لا توجد قضايا محفوظة بعد. أضف أول قضية من النموذج أعلاه.</div>';return}
  $("list").innerHTML=s.map(function(c){var n=days(c.next),tg="";
   if(c.next&&c.st!=="منتهية"){tg=n<0?'<span class="tag bad">مرّت الجلسة منذ '+(-n)+' يوم</span>':n===0?'<span class="tag warn">الجلسة اليوم</span>':n<=3?'<span class="tag warn">بعد '+n+' يوم</span>':'<span class="tag ok">بعد '+n+' يوم</span>'}
-  return '<div class="card"><div class="big">'+esc(c.title)+'</div><div class="mut">'+(c.no?'رقم '+esc(c.no)+(c.yr?' لسنة '+esc(c.yr):''):'')+(c.court?' — '+esc(c.court):'')+(c.circ?' — دائرة '+esc(c.circ):'')+'</div><div style="margin-top:6px"><span class="tag" style="background:#efece4">'+esc(c.st)+'</span> '+tg+'</div>'+(c.next?'<div class="mut">الجلسة القادمة: '+fmt(c.next)+'</div>':'')+xHtml(c)+(c.notes?'<div class="art">'+esc(c.notes)+'</div>':'')+'<div class="row" style="margin-top:6px"><button class="btn sec" data-e="'+c.id+'">تعديل</button><button class="btn del" data-d="'+c.id+'">حذف</button></div></div>'}).join("")}
+  return '<div class="card r-'+(c.role||'n')+'"><div class="big">'+esc(c.title)+'</div><div class="mut">'+(c.no?'رقم '+esc(c.no)+(c.yr?' لسنة '+esc(c.yr):''):'')+(c.court?' — '+esc(c.court):'')+(c.circ?' — دائرة '+esc(c.circ):'')+'</div><div style="margin-top:6px"><span class="tag" style="background:#efece4">'+esc(c.st)+'</span> '+tg+'</div>'+(c.next?'<div class="mut">الجلسة القادمة: '+fmt(c.next)+'</div>':'')+xHtml(c)+(c.notes?'<div class="art">'+esc(c.notes)+'</div>':'')+'<div class="row" style="margin-top:6px"><button class="btn sec" data-e="'+c.id+'">تعديل</button><button class="btn del" data-d="'+c.id+'">حذف</button></div></div>'}).join("")}
 function clearF(){["title","no","yr","court","circ","next","notes"].forEach(function(k){$("f-"+k).value=""});$("f-st").value="متداولة";role=null;XV={};drawRole();edit=null;$("ft").textContent="إضافة قضية";$("cancel").style.display="none"}
 $("save").onclick=function(){var t=$("f-title").value.trim();if(!t){$("f-title").focus();return}
  var o={id:edit||String(Date.now()),title:t,no:$("f-no").value.trim(),yr:$("f-yr").value.trim(),court:$("f-court").value.trim(),circ:$("f-circ").value.trim(),next:$("f-next").value,st:$("f-st").value,notes:$("f-notes").value.trim(),role:role,x:(grabX(),pickX())};
