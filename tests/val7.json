@@ -1,0 +1,418 @@
+{
+ "name": "val7",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Fresh validation for concepts38 (keyword additions + threats article order).",
+ "scoring": "top1 = first result card matches any expected (law,num).",
+ "counts": {
+  "real": 12,
+  "judgment": 12,
+  "generated": 5,
+  "keyword": 2
+ },
+ "items": [
+  {
+   "id": "e01",
+   "kind": "real",
+   "query": "انتزع المتهم حقيبة يد السيدة من كتفها في الزحام ولاذ بالفرار.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e02",
+   "kind": "real",
+   "query": "وقف المتهم أمام محل الصرافة وأشهر طبنجة في وجه العامل واستولى على النقود.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e03",
+   "kind": "real",
+   "query": "ادعى المتهم أنه يعمل بمكتب توظيف وحصل من الشباب على مبالغ مقابل عقود عمل وهمية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e04",
+   "kind": "real",
+   "query": "سكب المتهم بنزينا على باب محل جاره وأشعل فيه النار.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e05",
+   "kind": "real",
+   "query": "ضبط المتهم يبيع أقراصا مخدرة لشخص آخر مقابل مبلغ مالي.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e06",
+   "kind": "real",
+   "query": "أطلق المتهم النار من بندقية غير مرخصة داخل مزرعته.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e07",
+   "kind": "real",
+   "query": "كتب المتهم منشورا على صفحته يتهم فيه المدعي باختلاس أموال الشركة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e08",
+   "kind": "real",
+   "query": "انفصلت وصلة مياه من مواسير الشقة العلوية بسبب إهمال المالك فأغرقت شقة المدعي.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e09",
+   "kind": "real",
+   "query": "قبض البائع الثمن وامتنع عن تسليم الشقة للمشتري.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "431"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e10",
+   "kind": "real",
+   "query": "أخفى التاجر مبيعاته عن مصلحة الضرائب في دفاتر غير رسمية.",
+   "expected": [
+    {
+     "law": "inctax",
+     "num": "133"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e11",
+   "kind": "real",
+   "query": "طلب المتهم من موظف عام مبلغا من المال مقابل إنهاء معاملة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "104 مكرر"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "e12",
+   "kind": "real",
+   "query": "باع المتهم هاتفا سلمه إليه صديقه للاستعمال فقط.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f01",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم استولى على مال المجني عليه بعد أن أوهمه بقدرته على تعيينه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f02",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم اختلس مالا سلم إليه على سبيل الأمانة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f03",
+   "kind": "judgment",
+   "query": "في شأن موكلي: وقع على شيك دون رصيد لسداد ثمن بضاعة.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f04",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم حاز جواهر مخدرة بقصد التعاطي.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "37"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f05",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم أحدث بالمجني عليه عاهة مستديمة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "240"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f06",
+   "kind": "judgment",
+   "query": "في شأن موكلي: تسبب في موت المجني عليه بخطئه أثناء قيادة سيارة بسرعة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "238"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f07",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم امتنع عن سداد الأجرة المستحقة عن الشهور الثلاثة الأخيرة.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f08",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم نشر أمورا مخدشة بشرف المجني عليه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f09",
+   "kind": "judgment",
+   "query": "في شأن موكلي: لم يعرض المقبوض عليه على النيابة العامة خلال المدة المقررة.",
+   "expected": [
+    {
+     "law": "crimproc2025",
+     "num": "112"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f10",
+   "kind": "judgment",
+   "query": "حيث تبلغ للمقدم أن المتهم أحرز سلاحا ناريا بدون ترخيص.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f11",
+   "kind": "judgment",
+   "query": "وحيث إن الثابت من أوراق الدعوى أن المتهم استولى على منقول مملوك للغير.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "f12",
+   "kind": "judgment",
+   "query": "في شأن موكلي: ضبط المتهم يحرز أقراصا مخدرة بغير قصد الاتجار.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "37"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "h01",
+   "kind": "generated",
+   "query": "أبلغ أحد الأشخاص قسم الشرطة بأنه أثناء وجوده في محطة القطار فوجئ بشخص يخطف حقيبته من يده ويجري نحو الباب، وبملاحقته تمكن الأمن من ضبطه وبتفتيشه عثر معه على الحقيبة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "h02",
+   "kind": "generated",
+   "query": "تقدم مواطن ببلاغ بأنه تعرف على شخص أوهمه بأنه مالك شركة مقاولات وطلب منه مبلغا لتنفيذ أعمال ثم اختفى دون تنفيذ أي عمل.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "h03",
+   "kind": "generated",
+   "query": "أثناء عمل كمين بدائرة القسم ضبط شخصا يحرز مسدسا دون ترخيص وذخيرة تخصه.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "h04",
+   "kind": "generated",
+   "query": "ورد بلاغ بقيام شخص بإلقاء مادة مشتعلة على محل تجاري مما أدى إلى احتراق المحل بالكامل، وبسؤال المالك اتهم شخصا بينهما خلاف مالي.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "h05",
+   "kind": "generated",
+   "query": "تقدم مستأجر بشكوى بأن المؤجر رفع الأجرة دون سند وطلب إخلاءه، وقدم عقد الإيجار والمخاطبات.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "558"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "g01",
+   "kind": "keyword",
+   "query": "خيانة أمانة",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  },
+  {
+   "id": "g02",
+   "kind": "keyword",
+   "query": "إحراز مخدرات",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "37"
+    }
+   ],
+   "provenance": "val7 2026-12-06 (written after concepts38 was designed; expectations read from the app corpus article text; uses different fact patterns and domains from val5/val6)",
+   "note": ""
+  }
+ ]
+}
