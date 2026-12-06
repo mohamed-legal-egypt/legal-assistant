@@ -657,3 +657,20 @@ validation, and the two traps that cost time today (SW/max-age staleness, wrong 
 in the repo. This is the "evaluation harness separable from the knowledge layer" item.
 UNPUSHED: commit 1c74a27 (tests/HARNESS.md, tests/val8-11.json, PLAN-STATE). Docs only, no app behaviour. Push it
 together with the next app change rather than burning a token cycle on it.
+
+## THREE MORE MATCHER EXPERIMENTS — ALL NEGATIVE (2026-12-06 03:34)
+Measured in-page against the live 49-concept table, scored on val9/val10/val11. None shipped.
+1. Arabic root matching (strip ال/ب/ل prefixes and ه/ات/ون/ين suffixes, cut to a 4-letter root, require every
+   keyword token's root in the query): val11 21 -> 19 (broke negligent killing, negligent injury, judgment
+   embezzlement), val10 22 -> 22 (broke one property-damage item), val9 8 -> 9. Net negative.
+2. Root matching + the spec43 concepts: val11 21 -> 23 (broke the same three), val9 8 -> 17, val10 22 -> 23.
+   Every gain is bought with a regression on a register that already worked.
+3. Specificity floor (a concept may only fire on keywords of >= 5 or >= 7 characters): catastrophic on the tuned
+   sets (val10 22 -> 13 and -> 8; val11 21 -> 13 and -> 7) because the concepts that carry those sets use short
+   keywords. It only helps val9 (8 -> 12 at 7 chars) where the failures are short-keyword hijacks.
+Reading: the concept layer is over-fitted to short keywords and the matcher is at a local optimum. Four
+experiments tonight (stemmer, root matching, specificity floor, spec43 data) all either swap items or lose. A
+real step change needs a different matcher design (tokenised scoring with term specificity, or a proper BM25 with
+Arabic light stemming over the corpus), prototyped offline against the 120+ corpus-verified items we now have,
+not patched into ce() under time pressure.
+Data now available for that prototype: 8 sets, ~250 corpus-verified (query, expected article) pairs in tests/.
