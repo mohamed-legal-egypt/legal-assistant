@@ -1027,3 +1027,53 @@ and it needs a fresh set to defend a +2 that comes with a loss. Not shipped.
   ten-minute cache wait, so it does not go out before the report.
 - Next real lever, now that coverage and gating are both measured dead: the article ranking inside a matched law on thin
   registers. Everything tried so far (coverage, IDF-style rerank, reordering by lexical score) is inside the noise band.
+
+## NOTE: sandbox reset at 10:40 — this file rebuilt from the session record
+The execution sandbox was wiped, so the local clone and the unpushed commits (96abc65 warm-up, 4b70881..12cdcfc docs)
+are gone. origin/main is intact at d3c5bfd (the shipped build). The sections below were restored verbatim-in-substance
+from this session's own record; the measurements they carry were all made today against the live bundle.
+
+## MEASURED AND REJECTED: IDF rerank inside the law (2026-12-06 08:10)
+Variants on top of the shipped build, lexical top-20 reranked by sum of log(N/df) over matched query tokens (df from a
+1-in-4 doc sample, 362 distinct tokens), then by score; and the same divided by sqrt(doc length).
+  val16: current 13 | idf 12 | idf/len 15
+  val18: current 17 | idf 16 | idf/len 17
+idf/len nets +2 over 48 items but churns 14 items (9 gains, 5 losses). Not shipped. Third ranking family dead today.
+
+## BIG FINDING (09:25) and its CORRECTION (09:50): the naive-ranker claim was an artifact
+Offline Python over sharh/ (18,498 articles) suggested a one-line overlap ranker beat the shipped scorer 36-39/48 vs 30/48.
+CORRECTION: that comparison used (a) a smaller corpus - sharh/ has 18,498 articles, the app has 19,866 - and (b) substring
+matching over raw text instead of token postings, which lets a query token match inside longer words and inflates scores.
+Re-run in the browser on the app's own corpus and matching, the same idea scores 30/48, exactly the live app. No gap.
+
+## IN-BROWSER MEASUREMENT OF THE APP'S OWN CORE (09:53) — the corpus question settled
+The bundle exposes `window.__laSearchCore(q, law)`, returning ce()'s scored candidates. Honest harness: the app's real
+scorer on the app's real corpus, no reimplementation.
+  val16+val18 (48 items), ce alone, top1 by score: 33/48 | top5 46/48 | top10 46/48
+CORPUS DIFF (app __laDocs per-law counts vs repo sharh/): app 300 laws / 19,866 articles; sharh/ 299 / 18,498. The app
+contains every sharh law; `penal` (537 articles) is absent from sharh. The app's copies of several laws are BIGGER
+(privateuniv 196 vs 20, l139_2021 176 vs 18, l14_1990 118 vs 7, l30_1992 121 vs 14, civil 1149 vs 1095). => sharh/ is a
+stale partial snapshot; every offline Python number measured today ran on 1,368 fewer docs and is not an app number.
+
+## TOP-5 RERANK RULES, in-page, same 48 items (candidates = ce top 6, fall back to score)
+  baseline 33 | law-name-mentioned-in-query 34 (+3/-2) | longest phrase overlap 29 | query coverage tiebreak 33 (4/4).
+Nothing better than noise. Fourth ranking family dead. Remaining misses are same-law siblings where words cannot decide:
+universities 192 vs 144, localadmin 66 vs 92, officersservice 31 vs 34, l71_2009 36 vs 33, azhar 25 vs 8.
+
+## DECISION - k/x fields (key points / examples): NOT PURSUING
+Only evidence for them (+3/48) came from the stale 18,498-doc corpus with a different matcher; shipping the text adds
+megabytes to a 14.37MB / 296MB-heap payload that already takes ~4s to start on a phone. Revisit only if the bundle is
+split into per-law chunks.
+
+## CANDIDATE-SET CHECK (09:55) — the loss is ordering, not retrieval
+ce returns exactly 25 candidates (hard cap) for every query. All 48 expected articles exist in __laDocs. Rank of the
+first expected article inside those 25: rank 0: 33 | rank 1-4: 13 | rank 11: 1 (w05) | absent: 1 (x23).
+The UI renders all 25 cards, so the right article is visible somewhere in 47/48 cases; it is usually not the first card.
+=> raising the cap cannot help; four reorder families are dead. With text-only matching 33/48 top1 is the ceiling.
+Breaking it needs better matching (concept coverage of the registers with no concept), not arithmetic on the same words.
+
+## PUSH POLICY (from main, 10:15)
+- Do not hold a sudo page or wait on an emailed code; let it lapse and retry in the afternoon once sudo mode has gone
+  quiet (needs a few hours of no github.com activity; my own token-page visits count as activity).
+- One token per push session, max two creations; a refused second creation ends that session - batch the next push.
+- If still blocked at the 21:20 final report: say so plainly; the ask for the user is a GitHub Mobile approval tap.
