@@ -612,3 +612,10 @@ Rollback: git revert 04f1a92 (the whole change is one file, App-CONC6.js).
 NEXT RUN MUST: re-check the browser bundle (fetch with cache-bust) until it reports 49 concepts, then run the
 rendered after-measurement on val9 + val10 and put both numbers in the report. If rendered after does not show a
 gain on val10, revert 04f1a92 and say so.
+
+## 09:30 REPORT MUST USE (supersedes draft v2)
+Headline accuracy: 27/90 correct top article across today's three fresh corpus-verified sets (val8 10/30, val9 8/30,
+val10 9/30 before concepts42). Quote the older 50%/70% numbers only as tuned-set figures or drop them.
+Then: concepts42 shipped and the val10 result (9/30 -> 23/30 top1 rendered-before vs replica-after), val9 neutral,
+and the owed rendered verification. Name the weak registers from the per-item tables (procedural/civil, theft
+sub-types). Keep the three-label content gap (18/0/0) and the citation check (240/240 resolve, 0 invented).
