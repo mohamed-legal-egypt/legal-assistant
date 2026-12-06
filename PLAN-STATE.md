@@ -540,3 +540,20 @@ case shows its badge plus المصدر + date. Live at
 https://mohamed-legal-egypt.github.io/legal-assistant/kb.html
 Still missing for P3: the labels are NOT in the main app's results/case display, and kb.html is not linked from
 the app. Both need a change inside the React bundle - not attempted yet.
+
+## P3b PROVENANCE LABELS — reference3.html PUSHED AND LIVE (2026-12-06 02:44) — commit 3ee7e1f
+reference3.html (the page the app links as "تحليل الوقائع") now carries the same three-label treatment as kb.html.
+Push done with a short-lived classic token, token deleted in the UI and verified 401 on /user and on the repo.
+Pages verified: curl returned the label markup on the 3rd poll, then a real browser load of
+https://mohamed-legal-egypt.github.io/legal-assistant/reference3.html?cb=ref3labels2 showed the counts bar
+(حقيقية موثقة 18 · حقيقية غير موثقة 0 · مولدة 0) with the "labels are never mixed" line and the
+"اقتراح آلي يحتاج مراجعة" banner. Screenshot: /downloads/cloud-browser-20261206-004401.png
+Note: counts are 18/0/0 — the knowledge layer has NO verified-unverified or generated fact patterns yet, so the
+three-label system is currently exercised by real-documented cases only. That is a content gap, not a UI gap.
+Also committed: tests/val7.json (df886bb) — not yet pushed.
+
+## NEXT (open)
+- concepts39 (36 concepts, +drugs_use keyword-only) built at /tmp/concepts39.json, NOT measured, NOT shipped.
+  Honest path: build a fresh val8 set (never used for tuning), measure live CONC6 vs concepts39 on it, ship only if
+  it wins on val8. Do not report concepts39 numbers from val7 (val7 was its tuning target).
+- Labels still absent from the app's own results screen (needs a bundle change).
