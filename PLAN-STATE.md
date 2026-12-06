@@ -1339,3 +1339,24 @@ messages I sent to main today (11:50, 12:26, 12:50) and the final report draft a
 Also corrected: 121 items are still wrong, not 87.
 Diagnostic worth keeping for the report: of those 121 remaining misses, 57 are caused by a concept firing and pointing at
 the wrong article; the other 64 are the lexical scorer picking the wrong article with no concept involved.
+
+## CONCEPTS54 (2026-12-06 14:05) — a precision pass on the concepts that were MISFIRING; bundle now 180
+This one came from a diagnosis, not from a wish list. I listed every remaining miss and recorded which concept had fired:
+of the 121 remaining errors, 57 were a concept firing and pointing at the wrong article, and 64 were the plain keyword
+scorer with no concept involved. The 57 fell into a handful of repeated patterns (the base bribery concept sending refused
+bribes to 104 مكرر instead of 109 مكرر, the base drugs concept sending "prepared a place" questions to 34 instead of 39, the
+base weapons concept sending armed robbery to arms 1 instead of penal 314, maternity dismissals landing on 54 instead of 55,
+threats-to-pay landing on 327 instead of 326, assault with disability landing on 240 instead of 241, eviction landing on
+civil 558 instead of eviction2022 4, and so on).
+12 concepts written against the actual question wording that was misfiring, each target article verified to exist:
+FINAL over the 168-concept table: 476 -> 500 (+24), 0 losses anywhere. 500/597 = 83.8%.
+  live52 46->47 | heldout30 28->29 | val2 30->31 | val3 29->31 | val4 23->24 | val5 27->29 | val6 23->25 | val10 25->26
+  | val11 25->26 | val14 21->23 | val16 18->19 | val20 8->12 | val21 2->7 | val7, val8, val9, val12, val13, val15, val17,
+  val18, val19 unchanged.
+Honest framing: this batch was built from misses spread across almost every set, so there is no clean non-design arm for it.
+The two things I can defend: zero regressions across all 597 items, and val19 (the one hold-out set that contributed nothing
+to the batch) stayed at 9/18 rather than dropping.
+Bundle: App-CONC11.js, 14,425,721 bytes, 180 concepts (177 unique ids, the same 3 pre-existing duplicates), node --check
+passes, reparsed to 180, and the 12 new entries were diffed against tests/concepts54.json inside the built file (0 diffs).
+app.js -> App-CONC11.js, sw V='legal-238111'. tests/concepts54.json committed.
+Expected live after the push: about 500/597 (the in-page baseline was 361 -> 442 -> 476 -> 500).
