@@ -655,3 +655,5 @@ bundle, not a data change, and should be prototyped and validated as such before
 tests/HARNESS.md documents every set, what may be tuned on, the exact rendered driver, the in-page replica and its
 validation, and the two traps that cost time today (SW/max-age staleness, wrong page). tests/val8..val11.json are
 in the repo. This is the "evaluation harness separable from the knowledge layer" item.
+UNPUSHED: commit 1c74a27 (tests/HARNESS.md, tests/val8-11.json, PLAN-STATE). Docs only, no app behaviour. Push it
+together with the next app change rather than burning a token cycle on it.
