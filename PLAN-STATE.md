@@ -1203,3 +1203,24 @@ bundle, so "needs a connection the first time, then works from cache" is true.
 The workspace sandbox refused to start for ~9 minutes (three activation failures, "unavailable for the rest of this run"),
 so no repo work was possible in that window. Nothing was lost: the 7 unpushed commits and App-CONC7.js were intact when it
 returned, and the live site stayed on the shipped 60-concept build. The 15:00 push attempt is unchanged.
+
+## CONCEPTS51 (2026-12-06 11:47) — 18 concepts from the val9/val6 misses; bundle now 151
+Built from the 26 remaining misses of the two weakest sets (val9 15/30, val6 19/30). Every target article's text was
+read in the live page first (18 articles: penal 238/244/253/169/315/342/336/314/326/242/289, civil 435/565,
+eviction2022 4, commercial 535, drugs 39/37, labor2025 55, inctax 133).
+METHOD NOTE: the baseline arm is the shipped 133-concept table reconstructed inside the page (the 60 base concepts
+extracted from the live bundle's own `var __LA_CONCEPTS=[` plus the four batch files with the three prunings applied).
+That reconstruction measures 442/563 where the shipped file measures 443 (val8 and val14 one item lower each), so the
+honest comparison here is the delta, not the absolute number.
+First cut had two losses, both the same cause: drugs_possess51's broad key "حاز جوهرا مخدرا" pulled trafficking questions
+(drugs 34) to drugs 37 (heldout30 h17, val14 u05). Narrowed to "جوهرا مخدرا بقصد التعاطي": both losses gone, no gain lost.
+FINAL: 442 -> 459 (+17), 0 losses anywhere.
+  design sets:        val9 15->25 (+10) | val6 19->23 (+4)
+  the other 20 sets:  val7 19->20 | val11 24->25 | val15 17->18 | every other set unchanged
+                      (live52 42, heldout30 26, val2 30, val3 29, val4 23, val5 27, val8 27, val10 25, val12 20,
+                       val13 21, val14 16, val16 18, val17 6, val18 19, val19 9, val20 8, val21 2)
+  => non-design net +3 with 0 losses; the +14 on val9/val6 is design-set fitting and is not claimed as generalisation.
+Bundle: App-CONC8.js, 14,416,976 bytes, 151 concepts (148 unique ids: the 3 pre-existing duplicates survive untouched),
+node --check passes, reparsed to 151, no id clash with the 133. app.js -> App-CONC8.js, sw V='legal-238108' precaches it.
+tests/concepts51.json committed. Live check after the push: extract __LA_CONCEPTS from the new bundle (must be 151) and
+rerun the 22 sets in the page; expected 443 + 17 = 460 on the exact shipped table.
