@@ -1099,3 +1099,26 @@ precaches it. App-CONC6.js left in place so a page cached against it keeps worki
 HONEST SCALE NOTE: 18 hand-built concepts fixed 7 of 48 thin-register items. The lever works, but it is one article at a
 time; 78 concepts cover 78 of 19,866 articles. Broad thin-register accuracy needs either hundreds of these or a
 retrieval change, and the four ranking families tried today are all dead.
+
+## THREE MORE LEVERS MEASURED AND REJECTED (2026-12-06 10:48)
+1. Ordering a concept's own articles by the lexical score instead of their listed order (a one-line change: the picker
+   currently appends c.a in the order the concept lists them). Across 567 items on all 20 sets: 22 gains, 25 losses,
+   net -3. Reordering inside a concept is as noisy as every other reorder tried today. Fifth ranking family dead.
+2. A second concept batch, concepts47 (25 concepts for the same-law siblings the pools still miss: penal 317/315/314/
+   342/341/253/326/327/249/336/289/290/242/302/113, civil 650/435/565/157, commercial 535, eviction2022 4, inctax 92,
+   drugs 39, crimproc2025 112, labor2025 55), keys taken from each article's text as before. On the 157 items of
+   val9/val6/val3/val4/val5 it fired ONCE (+1 on val6, 0 losses). Reason: those pools' questions are colloquial
+   Egyptian ("دخل شقة مسكونة وأخذ التلفزيون") and never contain the article's own phrases ("في مكان مسكون"). The
+   concepts46 method only works when the user's words overlap the law's words; val19's b-items already showed that.
+   Kept as tests/concepts47.json, NOT shipped - a +1 on a dev set is not worth widening the blast radius of a push.
+3. Colloquial query expansion: a 30-rule glossary mapping everyday words to legal terms (شقة -> مكان مسكون, سكين ->
+   سلاح ظاهر, نصب -> طرق احتيالية, اخلاء -> إخلاء المكان المؤجر, مخدرات -> أعد أو هيىء لتعاطى المخدرات, ...) appended to
+   the query before scoring, full pipeline both arms, 189 items on val9/val6/val3/val4/val5/val2:
+     val9 11 -> 14 (+3) | val6 14 -> 14 (2 gains, 2 losses) | val3 0 | val4 0 | val5 -1 | val2 -2
+   net 0 with heavy churn: the crude mapping pulls penal 280 questions into 317. Rejected as built.
+
+## WHAT IS LEFT (honest)
+The app's remaining errors are (a) same-law sibling confusions the words cannot separate (341 vs 340 vs 342, 311 vs 317,
+289 vs 290) and (b) a vocabulary gap: users ask in colloquial Egyptian, the articles are in legal Arabic, and every
+cheap bridge tried today (expansion, IDF, coverage, reorder) moves items in both directions. What works is hand-built
+concepts whose keys are the article's own words, one article at a time.
