@@ -1241,3 +1241,21 @@ One val8 item still differs between my in-page copy and the shipped file; the de
 Bundle: App-CONC9.js, 14,420,129 bytes, 161 concepts (158 unique ids, the same 3 pre-existing duplicates), node --check
 passes, reparsed to 161. app.js -> App-CONC9.js, sw V='legal-238109' precaches it, tests/concepts52.json committed.
 Expected live after the push: about 470/563 (443 + 17 + 10), to be measured from the live bundle itself.
+
+## CONCEPTS53 (2026-12-06 12:48) — 7 concepts from the REAL pools; bundle now 168
+This batch flips the contamination direction on purpose: it was built from the remaining misses of live52 (42/52) and
+heldout30 (26/30), the two sets of real, user-style questions, and validated on the other 20 sets. Every target article's
+text was read first, and every target article was re-checked to exist in the corpus before measuring (7/7 resolve).
+FINAL over the 161-concept table: 469 -> 476 (+7), 0 losses anywhere.
+  design sets (the real pools): live52 42->46 (+4) | heldout30 26->28 (+2)
+  the other 20 sets: val7 24->25 (+1) | every other set unchanged
+  => again the non-design validation is +1 with 0 losses. The real value here is on the real-question pools, which is the
+     number that matters to the user, but I will report it as "fixed 6 real-question items, no regressions" rather than
+     as generalisation.
+Targets: penal 244 and 238 (negligent injury/death phrased as "خطأ في إصابة" / "في موت المجني عليه"), penal 109 مكرر
+(offering a bribe that was refused), rent1977 25 (deposit equal to two months), penal 112 (public money taken by a public
+official), penal 311 (taking another's movable property), penal 230 (premeditated killing, "أودت بحياته").
+Bundle: App-CONC10.js, 14,421,603 bytes, 168 concepts (165 unique ids, the same 3 pre-existing duplicates), node --check
+passes, reparsed to 168. app.js -> App-CONC10.js, sw V='legal-238110'. tests/concepts53.json committed.
+Expected live after the push: about 476/563 (443 + 17 + 10 + 7 on the exact shipped table, +/- 1 for the val8 item that
+differs between my in-page copy and the shipped file).
