@@ -38,6 +38,17 @@ textarea{min-height:90px}
 .xl{font-size:16px;margin-top:5px;color:#111}.xl b{color:var(--navy)}
 .rl{display:inline-block;color:#fff;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:700;margin-top:6px}
 .rl.p{background:var(--red)}.rl.j{background:var(--grn)}.rl.l{background:var(--gld)}
+input,select,textarea{font-size:18px;padding:16px 15px;border-radius:14px}
+label{margin:22px 0 7px;font-size:16px}
+textarea{line-height:1.8;min-height:64px}
+textarea.ag{overflow:hidden;resize:none;display:block;min-height:64px}
+#f-notes{min-height:160px}
+.rolebox textarea.ag{min-height:64px}
+.row input,.row select{height:60px}
+.row textarea.ag{min-height:60px}
+.card{padding:20px}
+.rolebox{padding:0 16px 18px}.rolebox h3{margin:0 -16px 6px}
+.xl,.mut,.art{white-space:pre-wrap;word-break:break-word}
 </style></head><body>
 <header><h1>🗂️ قضاياي</h1><a href="../">رجوع</a></header>
 <div class="wrap">
@@ -45,12 +56,12 @@ textarea{min-height:90px}
 <div class="card"><h2 id="ft">إضافة قضية</h2>
 <label>دورك في القضية</label>
 <div class="roles" id="roles"><button type="button" class="rolebtn" data-r="p"><span class="ic">🏛️</span>وكيل نيابة</button><button type="button" class="rolebtn" data-r="j"><span class="ic">⚖️</span>قاضي</button><button type="button" class="rolebtn" data-r="l"><span class="ic">💼</span>محامي</button></div>
-<label>اسم القضية / الموكل</label><input id="f-title">
+
 <div class="row"><div><label>رقم القضية</label><input id="f-no" inputmode="numeric"></div><div><label>السنة</label><input id="f-yr" inputmode="numeric"></div></div>
-<div class="row"><div><label>المحكمة / النيابة</label><input id="f-court"></div><div><label>الدائرة</label><input id="f-circ"></div></div>
+<div class="row"><div><label>المحكمة / النيابة</label><textarea id="f-court" class="ag" rows="1"></textarea></div><div><label>الدائرة</label><textarea id="f-circ" class="ag" rows="1"></textarea></div></div>
 <div class="row"><div><label>الجلسة القادمة</label><input id="f-next" type="date"></div><div><label>الحالة</label><select id="f-st"><option>متداولة</option><option>محجوزة للحكم</option><option>مؤجلة للإعلان</option><option>منتهية</option></select></div></div>
 <div id="rolebox"></div>
-<label>ملاحظات</label><textarea id="f-notes"></textarea>
+<label>ملاحظات</label><textarea id="f-notes" class="ag"></textarea>
 <button class="btn" id="save">حفظ</button> <button class="btn sec" id="cancel" style="display:none">إلغاء التعديل</button></div>
 <div id="list"></div>
 <div class="card"><h2>نسخة احتياطية</h2><div class="row"><button class="btn sec" id="exp">تصدير ملف</button><button class="btn sec" id="imp">استيراد ملف</button></div><input id="file" type="file" accept=".json" style="display:none"></div>
@@ -58,7 +69,7 @@ textarea{min-height:90px}
 <script>
 var K="lg_cases_v1",L=[],edit=null;
 function load(){try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}}
-function store(){localStorage.setItem(K,JSON.stringify(L))}
+function store(){try{localStorage.setItem(K,JSON.stringify(L));return true}catch(e){alert("مساحة التخزين في المتصفح امتلأت ولم يتم الحفظ. صدّر نسخة احتياطية واحذف قضايا قديمة.");return false}}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function days(d){if(!d)return null;var a=new Date(d+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);return Math.round((a-t)/864e5)}
@@ -67,36 +78,41 @@ var ROLES={
 p:{n:"وكيل نيابة",f:[["mahd","رقم المحضر"],["mahdyr","سنة المحضر"],["qism","القسم / المركز"],["dwaq","تاريخ الواقعة","date"],["dzab","تاريخ الضبط","date"],["accused","المتهمون وحالة كل واحد (محبوس / مفرج)","area"],["victim","المجني عليه"],["charge","التهمة والمواد","area"],["hbs","مدة الحبس الاحتياطي"],["hbsnext","تاريخ تجديد الحبس القادم","date"],["evid","الأدلة والتحريات","area"],["forens","تقرير الطب الشرعي / الفني"],["act","التصرف المطلوب","sel",["","حفظ","إحالة","استكمال تحقيق"]]]},
 j:{n:"قاضي",f:[["dawa","رقم الدعوى"],["parties","الأطراف","area"],["req","الطلبات","area"],["docs","المستندات المقدمة","area"],["defs","الدفوع","area"],["resv","تاريخ حجز الحكم","date"],["post","التأجيلات وأسبابها","area"],["verd","منطوق الحكم","area"],["delib","ملاحظات المداولة","area"]]},
 l:{n:"محامي",f:[["client","اسم الموكل"],["opp","الخصم"],["poa","رقم التوكيل"],["poad","تاريخ التوكيل","date"],["fee","الأتعاب"],["paid","المدفوع"],["rest","المتبقي"],["miss","المستندات الناقصة","area"],["memo","المذكرات المطلوبة","area"],["memod","تاريخ تسليم المذكرة","date"],["appeal","ميعاد الطعن (يدخله المستخدم، التطبيق لا يحسبه)","date"]]}};
+function grow(e){e.style.height="auto";e.style.height=(e.scrollHeight+4)+"px"}
+function growAll(){Array.prototype.forEach.call(document.querySelectorAll("textarea.ag"),grow)}
+document.addEventListener("input",function(e){if(e.target.classList&&e.target.classList.contains("ag"))grow(e.target)});
 var role=null,XV={};
 function drawRole(){
  Array.prototype.forEach.call(document.querySelectorAll(".rolebtn"),function(b){b.classList.toggle("on",b.dataset.r===role)});
  var box=$("rolebox");if(!role){box.innerHTML="";return}
  var R=ROLES[role];
  box.innerHTML='<div class="rolebox r'+role+'"><h3>بيانات '+R.n+'</h3>'+R.f.map(function(f){var id="x-"+f[0],v=esc(XV[f[0]]||"");
-  var inp=f[2]==="area"?'<textarea id="'+id+'">'+v+'</textarea>':f[2]==="date"?'<input id="'+id+'" type="date" value="'+v+'">':f[2]==="sel"?'<select id="'+id+'">'+f[3].map(function(o){return '<option'+(o===XV[f[0]]?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select>':'<input id="'+id+'" value="'+v+'">';
-  return '<label>'+f[1]+'</label>'+inp}).join("")+'</div>'}
+  var inp=f[2]==="area"?'<textarea class="ag" id="'+id+'">'+v+'</textarea>':f[2]==="date"?'<input id="'+id+'" type="date" value="'+v+'">':f[2]==="sel"?'<select id="'+id+'">'+f[3].map(function(o){return '<option'+(o===XV[f[0]]?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select>':'<textarea class="ag" rows="1" id="'+id+'">'+v+'</textarea>';
+  return '<label>'+f[1]+'</label>'+inp}).join("")+'</div>';growAll()}
 function pickX(){var o={};if(role)ROLES[role].f.forEach(function(f){if(XV[f[0]])o[f[0]]=XV[f[0]]});return o}
 function grabX(){if(!role)return;ROLES[role].f.forEach(function(f){var e=$("x-"+f[0]);if(e)XV[f[0]]=e.value.trim()})}
 function xHtml(c){if(!c.role||!ROLES[c.role])return"";var R=ROLES[c.role],x=c.x||{};
  var rows=R.f.filter(function(f){return x[f[0]]}).map(function(f){return '<div class="xl"><b>'+f[1].replace(/ \(.*$/,"")+':</b> '+esc(f[2]==="date"?fmt(x[f[0]]):x[f[0]])+'</div>'}).join("");
  return '<div><span class="rl '+c.role+'">'+R.n+'</span></div>'+rows}
 $("roles").onclick=function(e){var b=e.target.closest(".rolebtn");if(!b)return;grabX();role=(role===b.dataset.r)?null:b.dataset.r;drawRole()};
+function ttl(c){if(c.no)return "قضية رقم "+c.no+(c.yr?" لسنة "+c.yr:"");if(c.role&&ROLES[c.role])return "قضية — "+ROLES[c.role].n;return "قضية بدون رقم"}
 function render(){
  var s=L.slice().sort(function(a,b){var x=a.st==="منتهية",y=b.st==="منتهية";if(x!==y)return x?1:-1;return (a.next||"9999")<(b.next||"9999")?-1:1});
  if(!s.length){$("list").innerHTML='<div class="card mut">لا توجد قضايا محفوظة بعد. أضف أول قضية من النموذج أعلاه.</div>';return}
  $("list").innerHTML=s.map(function(c){var n=days(c.next),tg="";
   if(c.next&&c.st!=="منتهية"){tg=n<0?'<span class="tag bad">مرّت الجلسة منذ '+(-n)+' يوم</span>':n===0?'<span class="tag warn">الجلسة اليوم</span>':n<=3?'<span class="tag warn">بعد '+n+' يوم</span>':'<span class="tag ok">بعد '+n+' يوم</span>'}
-  return '<div class="card r-'+(c.role||'n')+'"><div class="big">'+esc(c.title)+'</div><div class="mut">'+(c.no?'رقم '+esc(c.no)+(c.yr?' لسنة '+esc(c.yr):''):'')+(c.court?' — '+esc(c.court):'')+(c.circ?' — دائرة '+esc(c.circ):'')+'</div><div style="margin-top:6px"><span class="tag" style="background:#efece4">'+esc(c.st)+'</span> '+tg+'</div>'+(c.next?'<div class="mut">الجلسة القادمة: '+fmt(c.next)+'</div>':'')+xHtml(c)+(c.notes?'<div class="art">'+esc(c.notes)+'</div>':'')+'<div class="row" style="margin-top:6px"><button class="btn sec" data-e="'+c.id+'">تعديل</button><button class="btn del" data-d="'+c.id+'">حذف</button></div></div>'}).join("")}
-function clearF(){["title","no","yr","court","circ","next","notes"].forEach(function(k){$("f-"+k).value=""});$("f-st").value="متداولة";role=null;XV={};drawRole();edit=null;$("ft").textContent="إضافة قضية";$("cancel").style.display="none"}
-$("save").onclick=function(){var t=$("f-title").value.trim();if(!t){$("f-title").focus();return}
- var o={id:edit||String(Date.now()),title:t,no:$("f-no").value.trim(),yr:$("f-yr").value.trim(),court:$("f-court").value.trim(),circ:$("f-circ").value.trim(),next:$("f-next").value,st:$("f-st").value,notes:$("f-notes").value.trim(),role:role,x:(grabX(),pickX())};
- var i=L.findIndex(function(c){return c.id===o.id});if(i>=0)L[i]=o;else L.push(o);store();clearF();render()};
+  return '<div class="card r-'+(c.role||'n')+'"><div class="big">'+esc(c.title||ttl(c))+'</div><div class="mut">'+(c.title&&c.no?'رقم '+esc(c.no)+(c.yr?' لسنة '+esc(c.yr):''):'')+(c.court?' — '+esc(c.court):'')+(c.circ?' — دائرة '+esc(c.circ):'')+'</div><div style="margin-top:6px"><span class="tag" style="background:#efece4">'+esc(c.st)+'</span> '+tg+'</div>'+(c.next?'<div class="mut">الجلسة القادمة: '+fmt(c.next)+'</div>':'')+xHtml(c)+(c.notes?'<div class="art">'+esc(c.notes)+'</div>':'')+'<div class="row" style="margin-top:6px"><button class="btn sec" data-e="'+c.id+'">تعديل</button><button class="btn del" data-d="'+c.id+'">حذف</button></div></div>'}).join("")}
+function clearF(){["no","yr","court","circ","next","notes"].forEach(function(k){$("f-"+k).value=""});$("f-st").value="متداولة";role=null;XV={};drawRole();growAll();edit=null;$("ft").textContent="إضافة قضية";$("cancel").style.display="none"}
+$("save").onclick=function(){var t0=edit?((L.find(function(c){return c.id===edit})||{}).title||""):"";
+ var o={id:edit||String(Date.now()),title:t0,no:$("f-no").value.trim(),yr:$("f-yr").value.trim(),court:$("f-court").value.trim(),circ:$("f-circ").value.trim(),next:$("f-next").value,st:$("f-st").value,notes:$("f-notes").value.trim(),role:role,x:(grabX(),pickX())};
+ var i=L.findIndex(function(c){return c.id===o.id});var emp=!o.no&&!o.court&&!o.circ&&!o.notes&&!o.title&&!Object.keys(o.x||{}).length;if(emp){$("f-no").focus();return}
+ var old=i>=0?L[i]:null;if(i>=0)L[i]=o;else L.push(o);if(!store()){if(old)L[i]=old;else L.pop();return}clearF();render()};
 $("cancel").onclick=clearF;
 $("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;
  if(b.dataset.d){if(confirm("حذف هذه القضية؟")){L=L.filter(function(c){return c.id!==b.dataset.d});store();render()}}
- if(b.dataset.e){var c=L.find(function(x){return x.id===b.dataset.e});edit=c.id;$("f-title").value=c.title;$("f-no").value=c.no;$("f-yr").value=c.yr;$("f-court").value=c.court;$("f-circ").value=c.circ;$("f-next").value=c.next;$("f-st").value=c.st;$("f-notes").value=c.notes;role=c.role||null;XV=Object.assign({},c.x||{});drawRole();$("ft").textContent="تعديل قضية";$("cancel").style.display="";scrollTo(0,0)}};
+ if(b.dataset.e){var c=L.find(function(x){return x.id===b.dataset.e});edit=c.id;$("f-no").value=c.no;$("f-yr").value=c.yr;$("f-court").value=c.court;$("f-circ").value=c.circ;$("f-next").value=c.next;$("f-st").value=c.st;$("f-notes").value=c.notes;role=c.role||null;XV=Object.assign({},c.x||{});drawRole();$("ft").textContent="تعديل قضية";$("cancel").style.display="";growAll();scrollTo(0,0)}};
 $("exp").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(L)],{type:"application/json"}));a.download="قضاياي.json";a.click()};
 $("imp").onclick=function(){$("file").click()};
-$("file").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;x.forEach(function(c){if(c&&c.title&&!L.some(function(y){return y.id===c.id}))L.push(c)});store();render()}catch(e){alert("الملف غير صالح")}};r.readAsText(f)};
+$("file").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;x.forEach(function(c){if(c&&c.id&&!L.some(function(y){return y.id===c.id}))L.push(c)});store();render()}catch(e){alert("الملف غير صالح")}};r.readAsText(f)};
 load();render();drawRole();
 </script></body></html>
