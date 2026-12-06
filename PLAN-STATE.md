@@ -633,3 +633,25 @@ adminprosecution 48), k05 (unlawful detention -> crimproc 143), k06 (armed robbe
 val9 after is where the real weakness now sits: theft in a dwelling -> environment 22, negligent killing -> civil 163,
 consumer/food/trademark/eviction all return a neighbouring article. Next accuracy work belongs there, not in more
 crime keywords.
+
+## CONCEPTS43 + ARABIC STEMMING — MEASURED, NOT SHIPPED (2026-12-06 03:14)
+Built spec43: structural register concepts (consumer penalty 70, food safety 2, trademark 63/66, eviction 4,
+rescission 157) plus keyword patches (burglary phrasings, negligent killing vs tort precedence, rent defect,
+sale delivery, drugs place, defense of property), and a crude Arabic stemmer (strip ال/ب/ل prefixes and ه/ات/ون/ين
+suffixes, drop a leading verb prefix on words longer than 4).
+Measured on val11 (fresh, written after spec43 was designed, 31 items, corpus-verified):
+  live now: 21/31 top1, 26/31 top3
+  spec43 keywords alone: 23/31 top1, 26/31 top3  (+2)
+  stemmer alone (no spec43): 18/31 top1, 23/31 top3  (-3)
+  both: 23/31 top1, 26/31 top3, and it broke four items that were correct before (negligent killing, negligent
+  injury, fraud, judgment embezzlement) while fixing six others.
+Verdict: not shipped. +2 on a fresh set with four swaps is noise, and the stemmer is actively harmful on its own.
+What this teaches (the important part): the matcher is substring-based, so every Arabic verb form needs its own
+keyword. That is why val9-style misses ("لا يطابق المواصفات" vs the keyword "لا تطابق المواصفات") survive each
+keyword round. The ceiling of keyword tuning is being hit; a morphology-aware matcher is a logic change inside the
+bundle, not a data change, and should be prototyped and validated as such before anything is shipped.
+
+## HARNESS COMMITTED (2026-12-06 03:15)
+tests/HARNESS.md documents every set, what may be tuned on, the exact rendered driver, the in-page replica and its
+validation, and the two traps that cost time today (SW/max-age staleness, wrong page). tests/val8..val11.json are
+in the repo. This is the "evaluation harness separable from the knowledge layer" item.

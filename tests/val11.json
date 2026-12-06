@@ -1,0 +1,413 @@
+{
+ "name": "val11",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Fresh confirmation set for concepts43 (structural register coverage: burglary phrasing, negligent killing vs tort, consumer/food/trademark/eviction/rescission/lease/delivery, plus controls and judgments).",
+ "scoring": "top1 = first result card matches any expected (law,num).",
+ "counts": {
+  "real": 27,
+  "judgment": 4
+ },
+ "items": [
+  {
+   "id": "p01",
+   "kind": "real",
+   "query": "تسلل المتهم إلى شقة مسكونة وأخذ مبلغا من الدرج.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "317"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p02",
+   "kind": "real",
+   "query": "انتزع المتهم حقيبة من يد سيدة في الطريق العام.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "315"
+    },
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p03",
+   "kind": "real",
+   "query": "أدى إهمال المتهم في الصيانة إلى سقوط المصعد ومقتل أحد السكان.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "238"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p04",
+   "kind": "real",
+   "query": "أصاب المتهم أحد المارة بسيارته بسبب عدم احترازه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "244"
+    },
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p05",
+   "kind": "real",
+   "query": "طرح التاجر منتجا لا يطابق المواصفات المعلنة وألحق ضررا بالمستهلك.",
+   "expected": [
+    {
+     "law": "consumer",
+     "num": "70"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p06",
+   "kind": "real",
+   "query": "عرض المطعم أغذية غير صالحة للتداول.",
+   "expected": [
+    {
+     "law": "foodcontrol",
+     "num": "2"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p07",
+   "kind": "real",
+   "query": "قلد المتهم العلامة التجارية لشركة منافسة على ملابسه.",
+   "expected": [
+    {
+     "law": "ip",
+     "num": "63"
+    },
+    {
+     "law": "ip",
+     "num": "66"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p08",
+   "kind": "real",
+   "query": "رفض المستأجر رد المكان المؤجر بعد انتهاء المدة.",
+   "expected": [
+    {
+     "law": "eviction2022",
+     "num": "4"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p09",
+   "kind": "real",
+   "query": "لم ينفذ المتهم التزامه التعاقدي فطلب الطرف الآخر فسخ العقد.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "157"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p10",
+   "kind": "real",
+   "query": "تسلم المستأجر عينا غير صالحة للانتفاع فطلب إنقاص الأجرة.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "565"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p11",
+   "kind": "real",
+   "query": "امتنع البائع عن وضع المبيع تحت تصرف المشتري.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "435"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p12",
+   "kind": "real",
+   "query": "خرب المتهم واجهة محل جاره وكسر زجاجه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p13",
+   "kind": "real",
+   "query": "قبض المتهم الموظف مبلغا مقابل إنجاز معاملة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    },
+    {
+     "law": "penal",
+     "num": "104"
+    },
+    {
+     "law": "penal",
+     "num": "104 مكرر"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p14",
+   "kind": "real",
+   "query": "توسط المتهم لدى مسؤول مقابل مال لتمرير قرار.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "106 مكرر"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p15",
+   "kind": "real",
+   "query": "اختطف المتهم طفلا وطلب فدية من أسرته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p16",
+   "kind": "real",
+   "query": "شتم المتهم المجني عليه بألفاظ بذيئة أمام الجيران.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "306"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p17",
+   "kind": "real",
+   "query": "استفاد المتهم من بناء جاره على أرضه دون اتفاق.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "179"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "p18",
+   "kind": "real",
+   "query": "هيأ المتهم غرفة في منزله لتعاطي المخدرات.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "39"
+    },
+    {
+     "law": "drugs",
+     "num": "37"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q01",
+   "kind": "real",
+   "query": "أخذ المتهم محفظة زميله من على المكتب.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q02",
+   "kind": "real",
+   "query": "أوهم المتهم الناس بقدرته على استثمار أموالهم ثم اختفى.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q03",
+   "kind": "real",
+   "query": "بدد المتهم المبلغ المودع لديه أمانة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q04",
+   "kind": "real",
+   "query": "أعطى المتهم شيكا مقابل بضاعة ولم يكن في الحساب رصيد.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q05",
+   "kind": "real",
+   "query": "حبس المتهم شخصا في غرفة بدون أمر من جهة مختصة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "280"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q06",
+   "kind": "real",
+   "query": "أضرم المتهم النار في منزل مأهول.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q07",
+   "kind": "real",
+   "query": "نشر المتهم منشورا يتهم فيه مدير الشركة بالاختلاس.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q08",
+   "kind": "real",
+   "query": "هدد المتهم المجني عليه في رسالة بإيذائه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "327"
+    },
+    {
+     "law": "penal",
+     "num": "326"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "q09",
+   "kind": "real",
+   "query": "طعن المتهم المجني عليه في صدره عدة طعنات حتى وفاته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "230"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "j01",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم بدد المال المسلم إليه على سبيل الأمانة، فتقضي المحكمة بحبسه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "j02",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم أوهم المجني عليه واستولى على ماله، فتقضي المحكمة بإدانته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "j03",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم أتلف زجاج السيارة المملوكة للمجني عليه، فتقضي المحكمة بتغريمه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  },
+  {
+   "id": "j04",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم أصدر شيكا لا يقابله رصيد، فتقضي المحكمة بحبسه.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val11 2026-12-06; expected article texts read from the app corpus before writing the query; phrasings new."
+  }
+ ]
+}
