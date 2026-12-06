@@ -44,6 +44,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
     <div class="tab" data-t="ministerial">القرارات الوزارية</div>
   </div>
   <input id="q" type="search" placeholder="ابحث برقم العدد أو الجهة أو التاريخ…">
+  <div class="stat" id="cov" style="font-size:12px;color:var(--mut);background:transparent;border:0;padding:2px 4px 10px"></div>
   <div class="stat" id="stat">جارٍ التحميل…</div>
   <div id="list"></div>
 </div>
@@ -63,7 +64,7 @@ if(SECS.indexOf(HASH)>=0){
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t===HASH));
 }
 fetch("index.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
-  DATA=j;render();
+  DATA=j;render();coverage();
 }).catch(()=>{$("#stat").textContent="تعذر تحميل الفهرس.";});
 
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
@@ -71,6 +72,22 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   t.classList.add("on");TAB=t.dataset.t;render();
 });
 $("#q").oninput=e=>{Q=e.target.value.trim();render();};
+
+function coverage(){
+  const el=document.getElementById("cov"); if(!el) return;
+  const ys={};
+  (DATA.issues||[]).forEach(i=>{const y=(i.date||"").slice(0,4); if(y) ys[y]=(ys[y]||0)+1;});
+  const keys=Object.keys(ys).map(Number).sort((a,b)=>a-b);
+  const all=keys.reduce((a,y)=>a+ys[y],0);
+  const recent=keys.filter(y=>y>=2022).reduce((a,y)=>a+ys[y],0);
+  const ds=(DATA.decisions||[]);
+  const dsRecent=ds.filter(d=>{const y=+(String(d.date||"").slice(0,4)||d.year||0);return y>=2022;}).length;
+  const pct=all?Math.round(recent*100/all):0;
+  const range=keys.length?("من "+keys[0]+" إلى "+keys[keys.length-1]):"";
+  el.textContent="التغطية: "+all.toLocaleString("en")+" عدد "+range+"، "+pct+"% منها 2022 وما بعده. "
+    +"القرارات: "+ds.length.toLocaleString("en")+"، منها "+dsRecent.toLocaleString("en")+" من 2022+. "
+    +"ما قبل 2022 مقتطفات متفرقة وليست أرشيفًا كاملًا.";
+}
 
 function compute(){
   const q=Q.toLowerCase();
