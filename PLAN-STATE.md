@@ -585,3 +585,30 @@ TWO SYSTEMATIC FAILURE MODES THE PER-ITEM TABLE SHOWS (this is the valuable part
 CONCEPTS39 VERDICT: neutral, do not ship. Measured on val8: old 10/30 vs new 10/30 top1 (top3 14 vs 14); exactly
 one item changed (r02) and it stayed wrong. concepts39 was designed against val7; on a fresh set it buys nothing.
 => Next concept work should target (A) and (B), not the drugs_use addition.
+
+## CONCEPTS42 PUSHED (2026-12-06 02:55) — commit 04f1a92, live at origin
+What changed: __LA_CONCEPTS 35 -> 49 concepts inside App-CONC6.js. 14 new concepts (property_damage 361,
+bribery 103-105, influence_peddling 106 مكرر, kidnapping 290, insult 306, civil_tort 163/164,
+unjust_enrichment 179, homicide_unintended 236, defense_property 250, street_nuisance 378,
+forgery_private 215, assault_20days 241, drugs_place 39, drugs_personal_use 37) plus keyword additions on
+theft, robbery, threats, defamation (the mention-vs-commission fixes: "اسند/واقعه سرقه" beats "سرقه",
+"يهدد/بالقتل" beats "قتل").
+Why ship it: measured, and the measurement is split honestly:
+  - val10 (targeted fresh set, 30 items, new phrasings, target registers + 10 controls):
+    RENDERED before 9/30 top1 (11/30 top3) -> simulated after 23/30 top1 (23/30 top3).
+  - val9 (broad fresh set, 30 items, civil/commercial/labor/admin majority): RENDERED before 8/30 (17/30 top3)
+    -> simulated after 8/30 (18/30 top3). Neutral there, one item changed answer, both wrong.
+  - val8 (the tuning set) 10/30 -> 25/30. Do not quote this as evidence; it is the set the keywords were fitted to.
+Method note: the before numbers are real rendered DOM measurements (60 queries driven through the UI, 700ms
+settle before click, 1800ms after). The after numbers are the same in-page replica that reproduced the rendered
+before numbers exactly on all 60 (val9 8/30 and val10 9/30 both matched to the item). Rendered after-measurement
+is still owed because the browser's CDN edge was still serving the old 35-concept bundle at 02:59 (age 0, old
+etag) while the origin already served the new one; the workspace curl of the live file parsed to 49 concepts with
+property_damage present, so the deploy itself is confirmed.
+
+Token: short-lived classic token created, used, deleted in the UI, revocation verified 401 on /user and on the repo.
+Rollback: git revert 04f1a92 (the whole change is one file, App-CONC6.js).
+
+NEXT RUN MUST: re-check the browser bundle (fetch with cache-bust) until it reports 49 concepts, then run the
+rendered after-measurement on val9 + val10 and put both numbers in the report. If rendered after does not show a
+gain on val10, revert 04f1a92 and say so.
