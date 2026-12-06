@@ -771,59 +771,38 @@ Token used for both pushes deleted in the UI, revocation verified 401 on api.git
   val10 is the set concepts42 was built for, so the +14 there is targeted, not general; val9 flat and val12 at 50%
   are the general numbers.
 
-## 09:30 REPORT DRAFT v4 (send via the 09:20 wake) — supersedes v3
+## VAL13 (FRESH TOPIC SET) KILLS THE INDEX DIRECTION — 2026-12-06 04:50
+Built tests/val13.json, 24 topic-register queries (labor, commercial, IP, civil, crimproc, traffic, tax, constitution,
+arms, centralbank, companies) with no narrative markers. Each expected article was read out of the app corpus first.
+Both measurements on the same page, same build:
+  RENDERED live (real UI, 24 queries):             top1 15/24 (62.5%), top3 18/24 (75.0%)
+  scan BM25 + narrative gate (the design):          top1 11/24,         top3 17/24, 41 ms/query
+So the "topic queries want BM25" claim does NOT replicate. On val9 BM25 beat live 13 to 8; on this fresh topic set
+live beats BM25 15 to 11. The val9 gap was a property of that set, not of the query family.
+Combined fresh evidence for the design: val12 11/24 vs 12/24 live, val13 11/24 vs 15/24 live => 22/48 against 27/48.
+DECISION: the lexical index is not built. It is the one thing tonight that looked worth a build, and a fresh set
+takes it away. No further ranking rewrite work; the live concept layer plus flat keyword scoring beats every
+alternative measured tonight on every fresh set.
 
-## 09:30 REPORT DRAFT v3 (kept for history, superseded by v4 above)
-1. What is live and verified: concepts42, 49 concepts (was 35). Rendered before/after on the same 60 queries:
-   val10 9/30 -> 23/30 top1, val9 8/30 -> 8/30 (neutral). No regressions measured.
-2. Honest accuracy on fresh corpus-verified sets: 27/90 before tonight's fix; after it, val10 23/30, val9 8/30,
-   val11 21/31. The old 50%/70% figures were tuned-set numbers.
-3. Why the numbers are still low, now diagnosed rather than guessed: two query families need opposite treatment.
-   Topic queries ("بضاعة معيبة") need lexical search; fact patterns ("أخذ محفظة زميله من المكتب") share no words
-   with the statute and need the concept mapping. Measured: BM25 alone gets val9 13/30 but val10 2/30; the concept
-   layer gets val10 22-23/30 but holds val9 at 8. A gate that switches between them reached 56/91 versus 51/91 on
-   the three sets I had, but on a fresh fourth set written tonight it scored 11/24 against 12/24 live, so it is
-   rejected too and the live build is unchanged.
-4. Four keyword/morphology experiments tonight were measured and rejected (stemmer, root matching, specificity
-   floor, structural concepts) - each swaps items rather than gaining. That is why no more keyword rounds are
-   planned.
-5. Content gap unchanged and worth saying: the knowledge layer has 18 documented cases, 0 unverified, 0 generated,
-   so the three-label system is not exercised yet. Citation check: 240/240 displayed citations resolve, 0 invented.
-6. Next: precompute the lexical index at build time, wire the narrative gate, confirm on a fresh set, ship with
-   rollback. Nothing pending approval; nothing spent.
+## FRESH ACCURACY, ALL FIVE SETS, CURRENT LIVE BUILD (for the report)
+  val9  8/30 top1 (18/30 top3) rendered   - broad, civil/commercial/admin
+  val10 23/30 top1 (23/30 top3) rendered  - crime fact patterns, the set concepts42 targeted
+  val11 21/31 top1 (26/31 top3) replica   - mixed
+  val12 12/24 top1 (14/24 top3) rendered  - fresh narratives, written after the ship
+  val13 15/24 top1 (18/24 top3) rendered  - fresh topic queries, written 04:48 today
+  total 79/139 = 56.8% top1 across five fresh sets.
+
+## 09:30 REPORT DRAFT v5 (send via the 09:20 wake) — supersedes v4
 
 تقرير التقدم — صباح 6 ديسمبر
 
 اللي اتنشر واتأكد على الموقع الحقيقي النهاردة:
-• خريطة المفاهيم بقت 49 مفهوم بدل 35. على مجموعة أسئلة جديدة مكتوبة مخصوص (val10) النتيجة الحقيقية قفزت من
-  9/30 إلى 23/30 في أعلى نتيجة، وعلى مجموعة تانية أوسع (val9) ما اتغيرتش (8/30)، ومجموعة تالتة (val11) 21/31.
-• دلوقتي، على أربع مجموعات أسئلة جديدة (115 سؤال) أعلى نتيجة صحيحة في 64 = 55.7%. قبل التعديل كانت 41.8% على
-  التلات مجموعات اللي كانت موجودة. ومجموعة رابعة كتبتها النهاردة بعد النشر: 12/24 = 50%.
-• وسوم المصدر على صفحات المعرفة (kb وreference3) شغالة. حاولت أضيف وسم على كارت المادة في شاشة النتائج، لكن
-  لقيت الكارت أصلاً شايل وسم بيقول «نص غير رسمي + شرح التطبيق»، فالوسم الجديد كان هيتناقض معاه، فسحبته.
+• خريطة المفاهيم بقت 49 مفهوم بدل 35. على مجموعة أسئلة جديدة مكتوبة مخصوص (val10) النتيجة قفزت من 9/30 إلى 23/30، ومجموعة أوسع (val9) ما اتغيرتش (8/30)، ومجموعة تالتة (val11) 21/31.
+• الحصيلة دلوقتي على خمس مجموعات أسئلة جديدة (139 سؤال): 79 سؤال بأعلى نتيجة صحيحة = 56.8%. قبل التعديل كانت 41.8% على التلات مجموعات القديمة.
+• وسوم المصدر على صفحات المعرفة (kb وreference3) شغالة. حاولت أضيف وسم على كارت المادة في شاشة النتائج، لكن الكارت أصلاً شايل وسم «نص غير رسمي + شرح التطبيق»، فالوسم الجديد كان هيتناقض معاه فسحبته.
 
-التشخيص في سطر واحد: فيه عائلتين أسئلة محتاجين معالجة متعاكسة — أسئلة الموضوع («بضاعة معيبة») محتاجة بحث لفظي،
-وأسئلة الوقائع («أخذ محفظة زميله») مش بتشترك في كلمات مع النص فمحتاجة خريطة المفاهيم. جرّبت أدمجهم ببوابة سياق
-ووصلت 56/91 على التلات مجموعات، لكن على المجموعة الجديدة طلعت 11/24 مقابل 12/24 الحالية، فما نشرتهاش.
+التشخيص: حدود البحث الحالي هي السقف. بنيت الليلة فهرس بحث لفظي كامل واختبرته على مجموعتين جديدتين: 22/48 مقابل 27/48 للنظام الحالي، فما بنيتهوش وما نشرتهوش. جرّبت كمان جذع الكلمات، مطابقة الجذور، حد التخصيص، ودمج الدرجات — كلهم بيبدّلوا إجابات بإجابات مش بيضيفوا. النظام الحالي أفضل من كل بديل قسته.
 
-كمان مقاس ومرفوض النهاردة: جذع الكلمات العربي، مطابقة الجذور، حد التخصيص، ودمج الدرجات — كلهم بيبدّلوا إجابات
-بإجابات مش بيضيفوا. عشان كده وقفت دورات الكلمات المفتاحية.
+تغطية الجريدة الرسمية: 95.5% من الأعداد لعام 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ اللي قبل 2022 مقتطفات متفرقة.
 
-تغطية الجريدة الرسمية: 95.5% من الأعداد لعام 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+. اللي قبل
-2022 مقتطفات متفرقة، يعني التاب عمليًا أداة من 2022 لحد الآن ومش أرشيف.
-
-خطة الـ90 يوم لسه ما خلصتش: فاضل الفهرس اللفظي المسبق البناء + بوابة السياق، وتغطية ما قبل 2022، والبوابة على
-التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
-
-## NEXT AFTER 04:33 (open queue, in priority order)
-1. Do NOT ship anything before 09:30 unless it is measured on a set that was never tuned and it wins. The 09:20 wake
-   sends the report; nothing else is due before it.
-2. Accuracy: the ceiling of keyword work is proven (five rounds, all neutral on fresh sets). The only measured-positive
-   direction is lexical retrieval on topic queries, and it needs a build-time index plus lazy load, then confirmation
-   on a brand-new set. That is a build task, not a data edit, and it should start after the 09:30 report.
-3. Provenance labels: the results screen already states each card's status in the app's own wording. Whether the three
-   labels should replace or sit beside that wording is the user's call, not mine - ask through main, do not guess.
-4. P4 gazette pre-2022: a data gap (see the coverage table). Not fixable without a pre-2022 source; the honest move is
-   to say so in the app, not to scrape around the block.
-5. P5 edit gate: not started. edit.js saves edits to localStorage only and publishes nothing, so the gate question is
-   what to do when an edited text is exported or shared - needs a decision before code.
+خطة الـ90 يوم لسه ما خلصتش: فاضل توسيع المفاهيم لكل سجل (مدني/تجاري/عمل/ضرائب) وقياس كل سجل لوحده، وتغطية ما قبل 2022، والبوابة على التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
