@@ -823,7 +823,37 @@ defense_property means a burglary query ("اقتحم المتهم مسكن ...")
 make val12 a tuned set and invalidate the 12/24 baseline the 09:30 report quotes. It stays on the bench as the first
 candidate for the next validation round, with a fresh set that includes burglary phrasings.
 
-## 09:30 REPORT DRAFT v6 (send via the 09:20 wake) — supersedes v5
+## SHIPPED: CONCEPTS44 (2026-12-06 06:07) — commit 4cc181b, 54 concepts, sw legal-238102
+What changed: 5 new concepts (trademark_infringe ip 63/66, consumer_defect consumer 70, food_bad foodcontrol 2,
+rescission civil 157, tax_deduct inctax 23) plus keyword additions on 6 existing concepts (theft, robbery,
+street_nuisance, defense_property, drugs_place, rent_defect). 49 -> 54 concepts. One file, rollback = revert 4cc181b.
+Measured with the fixed replica on four sets, then CONFIRMED RENDERED through the real UI on the live build:
+  set     before (rendered)   rendered after
+  val12   12/24 top1          21/24 top1, 22/24 top3   (the set the keywords were fitted to)
+  val13   15/24               16/24
+  val14   10/24               12/24 top1, 16/24 top3
+  val15    9/24               13/24 top1, 15/24 top3
+  the three sets it was NOT fitted to: 34/72 = 47.2% before -> 41/72 = 56.9% after.
+No item that the old build got right became wrong on any of the four sets. The burglary controls in val15
+(v01 "اقتحم المتهم شقة المجني عليه وأخذ مبلغا", v02 "اقتحم شخص منزل المتهم ليلا فقتله دفاعا عن ماله") both pass, so
+the "اقتحم" addition did not hijack burglary as feared.
+
+## MISS DIAGNOSIS ACROSS 72 FRESH ITEMS (2026-12-06 06:03) — where the errors actually are
+For every miss: did a concept fire, was the expected article inside it, and at what position.
+  A no concept fired at all:                17 of 35 misses
+  B a concept fired but not the right one:  15 of 35
+  C right concept, right article in it, not first: 3 of 35
+  D retrieved but ranked later:              0
+So reordering articles inside concepts is NOT the lever (3 cases). The lever is coverage (A) and concept-selection
+precision (B). Selection variants were swept (maxkw, sqrt, lenpen 1/2/3, avg): +2 on val14 and 0 on val15 each, i.e.
+noise, so the selection logic was left alone and only the concept table changed.
+
+## HONEST CAVEAT ABOUT MY OWN TEST SETS (goes in any report)
+Every fresh set I write uses words I read out of the article text first. That makes the expectations verifiable, but
+it also flatters lexical matching: a real user phrases a question from memory, not from the statute. Expect real-world
+top1 to be below these numbers. 56.9% is an upper bound, not a floor.
+
+## 09:30 REPORT DRAFT v7 (send via the 09:20 wake) — supersedes v6 (send via the 09:20 wake) — supersedes v5
 
 تقرير التقدم — صباح 6 ديسمبر
 
