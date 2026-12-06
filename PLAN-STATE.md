@@ -619,3 +619,17 @@ val10 9/30 before concepts42). Quote the older 50%/70% numbers only as tuned-set
 Then: concepts42 shipped and the val10 result (9/30 -> 23/30 top1 rendered-before vs replica-after), val9 neutral,
 and the owed rendered verification. Name the weak registers from the per-item tables (procedural/civil, theft
 sub-types). Keep the three-label content gap (18/0/0) and the citation check (240/240 resolve, 0 invented).
+
+## CONCEPTS42 RENDERED VERIFICATION — DONE AND CONFIRMED (2026-12-06 03:10)
+Live bundle in the browser now serves 49 concepts (14,345,130 bytes, property_damage present).
+RENDERED AFTER, driven through the real UI, same 60 queries as the before measurement:
+  val10: 9/30 top1 (11/30 top3) before  ->  23/30 top1 (23/30 top3) after. +14 top1.
+  val9 : 8/30 top1 (17/30 top3) before  ->   8/30 top1 (18/30 top3) after. Neutral, no regression.
+The replica predicted exactly 23/30 and 8/30, so the replica is now validated against rendered DOM on 120
+query-runs (60 before, 60 after). concepts42 stays. Rollback not needed.
+Remaining misses on val10 after: t04 (gift to official -> 106 مكرر (أ)), t13 (defense of property -> theft 311),
+t16 (place prepared for drugs -> 34), t19 (money for not filing a report -> forgery 206), k01 (theft from a desk ->
+adminprosecution 48), k05 (unlawful detention -> crimproc 143), k06 (armed robbery -> arms 1).
+val9 after is where the real weakness now sits: theft in a dwelling -> environment 22, negligent killing -> civil 163,
+consumer/food/trademark/eviction all return a neighbouring article. Next accuracy work belongs there, not in more
+crime keywords.
