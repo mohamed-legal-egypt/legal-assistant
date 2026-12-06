@@ -871,3 +871,37 @@ top1 to be below these numbers. 56.9% is an upper bound, not a floor.
 تغطية الجريدة الرسمية: 96% من الأعداد لعام 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ ما قبل 2022 مقتطفات متفرقة. السطر ده بقى ظاهر جوه تاب الجريدة وبيتحسب تلقائيًا من الفهرس.
 
 خطة الـ90 يوم لسه ما خلصتش: فاضل توسيع المفاهيم لكل سجل وقياس كل سجل لوحده، وتغطية ما قبل 2022، والبوابة على التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
+
+
+## SHIPPED: CONCEPTS45 (2026-12-06 06:31) — commit 8e3512c, 60 concepts, sw legal-238103
+Six coverage concepts from the miss diagnosis (type A: no concept fired) plus keyword additions on six existing ones.
+  partner_expulsion civil 531 | appeal_memo crimproc 406 | personal_freedom const 54
+  bank_resolution centralbank 152 | company_registration publicsector 49 + commregistry 12 | labor_dismissal labor 69
+  addK45 on theft, food_bad, consumer, embezzlement, rent_defect, defense_property
+Evidence, and what is and is not independent:
+  - val12 (tuned): 21 -> 21. val13 (tuned): 16 -> 21. val14 (tuned): 12 -> 16. val15 (tuned): 13 -> 17. Total 62 -> 75 on the
+    four sets the concepts were built from. Those gains are NOT evidence of generalisation: I read the misses on exactly
+    these sets to choose the concepts. Recording them as the fitted number, nothing more.
+  - val16 (INDEPENDENT, written 06:35 before spec45 was measured): 24 items drawn by seed from 24 registers that no
+    earlier test set touched, one article each, query written from the article's subject. live54 12/24 -> live60 12/24.
+    Zero gains, zero losses. That is the honest result for the shipped change: on topics it does not cover it changes nothing.
+  - val17 (fitted topics, new phrasings): live54 2/10 -> live60 5/10 (p03 appeal_memo, p06 bank_resolution, p10 labor_dismissal).
+    Still misses: p01 partner expulsion (defamation concept outbids it), p04 wrong crimproc article, p05 personal_freedom
+    keyword too narrow ("القبض والتفتيش" does not contain "حالات القبض"), p08 commregistry (theft fires), p09 labor/forgery ambiguity.
+  - burglary controls unchanged: "اقتحم ..." still lands on penal 311 (accepted) and 250 (accepted) with no hijack from the new concepts.
+
+## NEW FINDING: on the long-tail registers the LAW is usually right and the ARTICLE is wrong (val16, 12 misses)
+9 of the 12 misses had the expected law already at rank 1 with the wrong article inside it
+(universities 192 vs 144, localadmin 66 vs 92, l71_2009 36 vs 10, engineerssynd 84 vs designerssynd 83,
+actorsynd 12 vs fineartistssynd 11). This contradicts the earlier "0 ranked-late" finding, which was measured only on
+penal/civil/labor/crimproc registers where the concepts are dense. On thin registers the concept layer does not fire at all
+and the article ranking inside the law decides. Next lever after the report: article-level ranking inside the matched law,
+not more concepts. Do not quote the "0 ranked-late" line as a general fact any more.
+
+## METHOD TRAP (add to HARNESS before the next measurement)
+App-CONC6.js is served with max-age=600 and its name never changes, so a page reload inside 10 minutes of the previous
+load silently runs the PREVIOUS bundle: the file is in the browser HTTP cache, not in the SW cache (the SW FILES list does
+not even contain App-CONC6.js - it still lists App-CONC5.js). Symptom on 2026-12-06 06:45: newtab.js reported 60 concepts
+from a cache-busted fetch while the running page still behaved like the 54-concept build. A rendered verification is only
+valid if it either (a) fetches with cache:'no-cache' AND waits out max-age before loading the page, or (b) shows a behaviour
+only the new build can produce.

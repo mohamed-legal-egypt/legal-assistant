@@ -42,3 +42,16 @@ per shipped change.
   reloading the page and trusting it.
 - Two configs of the same app (index page vs /reference3.html) are different documents; measurements must run on
   the app index.
+
+## TRAP: the running page can be one bundle behind (2026-12-06)
+`App-CONC6.js` is served with `max-age=600` and its filename never changes. The service worker's FILES list does not even
+contain it (it still lists `App-CONC5.js`), so the bundle is cached by the browser HTTP cache only. Consequences:
+- A page reload within 10 minutes of the previous load silently runs the PREVIOUS bundle. On 2026-12-06 06:45 a
+  cache-busted fetch reported 60 concepts while the running page still behaved like the 54-concept build, and the UI test
+  looked like a failed deploy.
+- Diagnostic that settles it in one call: from the page,
+  `fetch('./App-CONC6.js').then(r=>r.text()).then(t=>t.length)` vs `{cache:'no-cache'}`. If the two lengths differ, the
+  page is on the old file.
+- A rendered verification is valid only if it (a) fetches with `cache:'no-cache'`, waits out max-age, then loads the page,
+  or (b) shows behaviour only the new build can produce. Behavioural proof (a concept card appearing above the
+  "نتائج بالواقعة / الكلمات" heading that the previous build could not produce) is the strongest check.
