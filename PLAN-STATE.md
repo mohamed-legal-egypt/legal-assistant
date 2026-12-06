@@ -720,6 +720,28 @@ val12 misses (rendered): z01 penal317 -> itcrimes42, z02 penal315 -> civil163, z
   Reading: the remaining gaps are register coverage in civil/commercial/consumer/IP (the concept layer has almost
   nothing there) and theft phrasings that still miss the theft concept. Not a scorer problem; a coverage problem.
 
+## P3 PROVENANCE LABELS ON THE RESULTS SCREEN — SHIPPED (2026-12-06 04:28) — commit 81f525f
+What the app showed before: no provenance label on any result card. The three labels existed only on kb.html and
+reference3.html. The sharh block already said "شرح مبسط من صياغة التطبيق، ليس نصاً رسمياً" and the example field was
+already marked "مثال توضيحي (افتراضي، ليس واقعة حقيقية)", so only the positive label for statute text was missing.
+What changed: a small appended block at the end of App-CONC6.js (same pattern as __LA_CONCEPTS, no minified code
+touched) that tags every result card carrying a .la-num with a chip «حقيقية موثقة»; title text explains that the
+article text is copied from the law database with law number and year and that the adjacent sharh is app-written.
+Rollback: revert 81f525f. sw cache bumped legal-238099 -> legal-238100.
+Edge deploy verified: plain URL served old bytes (Pages max-age=600), cache-busted URL served the new bundle
+(la-prov present, 14,347,024 chars). Rendered DOM verification is running; result recorded in the next section.
+
+## P4 GAZETTE COVERAGE BY YEAR — MEASURED (2026-12-06 04:26) — the honest gap
+gazette/index.json, read today (updated 2026-12-05T17:59Z): 3,097 issues and 7,795 decisions.
+Issues by year: 2022 281, 2023 657, 2024 696, 2025 919, 2026 405 = 2,958 of 3,097 (95.5%) are 2022 or later.
+Everything before 2022 is 139 items total and it is scattered: 1971 1, 1981 11, 1982 14, 1983 4, 1984 6, 1985 5,
+1988 1, 1992 1, 2003 2, 2004 6, 2005 6, 2006 1, 2007 1, 2011 16, 2012 6, 2013 1, 2014 9, 2015 16, 2016 9,
+2017 6, 2018 4, 2019 5, 2020 2, 2021 6. Zero issues for 1972-1980, 1986-1987, 1989-1991, 1993-2002, 2008-2010.
+Decisions by year: 2022 297, 2023 1,185, 2024 1,800, 2025 3,134, 2026 1,370 = 7,786 of 7,795; the pre-2022 tail is
+9 items (1971 1, 1988 1, 1992 1, 2003 2, 2007 2, 2019 1, 2021 1).
+Reading: the gazette tab is a 2022-onward tool, not an archive. Anything the user needs from before 2022 is not
+there, and the app should not imply it is. This is the answer to his phase 4, and it is a data gap, not a bug.
+
 ## 09:30 REPORT DRAFT v3 (send via the 09:20 wake)
 1. What is live and verified: concepts42, 49 concepts (was 35). Rendered before/after on the same 60 queries:
    val10 9/30 -> 23/30 top1, val9 8/30 -> 8/30 (neutral). No regressions measured.
