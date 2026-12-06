@@ -1316,3 +1316,12 @@ Everything below is measured, not estimated. Numbers in [brackets] depend on the
 ٧) اللي محتاج منك تجربه بنفسك
 افتح الرابط على تليفونك وعلى الكمبيوتر، وجرب ٣ أسئلة من أسئلتك الحقيقية، وقولي أول مادة بتطلعلك صح ولا لأ.
 ده الحاجة الوحيدة اللي مش أقدر أقيسها من هنا.
+
+## PRE-PUSH AUDIT (2026-12-06 13:12) — one real defect caught before the push
+Compared all 35 new concept entries inside App-CONC10.js against the batch files they were built from, field by field.
+34 match exactly. One did not: drugs_possess51 shipped with its FIRST-CUT keys ("حاز جوهرا مخدرا" + the narrow one) because
+the narrowing had been applied in the page for measurement but not to the batch file before the bundle was built. Those
+broad keys are exactly the ones that cost two trafficking questions (heldout30 h17, val14 u05). Fixed in App-CONC10.js and
+in tests/concepts51.json; reparsed 168 and node --check passes. This is the kind of thing that only shows up if you diff the
+built artifact against what you measured, so it is now part of the build step: build, then diff the bundle's new entries
+against the batch files, then check syntax, then commit.
