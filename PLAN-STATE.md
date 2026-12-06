@@ -674,3 +674,21 @@ real step change needs a different matcher design (tokenised scoring with term s
 Arabic light stemming over the corpus), prototyped offline against the 120+ corpus-verified items we now have,
 not patched into ce() under time pressure.
 Data now available for that prototype: 8 sets, ~250 corpus-verified (query, expected article) pairs in tests/.
+
+## BM25 PROTOTYPE (2026-12-06 03:58) — the real architectural finding, nothing shipped
+Built a BM25 index in-page over the app's own corpus (19,866 articles, 26,251 terms, avg 55 tokens, Arabic light
+stemming: strip ال/ب/ل and ه/ات/ون/ين), k1=1.2 b=0.75.
+  BM25 alone:            val9 13/30 (live 8), val10 2/30 (live 22), val11 2/31 (live 21)
+  concept block + BM25:  val9  8/30,            val10 23/30,             val11 21/31
+  threshold sweep (concept block only when its matched keywords are long, else BM25):
+    thr8  -> val9 9, val10 9,  val11 8
+    thr20 -> val9 14, val10 4, val11 3
+    thr26 -> val9 13, val10 4, val11 3
+Reading: the two sets measure different things and no single ordering wins both. Plain topic queries (val9:
+"بضاعة معيبة", "أغذية غير مطابقة") want lexical BM25; fact patterns (val10/val11: "أخذ محفظة زميله من المكتب")
+want the concept mapping, and BM25 alone is nearly useless there (2/30). The concept block helps fact patterns and
+actively hurts topic queries (val9 13 -> 8 when it is allowed to fire).
+Next design, and the one worth building: score both and combine (concept evidence as a boost on top of BM25,
+not a block injected ahead of it), plus a cheap per-query decision on whether the query reads as a narrative.
+That needs offline iteration against the ~250 corpus-verified pairs now in tests/, then a fresh set to confirm.
+Do not ship another keyword round; four were measured tonight and all lose.
