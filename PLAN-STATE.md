@@ -799,6 +799,30 @@ gazette/index.html now computes its own coverage from index.json on load and pri
 Verified live at 390x844: line renders in place, RTL correct, screenshot /downloads/cloud-browser-20261206-031441.png.
 No sw bump needed: the SW serves /gazette/ network-first with cache:no-store. Rollback: revert 5a9c0f6.
 
+## REPLICA FIXED + VAL14 (FRESH) + SPEC44 CANDIDATE — 2026-12-06 05:40
+Replica fidelity bug found and fixed: __laSearchCore returns candidates in an order that is NOT the rendered order;
+sorting by sc descending before applying the concept block makes the replica exact again. It now reproduces the
+rendered numbers to the item on val12 (12/24 top1, 14/24 top3) and val13 (15/24, 18/24) = 96 query-runs validated.
+R() also had to be copied exactly: strip [\u064B-\u0652\u0670\u0640], unify أإآٱ, ة->ه, ى/ئ->ي, ؤ->و, Arabic-Indic
+digits. No lowercasing, no punctuation stripping, no space collapsing - my earlier approximation was wrong.
+
+val14 (tests/val14.json, 24 items, written 05:39, same registers as the weak spots plus controls, expected articles
+read out of the corpus first):
+  live build (replica, validated):      top1 10/24, top3 15/24
+  spec44 candidate:                     top1 12/24, top3 16/24  (+2 top1, +1 top3, no item lost)
+
+spec44 = 5 new concepts (trademark_infringe ip 63/66, consumer_defect consumer 70, food_bad foodcontrol 2,
+rescission civil 157, tax_deduct inctax 23) + keyword additions on 6 existing concepts (theft, robbery,
+street_nuisance, defense_property, drugs_place, rent_defect).
+Measured on all three sets: val12 12 -> 21 (+9, the set the keywords were fitted to), val13 15 -> 16 (+1),
+val14 10 -> 12 (+2). No item that live got right became wrong in any of the 72.
+
+DECISION: NOT SHIPPED. +2 on the only set it was not fitted to is inside the noise band (learning: +1/+2 on a
+fresh set is usually noise), and there is one concrete regression risk I did not test: adding "اقتحم" to
+defense_property means a burglary query ("اقتحم المتهم مسكن ...") would now inject penal 250. Shipping it would also
+make val12 a tuned set and invalidate the 12/24 baseline the 09:30 report quotes. It stays on the bench as the first
+candidate for the next validation round, with a fresh set that includes burglary phrasings.
+
 ## 09:30 REPORT DRAFT v5 (send via the 09:20 wake) — supersedes v4
 
 تقرير التقدم — صباح 6 ديسمبر
