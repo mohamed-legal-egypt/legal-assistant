@@ -352,6 +352,34 @@ ceiling is set by ce's candidate set. A real fix needs the index to BE the retri
   first search after load 2.29s (builds caches), later searches ~0.1s
   => P2 baseline in hand. 296MB heap and 4s cold start are the real "hangs" cause on a phone.
 
+## 09:30 REPORT DRAFT v2 (send via the 09:20 wake) — supersedes the v1 draft below
+Numbers, all measured on the LIVE app (rendered order through the real UI, 700ms settle / 1800ms after click):
+  unseen-question top1: val6 15/30 = 50.0% (top3 23/30), val4 12/30 = 40.0%, val3 13/35 = 37.1%,
+                        val5 23/32 = 71.9% (this one is the set the last change was tuned on, so discount it)
+  older pools: live52 33/52 = 63.5%, heldout30 21/30 = 70.0%
+Shipped and live today (each with a rollback commit):
+  c8b4e8d score-ordered results; 54c7b2f 35 concepts; 279ef40 concept priority order;
+  ab1940c CONC6 concept-table corrections. Live now: App-CONC6.js, sw cache legal-238099.
+What the last change did, honestly: +2/30 on a fresh set written before it shipped, -1 on two older sets,
+  flat on two: neutral in aggregate (94/209 vs 94/209 excluding the tuned set). It fixed named wrong-answer
+  patterns (definition articles winning over the specific incrimination) and did not move the overall number.
+Citation check (his phase 3): 240 displayed article citations across 30 queries, 240 resolve to a real corpus
+  article, 0 invented. Rulings numbers inside stored case texts are NOT covered by that check.
+Performance (his phase 6): cold load 3.9s, bundle 14.4MB decoded / 4.1MB gzip, 296MB heap, first search 2.3s,
+  warm search 0.08-0.11s at 390px. That heap and cold start is the "hang" cause on a phone.
+Provenance labels (his phases 1/4): the app displays NO provenance label at all - 0 occurrences of
+  «حقيقية موثقة» / «حقيقية غير موثقة» / «مولدة» anywhere in the app or its data. The data does carry provenance:
+  18 stored cases, all 18 with a source and a date; 53 knowledge concepts. So the labels are an unbuilt feature,
+  not a naming mismatch.
+Honest negatives measured today: min-spec gate, two-concept merge, law-family prior, plain BM25 offline,
+  IDF-coverage re-rank, a full-corpus BM25-lite retrieval rewrite (9-30% vs 37-53% live), and a coverage-gated
+  concept injection (+12 on tuned sets, 0 on a fresh set). None shipped except the concept-table corrections.
+Not done at all: gazette coverage by year (P4), edit gate (P5), Android/Windows binaries (P6 - cannot build or
+  verify here), and the provenance labels above.
+Bottleneck, stated plainly: the scorer is flat keyword overlap with no IDF, and the concept layer is what
+  produces correct hits. On unseen questions we are at 37-50% top1. The named failure families are: no concept
+  fires, the wrong concept fires, and the right concept leading with the wrong article of its family.
+
 ## 09:30 REPORT DRAFT (send via the 09:20 wake)
 Numbers (all rendered-order, measured on the live bundle):
   fresh sets: val3 37.1% top1 (13/35), val4 43.3% (13/30)
