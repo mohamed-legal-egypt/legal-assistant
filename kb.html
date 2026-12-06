@@ -22,6 +22,12 @@ input[type=search]{flex:1;min-width:220px;padding:9px 12px;border:1px solid var(
 .art{border-right:3px solid var(--gold);padding:6px 10px;margin:8px 0;background:#faf8f3;border-radius:8px}
 .art b{color:var(--gold)}
 ol,ul{margin:6px 18px 6px 0;padding:0}
+.prov{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-inline-start:6px}
+.prov-doc{background:#eef6ee;border-color:#bcd9bc;color:#245c24}
+.prov-undoc{background:#fdf6e3;border-color:#e6d5a3;color:#7a5c11}
+.prov-gen{background:#f3eefb;border-color:#d6c8ef;color:#4d2f7a}
+.summary{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.summary b{color:var(--gold)}
 .tag{display:inline-block;background:#efece4;border-radius:6px;padding:2px 8px;font-size:13px;margin:2px 0 2px 4px}
 .note{background:#fff8e6;border:1px solid #eadfb8;border-radius:10px;padding:8px 12px;font-size:14px}
 #empty{display:none;padding:30px;text-align:center;color:var(--mut)}
@@ -32,15 +38,26 @@ ol,ul{margin:6px 18px 6px 0;padding:0}
   <b>قاعدة المعرفة</b>
   <input id="q" type="search" placeholder="اكتب واقعة أو مفهومًا: نصب، رشوة، إيجار، نفقة…">
 </header>
-<div class="wrap">
+<div class="wrap"><div class="summary" id="prov"></div>
   <p class="note">اقتراح آلي يحتاج مراجعة. النصوص والمواد مستخرجة من قاعدة القوانين داخل التطبيق، ولا تُعد استشارة قانونية.</p>
   <div id="list"></div>
   <div id="empty">لا يوجد مفهوم مطابق.</div>
 </div>
 <script>
 var KB = null;
+function provOf(x){ if(!x) return 'gen'; if(x.source&&x.date) return 'doc'; if(x.text&&!x.source) return 'undoc'; return 'gen'; }
+function provLabel(p){ return p==='doc'?'حقيقية موثقة':(p==='undoc'?'حقيقية غير موثقة':'مولدة'); }
 function norm(s){return (s||"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ئ/g,"ي").replace(/ؤ/g,"و")}
 function esc(s){return (s||"").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function provSummary(d){
+  var n={doc:0,undoc:0,gen:0};
+  (d||[]).forEach(function(c){(c.cases||[]).forEach(function(x){n[provOf(x)]++;});});
+  document.getElementById("prov").innerHTML='<b>تصنيف الأدلة العملية</b><div class="mut" style="margin-top:6px">'+
+    '<span class="prov prov-doc">حقيقية موثقة</span> '+n.doc+' &nbsp; '+
+    '<span class="prov prov-undoc">حقيقية غير موثقة</span> '+n.undoc+' &nbsp; '+
+    '<span class="prov prov-gen">مولدة</span> '+n.gen+
+    '<div style="margin-top:8px">التصنيفات لا تُخلط: الواقعة الموثقة تُعرض بمصدرها وتاريخها، وغير الموثقة تُعرض بلا مصدر، والمولدة تُعرض موسومة ولا تُقدَّم كواقعة حقيقية.</div></div>';
+}
 function render(filter){
   var box=document.getElementById("list"), n=norm(filter||"").trim();
   var rows=(KB||[]).filter(function(c){
@@ -65,12 +82,13 @@ function render(filter){
       '<h3>أسئلة المحقق — الضابط</h3>'+li(qs.officer)+
       '<h3>ثغرات الدفاع المحتملة</h3>'+li(c.defenses)+
       ((c.cases&&c.cases.length)?('<h3>أدلة عملية من وقائع منشورة</h3>'+c.cases.map(function(x){
-         return '<div class="art"><div>'+esc(x.text)+'</div><div class="mut">المصدر: <a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.date)+'</a></div></div>';
+         var p=provOf(x);
+         return '<div class="art"><div><span class="prov prov-'+p+'">'+provLabel(p)+'</span></div><div>'+esc(x.text)+'</div><div class="mut">المصدر: <a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.date)+'</a></div></div>';
        }).join('')):'')+
       '</div>';
   }).join("");
 }
-fetch("kb.json").then(function(r){return r.json()}).then(function(d){KB=d;render("")}).catch(function(e){
+fetch("kb.json").then(function(r){return r.json()}).then(function(d){KB=d;provSummary(d);render("")}).catch(function(e){
   document.getElementById("list").innerHTML='<p class="note">تعذر تحميل قاعدة المعرفة.</p>';
 });
 document.getElementById("q").addEventListener("input",function(e){render(e.target.value)});
