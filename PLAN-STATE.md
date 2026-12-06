@@ -1077,3 +1077,25 @@ Breaking it needs better matching (concept coverage of the registers with no con
   quiet (needs a few hours of no github.com activity; my own token-page visits count as activity).
 - One token per push session, max two creations; a refused second creation ends that session - batch the next push.
 - If still blocked at the 21:20 final report: say so plainly; the ask for the user is a GitHub Mobile approval tap.
+
+## CONCEPTS46 SHIPPED-READY (2026-12-06 10:45) — 18 concepts for the thin registers, measured
+Design: 18 concepts whose keys are phrases taken from the target article's own text (not from the test question), each
+pointing at one article. Targets are the val16/val18 misses plus the same registers: universities 144, cassproc 23,
+publictenders 53, designerssynd 83, fineartistssynd 11, localadmin 92, agrarreform 14, police 69, foreignland 9,
+l71_2009 10, consumerfinance 30, militarypension 4, officersservice 34, l10_2020 6, azhar 20, companies 129 مكرر (2),
+l123_1983 32, l204_2020 2. Every target article was read in the live page before its keys were written (0 invented).
+Measured in-page on the live bundle's own ce() + concept picker, arm A = shipped 60 concepts, arm B = 78:
+  val16 (design set)   13 -> 18 / 24   (+5, 5 items flipped wrong->right, 0 losses)
+  val18 (design set)   17 -> 19 / 24   (+2, 2 flipped, 0 losses)
+  val19 (hold-out, written after the keys were fixed)
+                        2 -> 9 / 18    (+7, all 7 flipped wrong->right, 0 losses)
+       the 9 a-items (article vocabulary) all fired and all became right; the 9 b-items (colloquial paraphrases of the
+       same articles) did not fire at all and nothing changed. So the concept helps when the user's words overlap the
+       article's words, and a heavy paraphrase still gets no lift.
+  REGRESSION, 482 items over 17 other pools (val2-val15, val17, live52, heldout30): 0 concept selections changed,
+  0 items moved. The new concepts do not fire outside their own register.
+Bundle: App-CONC7.js (14,369,976 bytes, 78 concepts, +23KB over C6), app.js points at it, sw V='legal-238107' and FILES
+precaches it. App-CONC6.js left in place so a page cached against it keeps working. NOT PUSHED YET (token blocked).
+HONEST SCALE NOTE: 18 hand-built concepts fixed 7 of 48 thin-register items. The lever works, but it is one article at a
+time; 78 concepts cover 78 of 19,866 articles. Broad thin-register accuracy needs either hundreds of these or a
+retrieval change, and the four ranking families tried today are all dead.
