@@ -814,3 +814,16 @@ Token used for both pushes deleted in the UI, revocation verified 401 on api.git
 
 خطة الـ90 يوم لسه ما خلصتش: فاضل الفهرس اللفظي المسبق البناء + بوابة السياق، وتغطية ما قبل 2022، والبوابة على
 التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
+
+## NEXT AFTER 04:33 (open queue, in priority order)
+1. Do NOT ship anything before 09:30 unless it is measured on a set that was never tuned and it wins. The 09:20 wake
+   sends the report; nothing else is due before it.
+2. Accuracy: the ceiling of keyword work is proven (five rounds, all neutral on fresh sets). The only measured-positive
+   direction is lexical retrieval on topic queries, and it needs a build-time index plus lazy load, then confirmation
+   on a brand-new set. That is a build task, not a data edit, and it should start after the 09:30 report.
+3. Provenance labels: the results screen already states each card's status in the app's own wording. Whether the three
+   labels should replace or sit beside that wording is the user's call, not mine - ask through main, do not guess.
+4. P4 gazette pre-2022: a data gap (see the coverage table). Not fixable without a pre-2022 source; the honest move is
+   to say so in the app, not to scrape around the block.
+5. P5 edit gate: not started. edit.js saves edits to localStorage only and publishes nothing, so the gate question is
+   what to do when an edited text is exported or shared - needs a decision before code.
