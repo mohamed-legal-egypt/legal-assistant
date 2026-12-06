@@ -792,6 +792,13 @@ alternative measured tonight on every fresh set.
   val13 15/24 top1 (18/24 top3) rendered  - fresh topic queries, written 04:48 today
   total 79/139 = 56.8% top1 across five fresh sets.
 
+## P4 SHIPPED: coverage line inside the gazette tab (2026-12-06 05:14) — commit 5a9c0f6
+gazette/index.html now computes its own coverage from index.json on load and prints one line under the search box:
+«التغطية: 3,097 عدد من 1971 إلى 2026، 96% منها 2022 وما بعده. القرارات: 7,795، منها 7,786 من 2022+.
+ما قبل 2022 مقتطفات متفرقة وليست أرشيفًا كاملًا.»
+Verified live at 390x844: line renders in place, RTL correct, screenshot /downloads/cloud-browser-20261206-031441.png.
+No sw bump needed: the SW serves /gazette/ network-first with cache:no-store. Rollback: revert 5a9c0f6.
+
 ## 09:30 REPORT DRAFT v5 (send via the 09:20 wake) — supersedes v4
 
 تقرير التقدم — صباح 6 ديسمبر
@@ -803,6 +810,6 @@ alternative measured tonight on every fresh set.
 
 التشخيص: حدود البحث الحالي هي السقف. بنيت الليلة فهرس بحث لفظي كامل واختبرته على مجموعتين جديدتين: 22/48 مقابل 27/48 للنظام الحالي، فما بنيتهوش وما نشرتهوش. جرّبت كمان جذع الكلمات، مطابقة الجذور، حد التخصيص، ودمج الدرجات — كلهم بيبدّلوا إجابات بإجابات مش بيضيفوا. النظام الحالي أفضل من كل بديل قسته.
 
-تغطية الجريدة الرسمية: 95.5% من الأعداد لعام 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ اللي قبل 2022 مقتطفات متفرقة.
+تغطية الجريدة الرسمية: 96% من الأعداد لعام 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ اللي قبل 2022 مقتطفات متفرقة. حطيت السطر ده جوه تاب الجريدة نفسه بیتحسب تلقائيًا من الفهرس، عشان ما حدش يفتكر إنه أرشيف كامل.
 
 خطة الـ90 يوم لسه ما خلصتش: فاضل توسيع المفاهيم لكل سجل (مدني/تجاري/عمل/ضرائب) وقياس كل سجل لوحده، وتغطية ما قبل 2022، والبوابة على التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
