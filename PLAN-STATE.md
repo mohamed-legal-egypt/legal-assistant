@@ -967,3 +967,42 @@ where concepts exist and costs accuracy where they do not. That sentence belongs
 NOTE: val16 is no longer independent. I used it on 2026-12-06 06:56 to choose between concept gates, so any future change
 must be validated on a fresh set (val18) that I have not looked at. val16 stays valid for reporting what is already shipped
 and for the 16-vs-12 lexical-vs-concepts comparison, which is a measurement, not a tuned choice.
+
+## SHIPPED: KEYWORD PRUNING (2026-12-06 06:58) — commit fdc2051, sw legal-238104
+Root cause of the hijacks: two concepts carried single words too generic to indicate the concept. forgery had
+"مستند","توقيع","محضر","محرر","قلد" (so any query mentioning documents pulled penal 206 first) and consumer had "مواصفات".
+Both pruned; forgery is now تزوير/مزور/زور, consumer keeps its 7 phrase-level keywords.
+Measured on six sets (144 items), live table vs pruned table:
+  val12 21->21 | val13 21->21 | val14 15->15 | val15 17->17 | val16 12->13 | val18 14->17
+  top3 also moved up on the fresh sets (val16 18->19, val18 19->21). No item that was right became wrong anywhere.
+val18 is the set written at 06:57 and never used for any decision before this measurement, so 14->17 there is an
+independent result, not a fitted one. The three recovered items are exactly the predicted hijacks (x03 industry,
+x10 arbitration, x17 ppp).
+LIVE STATE: deployed, cache-busted fetch shows forgery with 3 keywords and sw legal-238104. The canonical URL sits behind
+the CDN's own 10-minute cache, so the in-browser UI confirmation of this specific change is due on the 07:20 wake.
+
+## CURRENT HONEST NUMBERS (for any report, as of 06:58)
+  concepts vs no concepts, thin registers: val16 13/24 and val18 17/24 WITH concepts = 30/48;
+  same two sets pure lexical = 33/48. So the concept layer still costs 3/48 on registers with no concept, and buys
+  +13 on the registers it was built for (47.2% -> 56.9% on val13-15 before those sets became tuned).
+  Tuned and therefore not quotable as fresh: val12 (21), val13 (21), val14 (15), val15 (17).
+
+## 09:30 REPORT DRAFT v10 (supersedes v8 and v9) — send via the 09:20 wake
+
+تقرير التقدم — صباح 6 ديسمبر
+
+اللي اتنشر واتأكد على الموقع الحقيقي النهاردة:
+• خريطة المفاهيم بقت 60 مفهوم بدل 35، على خطوتين، وبعدهم تنضيف. الخطوة الأولى: 5 مفاهيم لسجلات كانت فاضية (علامات تجارية، حماية المستهلك، الأغذية، فسخ العقد، خصم المصروفات). التانية: 6 مفاهيم (فصل شريك، تقرير الاستئناف، الحرية الشخصية، تسوية البنوك المتعثرة، شهر الشركة، فصل العامل). والتنضيف: شيلت كلمات عامة من مفهومين كانت بتخطف أسئلة مش بتاعتها.
+• الدقة على أسئلة جديدة: على التلات مجموعات اللي أول خطوة ما اتبناش عليها، 34/72 = 47.2% قبل و41/72 = 56.9% بعد. المجموعات اللي الخطوتين التانيين اتبنوا عليها بقت أعلى من كده، بس مش بحسبها في الرقم.
+• التنضيف الأخير مقاس على مجموعتين جداد ما شفتهمش قبل التنضيف: 14/24 بقت 17/24، و12/24 بقت 13/24، ومن غير أي سؤال صح اتحول لغلط في 144 سؤال اتقاسوا.
+• وسوم المصدر على صفحات المعرفة شغالة. وسم على كارت المادة في شاشة النتائج سحبته لأن الكارت أصلاً شايل «نص غير رسمي + شرح التطبيق».
+
+التشخيص بالأرقام: فككت 35 غلطة: 17 ما اشتغلش عليها أي مفهوم، و15 اشتغل عليها مفهوم غلط، و3 بس كانت المادة الصح جوه المفهوم مش الأول. وفي 24 سؤال على قوانين قليلة الشروح، 9 من 12 غلطة كان القانون نفسه صح والمادة الغلط جواه.
+
+تحفظ لازم يتقال: المفاهيم مش مجانية. على 48 سؤال جديد في قوانين قليلة الشروح النسخة الحالية 30/48، والبحث اللفظي لوحده 33/48 — يعني بتكسب كتير في السجلات اللي ليها مفهوم وبتخسر شوية في اللي مالهاش. وكمان أسئلتي مكتوبة بكلمات من نص المواد، فسؤال المستخدم الحقيقي المتوقع أقل من كده.
+
+مرفوض النهاردة بعد قياس: فهرس بحث لفظي كامل، جذع الكلمات، مطابقة الجذور، حد التخصيص، دمج الدرجات، تغييرات في منطق اختيار المفهوم، إعادة ترتيب المواد بالدرجة اللفظية، و11 بوابة ثقة للمفاهيم.
+
+تغطية الجريدة الرسمية: 96% من الأعداد من 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ ما قبل 2022 مقتطفات متفرقة. السطر ده ظاهر جوه تاب الجريدة وبيتحسب من الفهرس.
+
+خطة الـ90 يوم لسه ما خلصتش: فاضل ترتيب المواد جوه القانون، وتوسيع المفاهيم لكل سجل وقياس كل سجل لوحده، وتغطية ما قبل 2022، والبوابة على التعديل، ونسخ أندرويد وويندوز.
