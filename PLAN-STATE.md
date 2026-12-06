@@ -932,8 +932,34 @@ So the replica's concept-first model matches the real screen, and the deployed b
 
 مرفوض النهاردة بعد قياس: فهرس بحث لفظي كامل، جذع الكلمات، مطابقة الجذور، حد التخصيص، دمج الدرجات، تغييرات في منطق اختيار المفهوم، وإعادة ترتيب المواد بالدرجة اللفظية.
 
-تحفظ لازم يتقال: كل مجموعات الأسئلة اللي بكتبها أنا مكتوبة بكلمات من نص المواد. ده بيخلي الأرقام متفائلة؛ سؤال المستخدم الحقيقي بيتبنى من الذاكرة مش من النص، فالتوقع إن النتيجة الحقيقية أقل من 56.9%.
+تحفظ لازم يتقال، وهو مهم: رقم 56.9% مقاس على سجلات المفاهيم نفسها. على 24 سؤال جديد في قوانين قليلة الشروح، نفس النسخة بتجيب 12/24، والبحث اللفظي لوحده من غير مفاهيم بيجيب 16/24 — يعني المفاهيم بتكسب كتير في السجلات اللي اتبنت لها وبتخسر في اللي مالهاش مفهوم. وكمان كل مجموعات الأسئلة اللي بكتبها أنا مكتوبة بكلمات من نص المواد، فسؤال المستخدم الحقيقي المتوقع أقل من كده.
 
 تغطية الجريدة الرسمية: 96% من الأعداد من 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ ما قبل 2022 مقتطفات متفرقة. السطر ده ظاهر جوه تاب الجريدة وبيتحسب من الفهرس.
 
 خطة الـ90 يوم لسه ما خلصتش: فاضل ترتيب المواد جوه القانون، وتوسيع المفاهيم لكل سجل وقياس كل سجل لوحده، وتغطية ما قبل 2022، والبوابة على التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
+
+## MEASURED AND REJECTED: gating the concept block by match confidence (2026-12-06 06:56)
+Motivation: on val16 four items that pure lexical ranking gets right are lost because a single weak keyword fires a
+concept that then sits first (w11 "مستندات ورسوم القيد" fires forgery -> penal 206 instead of importexport 5;
+w15 fires lease -> civil 558 instead of agrarreform 14; w18 fires maternity -> labor2025 54 instead of police 69;
+w20 fires homicide_intent -> penal 230 instead of foreignland 9).
+Ground truth on val16: pure lexical (no concept block at all) 16/24 top1; shipped build with the concept block 12/24.
+Every gate below was measured in-page on the live 60-concept table, val12-15 (fitted) plus val16 (independent thin registers):
+  mode            val12 val13 val14 val15 val16   sum(13-16)
+  no gate (live)    21    21    15    17    12       65
+  ratio >= 0.20     12    22    15    15    16       68
+  ratio >= 0.30     10    22    13    12    16       63
+  slen >= 8         14    22    14    14    15       65
+  slen >= 10        12    22    14    13    16       65
+  slen >= 16        12    21    13    10    16       60
+  h>=2 matches      11    21    12     8    16       57
+  concept law in lexical top15   5 21 15 12 16       64
+  concept law in lexical top8    3 20 15 10 16       61
+  concept law == top law         7    18    15    10    16       59
+  concept law in lexical top12  16    20    15    16    16       67
+DECISION: none shipped. Every gate that recovers the val16 hijacks gives back at least as much on val12/val15, because the
+hijacks and the genuine gains come from the same weak-keyword mechanism. The best total (ratio 0.20, +3 on 13-16) collapses
+val12 from 21 to 12. The concept block stays exactly as it is.
+WHAT THIS MEANS FOR THE HEADLINE NUMBER: 56.9% is measured on registers the concepts were built for. On 24 fresh questions
+across thin registers the same build scores 12/24 while plain lexical ranking scores 16/24. So the concept layer buys a lot
+where concepts exist and costs accuracy where they do not. That sentence belongs in any honest report.
