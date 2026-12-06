@@ -1181,3 +1181,25 @@ civil 434 (short delivery), rent1977 25 (deposit cap), civil 157 (rescission aft
   | val10 25/30 | val11 24/31 | val12 20/24 | val13 21/24 | val14 17/24 | val15 17/24 | val16 18/24 | val17 6/12
   | val18 19/24 | live52 42/52 | heldout30 26/30 | val19 9/18 | val20 8/16 | val21 2/14
 Bundle: App-CONC7.js, 14,410,680 bytes, 133 concepts, syntax-checked, reparsed to 133. Ready to push at 15:00.
+
+## P5 VERIFIED LIVE (2026-12-06 11:41) — the edit gate exists and it blocks
+Status change: P5 was recorded as "not done at all". The shipped build already contains it; this is the live proof.
+Method: cloud browser, config-h, real URL, real page (lease L-ytat52bg3w5z7i6ki2xzlmdtrfnkikoh, released, reported success/found).
+1) Gate blocks a device with no stored password. Removed lg_gate_ok from localStorage (lg_gate_pw2 was absent), reloaded:
+   the app did NOT render; it showed "مساعدك القانوني — أدخل كلمة السر للدخول", a دخول button, "نسيت كلمة السر؟",
+   and the honest line "الحماية على مستوى المتصفح فقط." Restored the flag from sessionStorage, reloaded, app renders again.
+2) Edit panel (✏️ button) opens and states its own rule: "مفيش أي تعديل بيتطبق أو بيتحفظ غير لما تدوس زر الحفظ بتاع القسم.
+   وكل التعديلات على الجهاز ده بس، ومفيش نشر." Sections: الألوان (5 fields + حفظ التعديلات + إرجاع الأصلي),
+   النصوص واللافتات (حفظ التعديلات + إرجاع كل النصوص), المواد (article overrides with a saved list + حذف), كلمة السر.
+   Screenshot inspected: RTL, correct, fields and buttons legible at 1280x720.
+3) Exit warning on unsaved edits is in the shipped edit.js ("فيه تعديلات مش محفوظة. تقفل من غير ما تحفظ؟"), read in code,
+   not clicked through a real unsaved change.
+HONEST LIMIT (goes in the final report): the gate is client-side only — SHA-256 in localStorage, recovery-code hash in the
+page — so it stops accidental edits, not a determined person. The app itself says "الحماية على مستوى المتصفح فقط", so it
+does not overclaim. P6 side note: desktop/offline.html is live at 200 with accurate copy, and sw.js precaches the current
+bundle, so "needs a connection the first time, then works from cache" is true.
+
+## SANDBOX OUTAGE (2026-12-06 11:32-11:41)
+The workspace sandbox refused to start for ~9 minutes (three activation failures, "unavailable for the rest of this run"),
+so no repo work was possible in that window. Nothing was lost: the 7 unpushed commits and App-CONC7.js were intact when it
+returned, and the live site stayed on the shipped 60-concept build. The 15:00 push attempt is unchanged.
