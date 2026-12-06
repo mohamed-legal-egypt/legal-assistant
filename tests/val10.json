@@ -1,0 +1,401 @@
+{
+ "name": "val10",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Confirmation set for the specific registers concepts41 claims to fix (property damage, public-office crimes, kidnapping, insult, tort, unjust enrichment, drugs place, mention-vs-commission), with new phrasings, plus 10 control items from registers that already worked.",
+ "scoring": "top1 = first result card matches any expected (law,num).",
+ "counts": {
+  "real": 27,
+  "judgment": 3
+ },
+ "items": [
+  {
+   "id": "t01",
+   "kind": "real",
+   "query": "حطم المتهم واجهة محل تجاري مملوك للغير انتقاما من صاحبه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t02",
+   "kind": "real",
+   "query": "ألقى المتهم الحجارة على نوافذ المدرسة فكسرها وأتلف محتوياتها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t03",
+   "kind": "real",
+   "query": "طلب المتهم مبلغا من صاحب شركة مقابل أداء عمل من أعمال وظيفته وقبضه فعلا.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t04",
+   "kind": "real",
+   "query": "أخذ الموظف هدية من متعامل مقابل إخلاله بواجبات وظيفته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "105"
+    },
+    {
+     "law": "penal",
+     "num": "104"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t05",
+   "kind": "real",
+   "query": "استغل المتهم صداقته بمسؤول حكومي وتقاضى مالا مقابل توسطه لتمرير معاملة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "106 مكرر"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t06",
+   "kind": "real",
+   "query": "احتجاز المتهم فتاة في شقة وطلب من أهلها مالا لإخلاء سبيلها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t07",
+   "kind": "real",
+   "query": "خاطب المتهم المجني عليه أمام الناس بألفاظ بذيئة تحط من قدره دون نسبة واقعة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "306"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t08",
+   "kind": "real",
+   "query": "نشر المتهم تعليقا يتهم فيه زميله باختلاس أموال الشركة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t09",
+   "kind": "real",
+   "query": "بعث المتهم برسائل يهدد فيها المجني عليه بإيذاء ابنه إن لم يسدد الدين.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "327"
+    },
+    {
+     "law": "penal",
+     "num": "326"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t10",
+   "kind": "real",
+   "query": "سدد المتهم ضربات بعصا على ظهر المجني عليه ثم فارق الحياة متأثرا بالإصابة دون قصد القتل.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "236"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t11",
+   "kind": "real",
+   "query": "أحدث المتهم إصابة بالمجني عليه استلزمت علاجا شهرا كاملا وعجزته عن العمل.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "241"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t12",
+   "kind": "real",
+   "query": "وضع المتهم اسم موكله على عقد عرفي دون علمه وقدمه للمحكمة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "215"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t13",
+   "kind": "real",
+   "query": "أطلق المتهم الرصاص على شخص كان يقتحم منزله ليلا لسرقة ماله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "250"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t14",
+   "kind": "real",
+   "query": "دهس المتهم أحد المشاة بإهمال منه فكسرت ساقه.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    },
+    {
+     "law": "civil",
+     "num": "164"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t15",
+   "kind": "real",
+   "query": "استولى المتهم على أرض جاره واستفاد من غرسه فيها دون اتفاق.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "179"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t16",
+   "kind": "real",
+   "query": "خصص المتهم حجرة في مقهى وجهزها بالمياه والكراسي لتعاطي المخدرات.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "39"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t17",
+   "kind": "real",
+   "query": "ضبط المتهم يتعاطى جرعة من الهيروين داخل سيارته.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "37"
+    },
+    {
+     "law": "drugs",
+     "num": "39"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t18",
+   "kind": "real",
+   "query": "أحرق المتهم سيارة جاره بعد خلاف على مكان انتظارها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    },
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t19",
+   "kind": "real",
+   "query": "طلب المتهم مالا من تاجر مقابل عدم تحرير محضر ضده مستغلا وظيفته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    },
+    {
+     "law": "penal",
+     "num": "104"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "t20",
+   "kind": "real",
+   "query": "استولى المتهم على طفل من أمام منزله وأخفاه عن أسرته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k01",
+   "kind": "real",
+   "query": "أخذ المتهم مبلغا من درج مكتب زميله في العمل دون علمه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k02",
+   "kind": "real",
+   "query": "أقنع المتهم المجني عليه بشراء شقة وهمية وحصل منه على مقدم.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k03",
+   "kind": "real",
+   "query": "تسلم المتهم مبلغا أمانة لشراء بضاعة فاستعمله في مصلحته الخاصة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k04",
+   "kind": "real",
+   "query": "أصدر المتهم شيكا لمقاول ثم تبين عدم وجود رصيد كاف في الحساب.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k05",
+   "kind": "real",
+   "query": "أوقف المتهم شخصا في غرفة وأغلقه عليه دون أمر من جهة قضائية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "280"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k06",
+   "kind": "real",
+   "query": "اعترض المتهم سيارة نقل وأشهر سلاحا في وجه السائق واستولى على الحمولة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k07",
+   "kind": "real",
+   "query": "أشعل المتهم النار في منزل مأهول بسبب خلافات الجيرة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k08",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم اختلس المال المسلم إليه أمانة وبدده، فتقضي المحكمة بحبسه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k09",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم قذف المجني عليه بما يمس شرفه، فتقضي المحكمة بتغريمه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    },
+    {
+     "law": "penal",
+     "num": "303"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  },
+  {
+   "id": "k10",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم أتلف المنقول المملوك للمجني عليه عمدا، فتقضي المحكمة بحبسه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    }
+   ],
+   "provenance": "val10 2026-12-06; every expected article's text was read out of the app corpus (__laDocs) before the query was written; phrasings are new (not reused from val8)."
+  }
+ ]
+}

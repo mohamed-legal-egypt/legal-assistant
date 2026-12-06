@@ -1,0 +1,373 @@
+{
+ "name": "val8",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Fresh validation for concepts39 (concepts38 + drugs_use). Written without looking at concepts39's keyword list; expectations read from the app corpus article text.",
+ "scoring": "top1 = first result card matches any expected (law,num).",
+ "counts": {
+  "real": 27,
+  "judgment": 3
+ },
+ "items": [
+  {
+   "id": "r01",
+   "kind": "real",
+   "query": "حمل المتهم حقيبة جاره من الشقة أثناء غيابه ونقلها إلى منزله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r02",
+   "kind": "real",
+   "query": "اعترض المتهم طريق الساعي وهدده بمطواة وأخذ منه الظرف الذي كان يحمله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "314"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r03",
+   "kind": "real",
+   "query": "أوهم المتهم المواطنين بأنه يستطيع توفير وحدات سكنية حكومية مقابل مقدم مالي.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r04",
+   "kind": "real",
+   "query": "استلم المتهم جهاز لاب توب من صديقه للاستعمال ثم باعه ولم يرده.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r05",
+   "kind": "real",
+   "query": "كسر المتهم زجاج سيارة الجار وأتلف طلاءها.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r06",
+   "kind": "real",
+   "query": "ضرب المتهم المجني عليه بقضيب حديدي على رأسه ولم يقصد قتله لكنه توفي بعد يومين.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "236"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r07",
+   "kind": "real",
+   "query": "أحدث المتهم بالمجني عليه جرحا في ذراعه استلزم علاجا خمسة وعشرين يوما وعجزه عن عمله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "241"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r08",
+   "kind": "real",
+   "query": "زور المتهم محررا رسميا منسوبا إلى مصلحة حكومية واستعمله في تقديمه للجهة الإدارية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "206"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r09",
+   "kind": "real",
+   "query": "زور المتهم توقيع موكله على عقد بيع عرفي واستعمل الورقة المزورة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "215"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r10",
+   "kind": "real",
+   "query": "خطف المتهم طفلا بالإكراه وطلب من أسرته مبلغا ماليا مقابل إعادته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r11",
+   "kind": "real",
+   "query": "أخذ المتهم الموظف العام مبلغا ماليا مقابل إنجاز معاملة في وظيفته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r12",
+   "kind": "real",
+   "query": "استولى المتهم الموظف على مبالغ محصلة من جمهور المتعاملين كانت في حيازته بسبب وظيفته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "112"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r13",
+   "kind": "real",
+   "query": "تلقى المتهم مبلغا مقابل استعمال نفوذه لدى جهة حكومية للحصول على قرار لصالح أحد الأشخاص.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "106 مكرر"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r14",
+   "kind": "real",
+   "query": "أسند المتهم في منشور على فيسبوك لمدير الشركة واقعة سرقة أموال الشركة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "302"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r15",
+   "kind": "real",
+   "query": "وجه المتهم إلى المجني عليه عبارات تحط من شرفه أمام الحاضرين دون إسناد واقعة محددة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "306"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r16",
+   "kind": "real",
+   "query": "أرسل المتهم رسالة يهدد فيها المجني عليه بالقتل إن لم يدفع ما عليه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "327"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r17",
+   "kind": "real",
+   "query": "ضبطت بحوزة المتهم كميات من جوهر الهيروين معدة للبيع.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "34"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r18",
+   "kind": "real",
+   "query": "أعد المتهم غرفة في شقته وأحضر بها أدوات معدة لتعاطي المخدرات.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "39"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r19",
+   "kind": "real",
+   "query": "ضبط المتهم يحمل مسدسا من الأسلحة الواردة بالجدول الثاني بدون ترخيص.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "26"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r20",
+   "kind": "real",
+   "query": "أصدر المتهم شيكا على بنك لا يوجد به رصيد كاف ثم أغلق الحساب قبل تاريخ الاستحقاق.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r21",
+   "kind": "real",
+   "query": "احتجز المتهم شخصا في غرفة لمدة يومين بدون أمر من جهة مختصة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "280"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r22",
+   "kind": "real",
+   "query": "أشعل المتهم النار في مخزن ملحق بمسكنه الكائن في القرية.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r23",
+   "kind": "real",
+   "query": "أجرت النيابة العامة تفتيش منزل شخص ليس متهمًا في الواقعة اعتمادا على أمارات قوية.",
+   "expected": [
+    {
+     "law": "crimproc",
+     "num": "206"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r24",
+   "kind": "real",
+   "query": "قتل المتهم شخصا أثناء دفاعه عن ماله الذي كان يسرق.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "250"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r25",
+   "kind": "real",
+   "query": "رمى المتهم أحجارا في الطريق العام وألقى قاذورات أمام المحلات.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "378"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r26",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم اختلس المنقول المملوك للمجني عليه، فإن المحكمة تقضي بإدانته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r27",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم تسلم المبلغ على سبيل الأمانة وبدده إضرارا بصاحبه، فتقضي المحكمة بحبسه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r28",
+   "kind": "judgment",
+   "query": "وحيث إن أوراق الدعوى دلت على أن المتهم توصل إلى الاستيلاء على مال المجني عليه بالاحتيال.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r29",
+   "kind": "real",
+   "query": "أصاب سائق الدراجة المارة بإهمال فتسببت الإصابة في كسر ساقها.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  },
+  {
+   "id": "r30",
+   "kind": "real",
+   "query": "بنى المتهم على أرض جاره دون سبب مشروع فزادت قيمة أرضه على حساب جاره.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "179"
+    }
+   ],
+   "provenance": "val8 2026-12-06; expected article text verified against the app corpus (__laDocs, 19,866 articles) before the query was written."
+  }
+ ]
+}
