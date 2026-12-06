@@ -742,6 +742,19 @@ Decisions by year: 2022 297, 2023 1,185, 2024 1,800, 2025 3,134, 2026 1,370 = 7,
 Reading: the gazette tab is a 2022-onward tool, not an archive. Anything the user needs from before 2022 is not
 there, and the app should not imply it is. This is the answer to his phase 4, and it is a data gap, not a bug.
 
+## REVERTED: the «حقيقية موثقة» chip on result cards (2026-12-06 04:35) — sw legal-238101
+Rendered check at 390px (screenshot /downloads/cloud-browser-20261206-023106.png, injected with the shipped block)
+showed the new chip sitting directly under two chips the app ALREADY had on every card:
+  «نافذ بحسب المصدر» and «نص غير رسمي + شرح التطبيق».
+So the premise "the app shows no provenance label at all" was wrong: it came from grepping for the three exact
+label strings. The results screen states each card's status in its own wording, and that wording says the text is
+NOT an official copy. A green «حقيقية موثقة» right above «نص غير رسمي» reads as a contradiction and tells the user
+something the app itself hedges. Reverted rather than argued: App-CONC6.js restored to 04f1a92, sw bumped to
+legal-238101 so clients that already installed 238100 get the reverted bundle.
+Open question for the user (do not guess): which of his three labels should the statute cards carry, if any, given
+the app already calls the transcription unofficial? The three-label system currently lives on kb.html and
+reference3.html (shipped 02:19 / 02:44) where cases and analyses are shown.
+
 ## 09:30 REPORT DRAFT v3 (send via the 09:20 wake)
 1. What is live and verified: concepts42, 49 concepts (was 35). Rendered before/after on the same 60 queries:
    val10 9/30 -> 23/30 top1, val9 8/30 -> 8/30 (neutral). No regressions measured.
