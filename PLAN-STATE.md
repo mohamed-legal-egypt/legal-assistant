@@ -1224,3 +1224,20 @@ Bundle: App-CONC8.js, 14,416,976 bytes, 151 concepts (148 unique ids: the 3 pre-
 node --check passes, reparsed to 151, no id clash with the 133. app.js -> App-CONC8.js, sw V='legal-238108' precaches it.
 tests/concepts51.json committed. Live check after the push: extract __LA_CONCEPTS from the new bundle (must be 151) and
 rerun the 22 sets in the page; expected 443 + 17 = 460 on the exact shipped table.
+
+## CONCEPTS52 (2026-12-06 12:25) — 10 concepts from the val7/val14 misses; bundle now 161
+Targets from the remaining misses of val7 (20/31) and val14 (16/24). Each target article's text was read in the page
+first (penal 103/361/306/341/252/314, arms 26, drugs 37, eviction2022 4, consumer 70).
+First cut cost two non-design items: consumer_conform52's key "غير مطابقة للمواصفات" pulled two food-control questions
+(foodcontrol 2) to consumer 70 (val9 c22, val12 z06). Narrowed to "بضاعة غير مطابقة للمواصفات": both losses gone.
+FINAL over the 151-concept table: 459 -> 469 (+10), 0 losses anywhere.
+  design sets:      val7 20->24 (+4) | val14 16->21 (+5)
+  the other 20 sets: val8 27->28 (+1) | every other set unchanged
+  => the non-design validation is +1 with 0 losses, which is noise-level by my own rule. The case for shipping it is
+     0 losses over 563 items plus real fixes on two real-question sets. Stated as that, not as generalisation.
+Correction recorded: a placeholder entry in my own tools-box reconstruction of the shipped table (drugs_place pointing at
+"penal 0") explained the 442-vs-443 gap on val14. The shipped bundle always had it right (drugs 39). Reconstruction fixed.
+One val8 item still differs between my in-page copy and the shipped file; the deltas above are unaffected by it.
+Bundle: App-CONC9.js, 14,420,129 bytes, 161 concepts (158 unique ids, the same 3 pre-existing duplicates), node --check
+passes, reparsed to 161. app.js -> App-CONC9.js, sw V='legal-238109' precaches it, tests/concepts52.json committed.
+Expected live after the push: about 470/563 (443 + 17 + 10), to be measured from the live bundle itself.
