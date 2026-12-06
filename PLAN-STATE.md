@@ -527,3 +527,16 @@ Result: 240 cards, 240 resolve to an existing article, 0 unresolvable, 0 invente
 Caveat: this covers article citations shown in the results list. Rulings/cassation numbers printed inside stored
 case texts are not covered by this check and must be verified separately before any claim about them.
 => P1 metric for the report: citation resolution 100% on 240 displayed citations, invented 0.
+
+## P3 PROVENANCE LABELS — SHIPPED on kb.html (2026-12-06 02:19) — commit e49499f
+Finding that changed the plan: the app never loads kb.json / kbdata-v2.json at all (app.js embeds 15 gzip-base64
+data blobs and imports the bundle; no reference to kb files). The knowledge layer (53 concepts with elements,
+defenses, steps, 18 stored cases) is browsable only at /kb.html, which is not linked from the app UI.
+What was shipped: kb.html now labels every stored case with one of the three labels the user requires and shows a
+counts bar: حقيقية موثقة 18 · حقيقية غير موثقة 0 · مولدة 0, plus the line saying the labels are never mixed.
+Labels are derived from the data, not typed in: source+date -> حقيقية موثقة; text without source -> غير موثقة;
+no provenance -> مولدة. Verified visually on the live page (two screenshots): counts bar renders in RTL and each
+case shows its badge plus المصدر + date. Live at
+https://mohamed-legal-egypt.github.io/legal-assistant/kb.html
+Still missing for P3: the labels are NOT in the main app's results/case display, and kb.html is not linked from
+the app. Both need a change inside the React bundle - not attempted yet.
