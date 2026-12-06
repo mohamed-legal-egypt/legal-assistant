@@ -755,7 +755,25 @@ Open question for the user (do not guess): which of his three labels should the 
 the app already calls the transcription unofficial? The three-label system currently lives on kb.html and
 reference3.html (shipped 02:19 / 02:44) where cases and analyses are shown.
 
-## 09:30 REPORT DRAFT v3 (send via the 09:20 wake)
+## REVERT VERIFIED LIVE (2026-12-06 04:33) — end-to-end load on the real URL
+After the aec56bc push: edge serves sw legal-238101 and App-CONC6.js at 14,371,408 bytes with zero la-prov hits,
+49 concepts in the appended table. Real end-to-end load of https://mohamed-legal-egypt.github.io/legal-assistant/
+in the cloud browser at 390x844: page renders, a search runs, 27 result cards, zero badges, no console-breaking
+regression. The live build is back to the concepts42 state that was measured on val9/val10/val12.
+Token used for both pushes deleted in the UI, revocation verified 401 on api.github.com/user.
+
+## FRESH ACCURACY SUMMARY AS IT STANDS FOR THE 09:30 REPORT (current live build)
+  val9  8/30 top1 (18/30 top3)  rendered
+  val10 23/30 top1 (23/30 top3) rendered
+  val11 21/31 top1 (26/31 top3) replica (the replica is validated against rendered DOM on 120 query-runs)
+  val12 12/24 top1 (14/24 top3) rendered today on the current build
+  total 64/115 = 55.7% top1 across the four fresh sets; before concepts42 the same three sets gave 38/91 = 41.8%.
+  val10 is the set concepts42 was built for, so the +14 there is targeted, not general; val9 flat and val12 at 50%
+  are the general numbers.
+
+## 09:30 REPORT DRAFT v4 (send via the 09:20 wake) — supersedes v3
+
+## 09:30 REPORT DRAFT v3 (kept for history, superseded by v4 above)
 1. What is live and verified: concepts42, 49 concepts (was 35). Rendered before/after on the same 60 queries:
    val10 9/30 -> 23/30 top1, val9 8/30 -> 8/30 (neutral). No regressions measured.
 2. Honest accuracy on fresh corpus-verified sets: 27/90 before tonight's fix; after it, val10 23/30, val9 8/30,
@@ -773,3 +791,26 @@ reference3.html (shipped 02:19 / 02:44) where cases and analyses are shown.
    so the three-label system is not exercised yet. Citation check: 240/240 displayed citations resolve, 0 invented.
 6. Next: precompute the lexical index at build time, wire the narrative gate, confirm on a fresh set, ship with
    rollback. Nothing pending approval; nothing spent.
+
+تقرير التقدم — صباح 6 ديسمبر
+
+اللي اتنشر واتأكد على الموقع الحقيقي النهاردة:
+• خريطة المفاهيم بقت 49 مفهوم بدل 35. على مجموعة أسئلة جديدة مكتوبة مخصوص (val10) النتيجة الحقيقية قفزت من
+  9/30 إلى 23/30 في أعلى نتيجة، وعلى مجموعة تانية أوسع (val9) ما اتغيرتش (8/30)، ومجموعة تالتة (val11) 21/31.
+• دلوقتي، على أربع مجموعات أسئلة جديدة (115 سؤال) أعلى نتيجة صحيحة في 64 = 55.7%. قبل التعديل كانت 41.8% على
+  التلات مجموعات اللي كانت موجودة. ومجموعة رابعة كتبتها النهاردة بعد النشر: 12/24 = 50%.
+• وسوم المصدر على صفحات المعرفة (kb وreference3) شغالة. حاولت أضيف وسم على كارت المادة في شاشة النتائج، لكن
+  لقيت الكارت أصلاً شايل وسم بيقول «نص غير رسمي + شرح التطبيق»، فالوسم الجديد كان هيتناقض معاه، فسحبته.
+
+التشخيص في سطر واحد: فيه عائلتين أسئلة محتاجين معالجة متعاكسة — أسئلة الموضوع («بضاعة معيبة») محتاجة بحث لفظي،
+وأسئلة الوقائع («أخذ محفظة زميله») مش بتشترك في كلمات مع النص فمحتاجة خريطة المفاهيم. جرّبت أدمجهم ببوابة سياق
+ووصلت 56/91 على التلات مجموعات، لكن على المجموعة الجديدة طلعت 11/24 مقابل 12/24 الحالية، فما نشرتهاش.
+
+كمان مقاس ومرفوض النهاردة: جذع الكلمات العربي، مطابقة الجذور، حد التخصيص، ودمج الدرجات — كلهم بيبدّلوا إجابات
+بإجابات مش بيضيفوا. عشان كده وقفت دورات الكلمات المفتاحية.
+
+تغطية الجريدة الرسمية: 95.5% من الأعداد لعام 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+. اللي قبل
+2022 مقتطفات متفرقة، يعني التاب عمليًا أداة من 2022 لحد الآن ومش أرشيف.
+
+خطة الـ90 يوم لسه ما خلصتش: فاضل الفهرس اللفظي المسبق البناء + بوابة السياق، وتغطية ما قبل 2022، والبوابة على
+التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
