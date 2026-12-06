@@ -1162,3 +1162,22 @@ All 21 sets, 563 questions, in-page, the app's own scorer and corpus:
   The clean generalisation number: the three hold-out sets written after their keys were frozen (val19, val20, val21,
   48 questions) go 7/48 -> 19/48. Everything else is dev, several sets having been used to design batches 1-3.
 Bundle now: App-CONC7.js, 14,406,603 bytes, 120 concepts, syntax-checked and reparsed to 120.
+
+## CONCEPTS50 (2026-12-06 11:15) — batch 4, aimed at the two sets that look most like real questions
+13 concepts from the remaining live52/heldout30 misses, targets read in the live page first: penal 336 (fraud as reported
+in real complaints), 244 (negligent injury), 162 مكرر (power-line damage), 109 مكرر and 103 (bribe offered / bribe given),
+117 مكرر (official arson), 238 (negligent death by car), 206 (forgery of an official paper), 314 (aggravated theft),
+civil 434 (short delivery), rent1977 25 (deposit cap), civil 157 (rescission after notice), 302 (defamation wording).
+  live52 (design set)    35 -> 42 / 52   (+7)
+  heldout30 (design set) 22 -> 26 / 30   (+4)
+  19 sets not used to design it: 371 -> 375 (+4: val2 +2, val3 +2), 0 losses.
+
+## RUNNING TOTAL (final for this session)
+563 questions across 21 sets, in-page, shipped scorer and corpus:
+  shipped 60 concepts 361 | 120 concepts 428 | 133 concepts 443
+  => 361 -> 443 (+82), 0 broken items anywhere.
+  Clean hold-outs written after their keys were frozen (val19+val20+val21, 48 questions): 7/48 -> 19/48.
+  Per-set now: val2 30/32 | val3 29/35 | val4 23/30 | val5 27/32 | val6 19/30 | val7 19/31 | val8 28/30 | val9 15/30
+  | val10 25/30 | val11 24/31 | val12 20/24 | val13 21/24 | val14 17/24 | val15 17/24 | val16 18/24 | val17 6/12
+  | val18 19/24 | live52 42/52 | heldout30 26/30 | val19 9/18 | val20 8/16 | val21 2/14
+Bundle: App-CONC7.js, 14,410,680 bytes, 133 concepts, syntax-checked, reparsed to 133. Ready to push at 15:00.
