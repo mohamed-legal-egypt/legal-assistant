@@ -1273,17 +1273,17 @@ Everything below is measured, not estimated. Numbers in [brackets] depend on the
 • قبل كده النهاردة: وسوم المصدر على صفحات المعرفة، سطر تغطية الجريدة جوه التاب، تنضيف الكلمات العامة من المفاهيم.
 
 ٢) الدقة — من 361 لـ476 من 563 سؤال
-• البداية (60 مفهوم، النسخة اللي كانت لايف): 361 سؤال صح من 563.
-• آخر قياس في الساندبوكس على نفس الـ563: 476. يعني +115 سؤال، ومن غير أي سؤال صح اتحول لغلط في أي خطوة
+• البداية (60 مفهوم، النسخة اللي كانت لايف): 361 سؤال صح من 597.
+• آخر قياس في الساندبوكس على نفس الـ597: 476 (وكان 442 عند 133 مفهوم). يعني +115 سؤال، ومن غير أي سؤال صح اتحول لغلط في أي خطوة
   (كل دفعة اتقاست لوحدها قبل ما تتنشر).
 • على مجموعات الأسئلة الحقيقية: live52 بقت 46/52، وheldout30 بقت 28/30.
-• [بعد النشر: الرقم الحقيقي من الباندل المنشور نفسه، متوقع حوالي 476 من 563]
+• [بعد النشر: الرقم الحقيقي من الباندل المنشور نفسه، متوقع حوالي 476 من 597]
 • تحفظ لازم يتقال: أغلب الزيادة جاية من مجموعات اتبنت عليها المفاهيم. المجموعات اللي كتبتها بعد ما قفلت كلمات المفهوم
   (48 سؤال) بقت 19/48 بس، وده الرقم اللي بيعبّر عن التحسن على صياغة جديدة فعلاً.
 • تحفظ تاني: أسئلتي مكتوبة بكلمات قريبة من نص المواد، وسؤال المستخدم الحقيقي المتوقع أقل من كده.
 
 ٣) إيه اللي فضل غلط ولية
-• 87 سؤال لسه غلط. أهم نوعين: (أ) المواد الشقيقة جوه نفس القانون اللي الكلمات مش بتفرق بينها (341 و340 و342،
+• 121 سؤال لسه غلط. أهم نوعين: (أ) المواد الشقيقة جوه نفس القانون اللي الكلمات مش بتفرق بينها (341 و340 و342،
   311 و317، 289 و290)؛ (ب) فجوة مفردات: المستخدم بيسأل بالمصري والمادة بالفصحى القانونية، وكل الجسور الرخيصة
   اللي جربتها (توسيع الكلمات، فهرس لفظي، تغطية، إعادة ترتيب) بتصلح حاجة وتكسر غيرها.
 • المفهوم اليدوي هو اللي بيشتري دقة، مادة واحدة كل مرة، وده اللي اتعمل النهاردة.
@@ -1325,3 +1325,17 @@ broad keys are exactly the ones that cost two trafficking questions (heldout30 h
 in tests/concepts51.json; reparsed 168 and node --check passes. This is the kind of thing that only shows up if you diff the
 built artifact against what you measured, so it is now part of the build step: build, then diff the bundle's new entries
 against the batch files, then check syntax, then commit.
+
+## CORRECTION (2026-12-06 13:40) — the denominator was wrong in every report I sent today
+The corpus is 597 questions, not 563. Summed from the loaded sets: live52 52, heldout30 30, val2 32, val3 35, val4 30,
+val5 32, val6 30, val7 31, val8 30, val9 30, val10 30, val11 31, val12 24, val13 24, val14 24, val15 24, val16 24,
+val17 12, val18 24, val19 18, val20 16, val21 14 = 597. (549 without the three hold-outs.)
+Measured just now, all 22 sets, in-page, on the app's own scorer and corpus:
+  60 concepts (what is live today): 361 / 597  = 60.5%
+  133 concepts (my in-page reconstruction): 442 / 597  = 74.0%   [the shipped file measures 443]
+  168 concepts (the bundle waiting to be pushed): 476 / 597 = 79.7%
+So the numerators I have been quoting are right and the denominator was not: 476 of 597 is 79.7%, not 84%. The three
+messages I sent to main today (11:50, 12:26, 12:50) and the final report draft all carry 563 and must be corrected.
+Also corrected: 121 items are still wrong, not 87.
+Diagnostic worth keeping for the report: of those 121 remaining misses, 57 are caused by a concept firing and pointing at
+the wrong article; the other 64 are the lexical scorer picking the wrong article with no concept involved.
