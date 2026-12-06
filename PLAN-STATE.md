@@ -705,6 +705,21 @@ build and tens of MB of memory in the page; on the user's phone that is a load-t
 rule is that performance regressions are not acceptable. Shipping it means precomputing the index at build time
 and loading it lazily, which is a build change, not a data change.
 
+## VAL12 — THE FRESH CONFIRMATION OF SCAN+BM25+GATE: IT FAILS (2026-12-06 04:24)
+val12 (tests/val12.json, 24 items, written after concepts42 shipped, corpus-verified expected articles) was built to
+confirm the scan+gate design on a set it was never tuned on.
+  RENDERED LIVE (real UI, 24 queries, 700/1800ms): top1 12/24 (50.0%), top3 14/24 (58.3%)   <- the honest baseline
+  scan BM25 + narrative gate (same design that scored 56/91 on val9/10/11): top1 11/24, top3 13/24
+=> The +5 it showed on val9/val10/val11 does NOT carry to a fresh set. It is one item worse than live. REJECTED.
+Record it as measured-and-rejected; do not ship the index, do not spend more hours on alpha/threshold sweeps.
+What val12 adds that is worth keeping: the first fresh rendered number for the CURRENT live build (concepts42):
+  12/24 = 50.0% top1, 14/24 = 58.3% top3. Use this in the 09:30 report as the current honest accuracy.
+val12 misses (rendered): z01 penal317 -> itcrimes42, z02 penal315 -> civil163, z03 penal238 -> civil163,
+  z05 consumer70 -> consumer21, z07 ip63 -> ip68, z09 civil157 -> civil648, z10 civil565 -> civil558,
+  z11 penal378 -> crimproc214, z12 penal103 -> penal126, z17 penal250 -> penal311.
+  Reading: the remaining gaps are register coverage in civil/commercial/consumer/IP (the concept layer has almost
+  nothing there) and theft phrasings that still miss the theft concept. Not a scorer problem; a coverage problem.
+
 ## 09:30 REPORT DRAFT v3 (send via the 09:20 wake)
 1. What is live and verified: concepts42, 49 concepts (was 35). Rendered before/after on the same 60 queries:
    val10 9/30 -> 23/30 top1, val9 8/30 -> 8/30 (neutral). No regressions measured.
@@ -712,9 +727,10 @@ and loading it lazily, which is a build change, not a data change.
    val11 21/31. The old 50%/70% figures were tuned-set numbers.
 3. Why the numbers are still low, now diagnosed rather than guessed: two query families need opposite treatment.
    Topic queries ("بضاعة معيبة") need lexical search; fact patterns ("أخذ محفظة زميله من المكتب") share no words
-   with the statute and need the concept mapping. Measured: BM25 alone gets val9 13/30 but val10 2/30; the
-   concept layer gets val10 22-23/30 but holds val9 at 8. A narrative gate plus BM25 reaches 56/91 versus 51/91
-   live, and needs a precomputed index to ship.
+   with the statute and need the concept mapping. Measured: BM25 alone gets val9 13/30 but val10 2/30; the concept
+   layer gets val10 22-23/30 but holds val9 at 8. A gate that switches between them reached 56/91 versus 51/91 on
+   the three sets I had, but on a fresh fourth set written tonight it scored 11/24 against 12/24 live, so it is
+   rejected too and the live build is unchanged.
 4. Four keyword/morphology experiments tonight were measured and rejected (stemmer, root matching, specificity
    floor, structural concepts) - each swaps items rather than gaining. That is why no more keyword rounds are
    planned.

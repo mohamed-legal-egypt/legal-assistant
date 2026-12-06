@@ -1,0 +1,349 @@
+{
+ "name": "val12",
+ "version": 1,
+ "created": "2026-12-06",
+ "purpose": "Fresh confirmation for the scan-based BM25 + narrative gate (concepts42 table). Written after the gate was designed; phrasings new; article texts verified earlier tonight from the corpus.",
+ "scoring": "top1 = first result matches any expected (law,num).",
+ "counts": {
+  "real": 21,
+  "judgment": 3
+ },
+ "items": [
+  {
+   "id": "z01",
+   "kind": "real",
+   "query": "دخل المتهم مسكن المجني عليه ليلا وأخذ مبلغا من الخزانة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "317"
+    },
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z02",
+   "kind": "real",
+   "query": "سلب المتهم أحد المارة حقيبته في الطريق العام.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "315"
+    },
+    {
+     "law": "penal",
+     "num": "311"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z03",
+   "kind": "real",
+   "query": "تسبب المتهم في وفاة عامل بسبب إهماله في تشغيل الرافعة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "238"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z04",
+   "kind": "real",
+   "query": "أصاب المتهم أحد المارة بجروح بسبب عدم احترازه في القيادة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "244"
+    },
+    {
+     "law": "penal",
+     "num": "241"
+    },
+    {
+     "law": "civil",
+     "num": "163"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z05",
+   "kind": "real",
+   "query": "باع المتهم سلعة لا تطابق المواصفات وأضر بصحة المستهلك.",
+   "expected": [
+    {
+     "law": "consumer",
+     "num": "70"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z06",
+   "kind": "real",
+   "query": "تداول المتهم أغذية فاسدة غير مطابقة للمواصفات.",
+   "expected": [
+    {
+     "law": "foodcontrol",
+     "num": "2"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z07",
+   "kind": "real",
+   "query": "استخدم المتهم علامة تجارية مماثلة لعلامة شركة أخرى على منتجاته.",
+   "expected": [
+    {
+     "law": "ip",
+     "num": "63"
+    },
+    {
+     "law": "ip",
+     "num": "66"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z08",
+   "kind": "real",
+   "query": "امتنع المستأجر عن إخلاء العين المؤجرة بعد انتهاء العقد.",
+   "expected": [
+    {
+     "law": "eviction2022",
+     "num": "4"
+    },
+    {
+     "law": "civil",
+     "num": "558"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z09",
+   "kind": "real",
+   "query": "طلب المتهم فسخ عقد المقاولة بعد أن امتنع الطرف الآخر عن التنفيذ.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "157"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z10",
+   "kind": "real",
+   "query": "استلم المستأجر عينا معيبة لا تصلح للانتفاع المتفق عليه.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "565"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z11",
+   "kind": "real",
+   "query": "ألقى المتهم قاذورات أمام المحلات في الطريق العام.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "378"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z12",
+   "kind": "real",
+   "query": "طلب المتهم مالا من موظف مقابل إنهاء معاملة له.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "103"
+    },
+    {
+     "law": "penal",
+     "num": "104"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z13",
+   "kind": "real",
+   "query": "احتجاز المتهم شابا في مخزن وطلب مالا من أهله لإخلاء سبيله.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "290"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z14",
+   "kind": "real",
+   "query": "وجه المتهم للمجني عليه ألفاظا بذيئة أمام الحاضرين.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "306"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z15",
+   "kind": "real",
+   "query": "استفاد المتهم من بناء جاره دون اتفاق على أرضه.",
+   "expected": [
+    {
+     "law": "civil",
+     "num": "179"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z16",
+   "kind": "real",
+   "query": "خصص المتهم غرفة في المقهى لتعاطي المخدرات.",
+   "expected": [
+    {
+     "law": "drugs",
+     "num": "39"
+    },
+    {
+     "law": "drugs",
+     "num": "37"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z17",
+   "kind": "real",
+   "query": "أطلق المتهم النار على شخص اقتحم منزله ليلا للسرقة.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "250"
+    },
+    {
+     "law": "penal",
+     "num": "249"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z18",
+   "kind": "real",
+   "query": "أشعل المتهم النار في مخزن غير مأهول تابع للمصنع.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "253"
+    },
+    {
+     "law": "penal",
+     "num": "252"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z19",
+   "kind": "real",
+   "query": "حاز المتهم سلاحا ناريا من الأسلحة الجدول الثاني بدون ترخيص.",
+   "expected": [
+    {
+     "law": "arms",
+     "num": "26"
+    },
+    {
+     "law": "arms",
+     "num": "1"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z20",
+   "kind": "real",
+   "query": "أصدر المتهم شيكا على بنك بلا رصيد مقابل شراء سيارة.",
+   "expected": [
+    {
+     "law": "commercial",
+     "num": "534"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z21",
+   "kind": "real",
+   "query": "أخذ المتهم مالا من عهدة صاحب العمل وبدده.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "341"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z22",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم استولى على مال المجني عليه بالاحتيال، فتقضي المحكمة بإدانته.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "336"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z23",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم أتلف مالا منقولا مملوكا للمجني عليه، فتقضي المحكمة بحبسه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "361"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  },
+  {
+   "id": "z24",
+   "kind": "judgment",
+   "query": "وحيث إن المتهم هدد المجني عليه كتابة بإيذائه، فتقضي المحكمة بحبسه.",
+   "expected": [
+    {
+     "law": "penal",
+     "num": "327"
+    },
+    {
+     "law": "penal",
+     "num": "326"
+    }
+   ],
+   "provenance": "val12 2026-12-06"
+  }
+ ]
+}
