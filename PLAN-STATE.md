@@ -491,3 +491,11 @@ NEXT ROUND (not started): measure concepts39 on val6/val7 (both contaminated - a
 STOP micro-tuning the ranking until the report: the marginal rounds are +1..+2 and within noise. Spend the time
 before 09:30 on the verifiable plan items instead (citation resolution check, provenance label counts, perf
 numbers already in hand) so the report shows real progress across his phases, not only search noise.
+
+## P1 CITATION RESOLUTION CHECK (2026-12-06 02:07) — measured on the live CONC6 bundle
+Method: drove the real UI for 30 queries (20 from val6 + 10 from live52), captured every rendered result card's
+(law, num) and checked each against the app's own corpus (__laDocs, 19,866 articles).
+Result: 240 cards, 240 resolve to an existing article, 0 unresolvable, 0 invented article numbers.
+Caveat: this covers article citations shown in the results list. Rulings/cassation numbers printed inside stored
+case texts are not covered by this check and must be verified separately before any claim about them.
+=> P1 metric for the report: citation resolution 100% on 240 displayed citations, invented 0.
