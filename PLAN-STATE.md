@@ -1006,3 +1006,24 @@ the CDN's own 10-minute cache, so the in-browser UI confirmation of this specifi
 تغطية الجريدة الرسمية: 96% من الأعداد من 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ ما قبل 2022 مقتطفات متفرقة. السطر ده ظاهر جوه تاب الجريدة وبيتحسب من الفهرس.
 
 خطة الـ90 يوم لسه ما خلصتش: فاضل ترتيب المواد جوه القانون، وتوسيع المفاهيم لكل سجل وقياس كل سجل لوحده، وتغطية ما قبل 2022، والبوابة على التعديل، ونسخ أندرويد وويندوز.
+
+## CONFIRMED IN THE LIVE UI (2026-12-06 07:19) — keyword pruning works
+New bundle live (14346637 bytes, cache and network agree, so the CDN cache has caught up). The three hijack queries now
+return the right article first with no concept card at all:
+  "موظفي وزارة الصناعة يطلعوا على دفاتر المنشأة ومستنداتها"        -> المادة 12 قانون تنظيم الصناعة
+  "الهيئة بتكمل الإجراءات وتصدر حكم لو الطرف ما حضرش..."           -> المادة 35 قانون التحكيم
+  "كراسة الشروط والمواصفات في مشروعات المشاركة مع القطاع الخاص"     -> المادة 24 قانون مشاركة القطاع الخاص
+
+## MEASURED AND REJECTED: coverage rerank inside the law (2026-12-06 07:20)
+Idea: rerank the lexical top-20 by how many distinct query tokens each article contains, then by score. This was the
+"article wrong inside the right law" lever (9 of 12 misses on val16).
+  val16 13 -> 14 (w14 localadmin 92 now first), val18 17 -> 18 but with a loss (x10 arbitration 35 -> 51).
+Net +2 over 48 items with one regression, on two sets that are both dev sets now. Inside the noise band by my own rule,
+and it needs a fresh set to defend a +2 that comes with a loss. Not shipped.
+
+## PENDING (after the 09:30 report, not urgent)
+- sw.js FILES still precaches ./App-CONC5.js and does not list App-CONC6.js. Offline install therefore does not include the
+  current bundle; it only lands in the cache after a first online run. One-line fix, but it needs its own push and its own
+  ten-minute cache wait, so it does not go out before the report.
+- Next real lever, now that coverage and gating are both measured dead: the article ranking inside a matched law on thin
+  registers. Everything tried so far (coverage, IDF-style rerank, reordering by lexical score) is inside the noise band.
