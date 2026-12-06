@@ -1122,3 +1122,22 @@ The app's remaining errors are (a) same-law sibling confusions the words cannot 
 289 vs 290) and (b) a vocabulary gap: users ask in colloquial Egyptian, the articles are in legal Arabic, and every
 cheap bridge tried today (expansion, IDF, coverage, reorder) moves items in both directions. What works is hand-built
 concepts whose keys are the article's own words, one article at a time.
+
+## CONCEPTS48 (colloquial keys) + FINAL BUILD = 100 concepts (2026-12-06 11:10)
+concepts46's keys were the article's own words, so they only fired when the question echoed the article. The pools'
+remaining misses are asked in everyday Egyptian ("دخل شقة مسكونة وأخذ التلفزيون"), so concepts48 uses everyday keys
+(شقة مسكونة / كسر الباب / سطو مسلح / خان الامانة / مندوب شركة / اجازة الوضع ...) while still pointing at an article whose
+text was read first. 22 concepts after two prunings found by measurement:
+  - theft_transport (theft in a bus/metro -> penal 315) removed: it hijacked a road-accident question and a plain
+    wallet-snatch that the set answers with 311. 315 needs aggravated circumstances, so the mapping was wrong in principle.
+  - rescission kept but narrowed to "امتنع عن تنفيذ التزامه"/"اخلال بالتزامه" after the broad "فسخ العقد" key cost two
+    live52 items.
+FINAL MEASUREMENT, shipped 60 concepts vs the new 100, in-page, same scorer and corpus, all 20 sets (549 questions):
+  shipped 360/549 -> new 392/549. 32 gains, 0 losses.
+  changed sets: val9 11->15 | val6 14->19 | val16 13->18 | val18 17->19 | val14 15->17 | val11 23->24 | val2 22->23
+                | val5 25->26 | val7 17->18 | val19 2->9 (hold-out) | val20 4->7 (hold-out)
+  unchanged: live52 32, heldout30 22, val3 13, val4 14, val8 27, val10 25, val12 20, val13 21, val15 17, val17 6
+  val19 was written after the concepts46 keys were fixed; val20 (16 colloquial questions) was written after the
+  concepts48 keys were fixed. Both are clean hold-outs and both improved, with no loss.
+Bundle: App-CONC7.js, 14,400,440 bytes, 100 concepts, syntax-checked and reparsed. app.js -> App-CONC7.js,
+sw V='legal-238107' precaching it. Ready to push; nothing live yet.
