@@ -557,3 +557,31 @@ Also committed: tests/val7.json (df886bb) — not yet pushed.
   Honest path: build a fresh val8 set (never used for tuning), measure live CONC6 vs concepts39 on it, ship only if
   it wins on val8. Do not report concepts39 numbers from val7 (val7 was its tuning target).
 - Labels still absent from the app's own results screen (needs a bundle change).
+
+## VAL8 FRESH SET — live CONC6 = 10/30 top1 (33.3%), top3 14/30 (46.7%) — 2026-12-06 02:47
+val8 (tests/val8.json, 30 items: 27 real + 3 judgment) was written today. Each expected article's text was read
+out of the app corpus (__laDocs, 19,866 articles) BEFORE the query was written, so no expectation comes from a
+guess about article numbers. Method: in-page, the shipped concept table was extracted from the live bundle
+(App-CONC6.js, __LA_CONCEPTS, 35 concepts) and the same go() replica used for earlier sims ranked each query via
+window.__laSearchCore + concept block. This replica matched rendered val6 exactly (15/30) when checked, so it is
+the same pipeline the UI uses; still label it simulated-core, not rendered DOM.
+Result: top1 10/30 = 33.3%, top3 14/30 = 46.7%. This is well below the 50% (val6) and 70% (heldout30) numbers
+reported earlier, and val8 is the cleanest set built so far (fresh today, corpus-verified, never used to design a
+concept change). Treat 33% as the honest current accuracy, not 50%.
+
+TWO SYSTEMATIC FAILURE MODES THE PER-ITEM TABLE SHOWS (this is the valuable part):
+(A) A crime NAME mentioned inside the query hijacks the concept block.
+    r14 "أسند ... واقعة سرقة أموال الشركة" (defamation) -> penal 311/317/318 theft. Wrong: the query is about
+        defamation, the word سرقة is the reported content.
+    r16 "يهدد ... بالقتل" (threat) -> penal 230/234/233 homicide. Wrong for the same reason.
+    This is a matching-logic gap: keyword hits have no notion of "mentioned but not committed".
+(B) Missing concept coverage for whole registers, all confirmed misses:
+    penal 361 property damage (r05 -> got assault 240/241/242), penal 103-116 public-office crimes
+    (r11 bribe -> 127/126/132; r13 influence peddling -> junk), penal 290 kidnapping (r10 -> robbery 314/315/316),
+    penal 306 insult (r15 -> junk), civil 163 tort (r29 -> assault 240/241/242), civil 179 unjust enrichment
+    (r30 -> telecom 9). Also r26 (judgment phrasing of theft) -> 341 embezzlement, because اختلس is an
+    embezzlement keyword.
+
+CONCEPTS39 VERDICT: neutral, do not ship. Measured on val8: old 10/30 vs new 10/30 top1 (top3 14 vs 14); exactly
+one item changed (r02) and it stayed wrong. concepts39 was designed against val7; on a fresh set it buys nothing.
+=> Next concept work should target (A) and (B), not the drugs_use addition.
