@@ -472,3 +472,22 @@ NEXT: live-remeasure live52/heldout/val3/val4 on CONC6 (rendered order) to confi
 then continue concept coverage work on the fresh failure list (a01 حقيبة snatch, a02 knife robbery, a07
 publication defamation, a09 delivery refusal, a10 tax, b01 threat wording, b02 تسهيل استيلاء, b03/b08 minor
 offences). Debug hooks still in the bundle; remove in the final cleanup bundle.
+
+## CONC6 LIVE REGRESSION CHECK (2026-12-06 02:05) — rendered order, live bundle, fixed method
+  set       CONC6            CONC5
+  heldout   21/30 (70.0%)    22/30 (73.3%)   -1
+  live52    33/52 (63.5%)    33/52 (63.5%)   0
+  val3      13/35 (37.1%)    13/35 (37.1%)   0
+  val4      12/30 (40.0%)    13/30 (43.3%)   -1
+  val6      15/30 (50.0%)    13/30 (43.3%)   +2  (fresh set, validated before the push)
+  val5      23/32 (71.9%)    17/32 (53.1%)   +6  (contaminated: val5 chose the edits)
+All-sets total: CONC5 111/209 -> CONC6 117/209 (+6), but excluding the contaminated val5 it is 94 vs 94: NEUTRAL.
+DECISION: keep CONC6 (it fixes named wrong-answer patterns and is neutral in aggregate; rollback churn would gain
+nothing measurable). Report it honestly as neutral-to-small, not as a win.
+The two losses came from the ARTICLE REORDERINGS (bribery 104 مكرر first, public_funds 113 first), not from the
+keyword additions. A keyword-only variant was built as /tmp/concepts39.json (all keyword additions + a new
+drugs_use concept so "تعاطي / بغير قصد الاتجار" stops landing on the trafficking article) but NOT measured live.
+NEXT ROUND (not started): measure concepts39 on val6/val7 (both contaminated - a val8 would be needed to ship it).
+STOP micro-tuning the ranking until the report: the marginal rounds are +1..+2 and within noise. Spend the time
+before 09:30 on the verifiable plan items instead (citation resolution check, provenance label counts, perf
+numbers already in hand) so the report shows real progress across his phases, not only search noise.
