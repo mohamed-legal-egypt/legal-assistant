@@ -905,3 +905,35 @@ not even contain App-CONC6.js - it still lists App-CONC5.js). Symptom on 2026-12
 from a cache-busted fetch while the running page still behaved like the 54-concept build. A rendered verification is only
 valid if it either (a) fetches with cache:'no-cache' AND waits out max-age before loading the page, or (b) shows a behaviour
 only the new build can produce.
+
+## CONCEPTS45 RENDERED VERIFICATION (2026-12-06 06:42) — live UI, 60-concept bundle confirmed
+The first attempt at 06:33 looked like a failed deploy: concepts44 ones fired (ip 63/66, foodcontrol 2) and every concepts45
+one did not. Cause was the stale-bundle trap above, not the deploy: the HTTP cache was still serving the 54-concept file
+(plain fetch 14345959 bytes, cache:'no-cache' 14346683). After max-age ran out and the page reloaded on the new file, the
+real UI shows the new concepts:
+  "فصل العامل"                          -> card المادة 69 قانون العمل above the results heading (before: no concept card)
+  "تسوية أوضاع البنوك المتعثرة"          -> card المادة 152 البنك المركزي above the heading (before: 169 first, 152 ninth)
+  "استولى على منقول"                     -> cards 311/317/318/313/315 العقوبات above the heading (before: none)
+  "تقليد علامة تجارية"                   -> 63/66 ip (unchanged, concepts44)
+  "أغذية فاسدة"                          -> foodcontrol 2 (unchanged, concepts44)
+So the replica's concept-first model matches the real screen, and the deployed build behaves as measured.
+
+## 09:30 REPORT DRAFT v8 (supersedes v7) — send via the 09:20 wake
+
+تقرير التقدم — صباح 6 ديسمبر
+
+اللي اتنشر واتأكد على الموقع الحقيقي النهاردة:
+• خريطة المفاهيم بقت 60 مفهوم بدل 35، على خطوتين. الخطوة الأولى: 5 مفاهيم لسجلات كانت فاضية (علامات تجارية، حماية المستهلك، الأغذية، فسخ العقد، خصم المصروفات الضريبية). الخطوة التانية: 6 مفاهيم (فصل شريك، تقرير الاستئناف، الحرية الشخصية، تسوية البنوك المتعثرة، شهر الشركة، فصل العامل).
+• الدقة على أسئلة جديدة: على التلات مجموعات اللي الخطوة الأولى ما اتبناش عليها، 34/72 = 47.2% قبل و41/72 = 56.9% بعد. مجموعة رابعة كانت الخطوة متبنية عليها جابت 21/24، فمش محسوبة في الرقم.
+• الخطوة التانية مقاسة على 24 سؤال جديد في 24 قانون ما دخلوش أي مجموعة قبل كده: 12/24 قبل و12/24 بعد، ولا سؤال صح اتحول لغلط. وعلى المواضيع اللي بتخصها: 5/10 مقابل 2/10. يعني مكسبها صفر بره مواضيعها، فمش محسوبة في رقم الدقة.
+• وسوم المصدر على صفحات المعرفة شغالة. وسم على كارت المادة في شاشة النتائج سحبته لأن الكارت أصلاً شايل «نص غير رسمي + شرح التطبيق».
+
+التشخيص بالأرقام: فككت 35 غلطة: 17 ما اشتغلش عليها أي مفهوم، و15 اشتغل عليها مفهوم غلط، و3 بس كانت المادة الصح جوه المفهوم مش الأول. وفي 24 سؤال جديد على قوانين قليلة الشروح، 9 من 12 غلطة كان القانون نفسه صح والمادة الغلط جواه. يعني المشكلة دلوقتي اختيار المادة جوه القانون، مش الترتيب العام ولا عدد المفاهيم.
+
+مرفوض النهاردة بعد قياس: فهرس بحث لفظي كامل، جذع الكلمات، مطابقة الجذور، حد التخصيص، دمج الدرجات، تغييرات في منطق اختيار المفهوم، وإعادة ترتيب المواد بالدرجة اللفظية.
+
+تحفظ لازم يتقال: كل مجموعات الأسئلة اللي بكتبها أنا مكتوبة بكلمات من نص المواد. ده بيخلي الأرقام متفائلة؛ سؤال المستخدم الحقيقي بيتبنى من الذاكرة مش من النص، فالتوقع إن النتيجة الحقيقية أقل من 56.9%.
+
+تغطية الجريدة الرسمية: 96% من الأعداد من 2022 وما بعده (3,097 عدد) و7,786 من 7,795 قرار من 2022+؛ ما قبل 2022 مقتطفات متفرقة. السطر ده ظاهر جوه تاب الجريدة وبيتحسب من الفهرس.
+
+خطة الـ90 يوم لسه ما خلصتش: فاضل ترتيب المواد جوه القانون، وتوسيع المفاهيم لكل سجل وقياس كل سجل لوحده، وتغطية ما قبل 2022، والبوابة على التعديل، ونسخ أندرويد وويندوز (مش قادر أبنيها أو أتحقق منها من هنا).
