@@ -692,3 +692,33 @@ Next design, and the one worth building: score both and combine (concept evidenc
 not a block injected ahead of it), plus a cheap per-query decision on whether the query reads as a narrative.
 That needs offline iteration against the ~250 corpus-verified pairs now in tests/, then a fresh set to confirm.
 Do not ship another keyword round; four were measured tonight and all lose.
+
+## COMBINE-SCORES + NARRATIVE GATE (2026-12-06 04:23) — measured, design settled, not shippable tonight
+Score combination (BM25 + concept boost on the concept's articles, sweep over alpha 0.2..2.0):
+  best alpha=2.0: val9 12/30, val10 14/30, val11 15/31. Live: 8 / 22 / 21. Worse on fact patterns at every alpha,
+  because the live build puts the concept articles at the very top and a score boost cannot beat a guaranteed slot.
+Narrative gate (concept-first when the query reads as a fact pattern: المتهم / المجني عليه / واقعة / تعمد /
+بغير عمد, otherwise plain BM25): val9 13/30, val10 23/30, val11 20/31 = 56/91 against live 51/91. +5 overall,
+and it is the only configuration tonight that beats live on all three sets at once.
+Why it is not shipped: it needs a lexical index at runtime. The in-page index over 19,866 articles takes ~5 s to
+build and tens of MB of memory in the page; on the user's phone that is a load-time regression, and the parent's
+rule is that performance regressions are not acceptable. Shipping it means precomputing the index at build time
+and loading it lazily, which is a build change, not a data change.
+
+## 09:30 REPORT DRAFT v3 (send via the 09:20 wake)
+1. What is live and verified: concepts42, 49 concepts (was 35). Rendered before/after on the same 60 queries:
+   val10 9/30 -> 23/30 top1, val9 8/30 -> 8/30 (neutral). No regressions measured.
+2. Honest accuracy on fresh corpus-verified sets: 27/90 before tonight's fix; after it, val10 23/30, val9 8/30,
+   val11 21/31. The old 50%/70% figures were tuned-set numbers.
+3. Why the numbers are still low, now diagnosed rather than guessed: two query families need opposite treatment.
+   Topic queries ("بضاعة معيبة") need lexical search; fact patterns ("أخذ محفظة زميله من المكتب") share no words
+   with the statute and need the concept mapping. Measured: BM25 alone gets val9 13/30 but val10 2/30; the
+   concept layer gets val10 22-23/30 but holds val9 at 8. A narrative gate plus BM25 reaches 56/91 versus 51/91
+   live, and needs a precomputed index to ship.
+4. Four keyword/morphology experiments tonight were measured and rejected (stemmer, root matching, specificity
+   floor, structural concepts) - each swaps items rather than gaining. That is why no more keyword rounds are
+   planned.
+5. Content gap unchanged and worth saying: the knowledge layer has 18 documented cases, 0 unverified, 0 generated,
+   so the three-label system is not exercised yet. Citation check: 240/240 displayed citations resolve, 0 invented.
+6. Next: precompute the lexical index at build time, wire the narrative gate, confirm on a fresh set, ship with
+   rollback. Nothing pending approval; nothing spent.
