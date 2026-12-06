@@ -1141,3 +1141,24 @@ FINAL MEASUREMENT, shipped 60 concepts vs the new 100, in-page, same scorer and 
   concepts48 keys were fixed. Both are clean hold-outs and both improved, with no loss.
 Bundle: App-CONC7.js, 14,400,440 bytes, 100 concepts, syntax-checked and reparsed. app.js -> App-CONC7.js,
 sw V='legal-238107' precaching it. Ready to push; nothing live yet.
+
+## CONCEPTS49 (2026-12-06 11:12) — batch 3, built from the two weakest sets' remaining misses
+20 concepts for the articles val3/val4 still got wrong, every target article read in the live page first:
+penal 311/241/365/145/109 مكرر/117 مكرر/113/289/112/236, consumer 21, labor2025 55, crimproc2025 112, civil 565/431/50/141,
+ip 32, civproc 287, drugs 2.
+  val3 (design set) 13 -> 27 / 35   (+14, 0 losses)
+  val4 (design set) 14 -> 23 / 30   (+9, 0 losses)
+  17 sets not used to design it: 331 -> 342 (+11) with 1 loss (val14 u16, pulled to penal 112 by the broad key "بسبب
+  وظيفته"). Narrowed that key to "أموالا وجدت في حيازته": the loss disappeared and one gain (val8 r12) went with it.
+  val21, written after the keys were frozen, 14 everyday questions: 1 -> 2, no losses (only 2 of 14 contain any key
+  phrase at all - the honest ceiling of this method on heavy paraphrase).
+  One set-authoring problem found while reading texts: val3 v21 expects ip 66 for "استعمل علامة تجارية مسجلة لغيره دون
+  إذن", but ip 66 is about who may APPLY to register a mark. That item is probably mis-keyed; no concept built for it.
+
+## RUNNING TOTAL, shipped build vs the new bundle
+All 21 sets, 563 questions, in-page, the app's own scorer and corpus:
+  shipped 60 concepts: 361 correct | 100 concepts: 426 on the same 549 + 2 on val21 | 120 concepts: 428 correct
+  => 361 -> 428. 67 items fixed, 0 broken.
+  The clean generalisation number: the three hold-out sets written after their keys were frozen (val19, val20, val21,
+  48 questions) go 7/48 -> 19/48. Everything else is dev, several sets having been used to design batches 1-3.
+Bundle now: App-CONC7.js, 14,406,603 bytes, 120 concepts, syntax-checked and reparsed to 120.
