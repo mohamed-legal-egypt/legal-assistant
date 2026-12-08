@@ -1,1 +1,54 @@
-<!doctype html><meta charset="utf-8"><title>المساعد القانوني</title><p>جارٍ التحميل…</p>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المساعد القانوني</title>
+<meta name="theme-color" content="#071a3f">
+<style>
+  html, body { margin: 0; height: 100%; background: #071a3f; color: #f4f6fb;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  .wrap { height: 100%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 14px; text-align: center; padding: 24px; }
+  .scale { font-size: 44px; line-height: 1; }
+  h1 { font-size: 19px; margin: 0; font-weight: 700; }
+  p { margin: 0; font-size: 13px; opacity: .75; }
+  a { color: #cfe0ff; font-size: 13px; }
+</style>
+<body>
+  <div class="wrap">
+    <div class="scale">⚖️</div>
+    <h1>مساعدك في القانون المصري</h1>
+    <p id="msg">بيفتح…</p>
+    <a id="manual" href="site/index.html" style="display:none">افتح النسخة المحلية</a>
+  </div>
+  <script>
+    (function () {
+      var LIVE = 'https://mohamed-legal-egypt.github.io/legal-assistant/';
+      var LOCAL = 'site/index.html';
+      var msg = document.getElementById('msg');
+      var manual = document.getElementById('manual');
+
+      function go(url) { location.replace(url); }
+
+      function reachable(ms) {
+        return new Promise(function (resolve) {
+          var ctrl = new AbortController();
+          var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} resolve(false); }, ms);
+          fetch(LIVE + 'sw.js?p=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
+            .then(function () { clearTimeout(timer); resolve(true); })
+            .catch(function () { clearTimeout(timer); resolve(false); });
+        });
+      }
+
+      // لو النسخة المحلية نفسها مش موجودة، نروح على الموقع على طول
+      var hasLocal = true;
+      setTimeout(function () { if (hasLocal) manual.style.display = 'inline'; }, 2500);
+
+      reachable(3500).then(function (online) {
+        msg.textContent = online ? 'بيفتح النسخة الأونلاين…' : 'بيفتح النسخة المحلية…';
+        go(online ? LIVE : LOCAL);
+      });
+    })();
+  </script>
+</body>
+</html>

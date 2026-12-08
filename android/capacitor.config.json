@@ -3,9 +3,11 @@
   "appName": "المساعد القانوني",
   "webDir": "www",
   "server": {
-    "url": "https://mohamed-legal-egypt.github.io/legal-assistant/",
     "androidScheme": "https",
-    "cleartext": false
+    "cleartext": false,
+    "allowNavigation": [
+      "mohamed-legal-egypt.github.io"
+    ]
   },
   "android": {
     "allowMixedContent": false
