@@ -1,6 +1,6 @@
 {
   "name": "legal-assistant-desktop",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "main": "main.js",
   "author": "Mohamed Hany",
@@ -23,18 +23,21 @@
       "main.js",
       "preload.js",
       "offline.html",
+      "error.html",
       "icon.png"
     ],
     "win": {
       "target": [
         "nsis"
       ],
-      "icon": "icon.png"
+      "icon": "icon.png",
+      "artifactName": "LegalAssistant.Setup.${version}.exe"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "perMachine": false
+      "perMachine": false,
+      "shortcutName": "LegalAssistant"
     }
   }
 }

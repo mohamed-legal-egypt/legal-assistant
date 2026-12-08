@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>مساعدك في القانون المصري</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #071a3f; color: #f4f6fb;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 56px 24px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 14px; }
+  p { line-height: 1.9; font-size: 15px; opacity: .9; margin: 0 0 12px; }
+  button { margin-top: 18px; padding: 12px 26px; border-radius: 12px; border: 0;
+    background: #9a7b2f; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  button:active { transform: translateY(1px); }
+  .box { margin-top: 22px; padding: 14px 16px; border-radius: 12px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    font-size: 12.5px; line-height: 1.8; word-break: break-all; opacity: .85; direction: ltr; text-align: left; }
+</style>
+<body>
+  <div class="wrap">
+    <h1>مش قادر يفتح الموقع دلوقتي</h1>
+    <p>التطبيق محتاج إنه يوصل بالإنترنت أول ما يفتح. اتأكد إن النت شغال وجرّب تاني.</p>
+    <button onclick="window.laShell && window.laShell.retry()">حاول تاني</button>
+    <div class="box" id="det"></div>
+  </div>
+  <script>
+    var q = new URLSearchParams(location.search);
+    var code = q.get('code') || '';
+    var desc = q.get('desc') || '';
+    var logFile = q.get('log') || '';
+    var lines = [];
+    if (code) lines.push('code: ' + code + (desc ? ' — ' + desc : ''));
+    if (logFile) lines.push('log: ' + logFile);
+    document.getElementById('det').textContent = lines.join('\n');
+  </script>
+</body>
+</html>

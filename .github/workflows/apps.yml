@@ -59,7 +59,8 @@ jobs:
           name: exe
           path: out/*.exe
   release:
-    needs: [android, windows]
+    # الأندرويد مش شرط: لو فشل، نسخة ويندوز تتنشر لوحدها.
+    needs: [windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -70,9 +71,9 @@ jobs:
         run: ls -la dist
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: Legal Assistant 1.0.1
+          tag_name: ${{ github.ref_name }}
+          name: Legal Assistant ${{ github.ref_name }}
           body: |
-            تطبيق المساعد القانوني — نسخة أندرويد (APK) ونسخة ويندوز (EXE).
-            يفتح نفس المحتوى الحيّ، ونفس ترتيب التابات: وكيل نيابة → قاضي → محامي.
+            تطبيق المساعد القانوني — نسخة ويندوز (EXE) وتحديث نسخة أندرويد (APK) لما تبني.
+            نسخة ويندوز بتفتح نفس المحتوى الحيّ أونلاين.
           files: dist/*
