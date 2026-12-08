@@ -7,6 +7,17 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.resolve(__dirname, '..', 'www', 'site');
 
+// لو فيه نسخة الملف الواحد في جذر الريبو، هي اللي تتحط كصفحة التطبيق: ملف واحد بكل حاجة جواه.
+function stageOneFile() {
+  const one = path.join(ROOT, 'one-file.html');
+  if (!fs.existsSync(one)) return false;
+  const www = path.resolve(__dirname, '..', 'www');
+  fs.mkdirSync(www, { recursive: true });
+  fs.copyFileSync(one, path.join(www, 'index.html'));
+  console.log('staged one-file build into', path.join(www, 'index.html'));
+  return true;
+}
+
 function readSwFiles() {
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const list = [];
@@ -30,6 +41,7 @@ function currentAppBundle() {
 }
 
 function main() {
+  if (stageOneFile()) return;
   const files = new Set(readSwFiles());
   const bundle = currentAppBundle();
   if (bundle) files.add(bundle);
