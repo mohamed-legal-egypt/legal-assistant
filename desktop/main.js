@@ -66,14 +66,24 @@ function registerProtocol() {
       const u = new URL(req.url);
       let rel = decodeURIComponent(u.pathname);
       if (!rel || rel === '/') rel = '/index.html';
-      const full = path.normalize(path.join(siteRoot, rel));
+      let full = path.normalize(path.join(siteRoot, rel));
       if (!full.startsWith(path.normalize(siteRoot))) {
         return new Response('forbidden', { status: 403 });
       }
+      // مجلد بدون اسم ملف (زي /gazette/) يخدم index.html بتاعه
+      try {
+        const st = await fs.promises.stat(full);
+        if (st.isDirectory()) full = path.join(full, 'index.html');
+      } catch (e) { /* مش موجود: نسيبها للاحتياطي تحت */ }
       const data = await fs.promises.readFile(full);
       return new Response(data, { headers: { 'content-type': mimeFor(full) } });
     } catch (e) {
       try {
+        const u2 = new URL(req.url);
+        const ext = path.extname(decodeURIComponent(u2.pathname)).toLowerCase();
+        if (ext && ext !== '.html') {
+          return new Response('not found: ' + u2.pathname, { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+        }
         const idx = await fs.promises.readFile(path.join(siteRoot, 'index.html'));
         return new Response(idx, { headers: { 'content-type': 'text/html; charset=utf-8' } });
       } catch (e2) {
@@ -241,7 +251,7 @@ async function checkForUpdate(force) {
     const re = /"\.\/([^"]+)"/g;
     let m;
     while ((m = re.exec(fm[1])) !== null) { if (m[1]) files.push(m[1]); }
-    const EXTRA_FILES = ['gazette/index.json', 'kb.json', 'kbdata-v2.json', 'reference.html', 'kb.html', 'pass.html'];
+    const EXTRA_FILES = ['gazette/index.html', 'gazette/index.json', 'kb.json', 'kbdata-v2.json', 'reference.html', 'kb.html', 'pass.html'];
     EXTRA_FILES.forEach((f) => { if (files.indexOf(f) === -1) files.push(f); });
     const local = readLocalManifest();
     if (!force && local.v === remoteV) { log('update: up to date ' + remoteV); return; }

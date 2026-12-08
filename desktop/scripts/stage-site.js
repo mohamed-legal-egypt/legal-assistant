@@ -22,7 +22,7 @@ function readSwFiles() {
   return list;
 }
 
-const EXTRA = ['gazette/index.json', 'kb.json', 'kbdata-v2.json', 'reference.html', 'kb.html', 'pass.html'];
+const EXTRA = ['gazette/index.html', 'gazette/index.json', 'kb.json', 'kbdata-v2.json', 'reference.html', 'kb.html', 'pass.html'];
 
 // الملف الحالي اللي app.js بيستورده
 function currentAppBundle() {
