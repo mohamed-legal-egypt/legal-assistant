@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+desktop/site/
+desktop/node_modules/
+desktop/dist/

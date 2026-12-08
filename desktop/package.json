@@ -1,13 +1,14 @@
 {
   "name": "legal-assistant-desktop",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "main": "main.js",
   "author": "Mohamed Hany",
   "description": "المساعد القانوني — تطبيق سطح المكتب",
   "scripts": {
+    "stage": "node scripts/stage-site.js",
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "node scripts/stage-site.js && electron-builder --win nsis"
   },
   "devDependencies": {
     "electron": "^31.3.1",
@@ -25,6 +26,12 @@
       "offline.html",
       "error.html",
       "icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "site",
+        "to": "site"
+      }
     ],
     "win": {
       "target": [

@@ -44,11 +44,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build installer
+      - name: Build installer (offline-first, site bundled)
         working-directory: desktop
         run: |
           npm install --no-audit --no-fund
-          npx electron-builder --win nsis
+          npm run dist
       - name: Collect EXE
         run: |
           New-Item -ItemType Directory -Force -Path out | Out-Null
