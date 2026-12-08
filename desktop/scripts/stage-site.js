@@ -37,6 +37,18 @@ function main() {
   if (bundle) files.add(bundle);
   EXTRA.forEach((f) => files.add(f));
 
+  // لو فيه نسخة الملف الواحد في جذر الريبو، هي اللي تتجهّز: ملف واحد بكل حاجة جواه.
+  const ONE = path.join(ROOT, 'one-file.html');
+  if (fs.existsSync(ONE)) {
+    fs.rmSync(OUT, { recursive: true, force: true });
+    fs.mkdirSync(OUT, { recursive: true });
+    const buf = fs.readFileSync(ONE);
+    fs.writeFileSync(path.join(OUT, 'index.html'), buf);
+    const v = require('crypto').createHash('sha256').update(buf).digest('hex').slice(0, 16);
+    fs.writeFileSync(path.join(OUT, 'site-manifest.json'), JSON.stringify({ v: v, files: { 'index.html': buf.length } }));
+    console.log('staged one-file build', (buf.length / 1048576).toFixed(1), 'MB v', v, 'into', OUT);
+    return;
+  }
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
 

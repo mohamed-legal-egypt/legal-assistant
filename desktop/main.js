@@ -240,48 +240,18 @@ async function checkForUpdate(force) {
   if (updating) return;
   updating = true;
   try {
-    const res = await net.fetch(LIVE + 'sw.js', { cache: 'no-store' });
-    if (!res.ok) { log('update: sw.js http ' + res.status); return; }
-    const src = await res.text();
-    const vm = src.match(/const V='([^']+)'/);
-    const fm = src.match(/const FILES=\[([\s\S]*?)\];/);
-    if (!vm || !fm) { log('update: cannot parse sw.js'); return; }
-    const remoteV = vm[1];
-    const files = [];
-    const re = /"\.\/([^"]+)"/g;
-    let m;
-    while ((m = re.exec(fm[1])) !== null) { if (m[1]) files.push(m[1]); }
-    const EXTRA_FILES = ['gazette/index.html', 'gazette/index.json', 'kb.json', 'kbdata-v2.json', 'reference.html', 'kb.html', 'pass.html'];
-    EXTRA_FILES.forEach((f) => { if (files.indexOf(f) === -1) files.push(f); });
+    const res = await net.fetch(LIVE + 'one-file.html', { cache: 'no-store' });
+    if (!res.ok) { log('update: one-file http ' + res.status); return; }
+    const buf = Buffer.from(await res.arrayBuffer());
+    const v = require('crypto').createHash('sha256').update(buf).digest('hex').slice(0, 16);
     const local = readLocalManifest();
-    if (!force && local.v === remoteV) { log('update: up to date ' + remoteV); return; }
-    log('update: ' + (local.v || 'none') + ' -> ' + remoteV + ' (' + files.length + ' files)');
-
+    if (!force && local.v === v) { log('update: up to date ' + v); return; }
+    log('update: ' + (local.v || 'none') + ' -> ' + v);
     const next = path.join(dataDir, 'site.next');
     fs.rmSync(next, { recursive: true, force: true });
     fs.mkdirSync(next, { recursive: true });
-    let bytes = 0;
-    for (const rel of files) {
-      const url = LIVE + rel.split('/').map(encodeURIComponent).join('/');
-      const r = await net.fetch(url, { cache: 'no-store' });
-      if (!r.ok) {
-        if (EXTRA_FILES.indexOf(rel) !== -1) { log('update: skip missing optional ' + rel); continue; }
-        throw new Error('http ' + r.status + ' for ' + rel);
-      }
-      const buf = Buffer.from(await r.arrayBuffer());
-      const dst = path.join(next, rel);
-      fs.mkdirSync(path.dirname(dst), { recursive: true });
-      fs.writeFileSync(dst, buf);
-      bytes += buf.length;
-    }
-    if (!fs.existsSync(path.join(next, 'index.html'))) throw new Error('downloaded copy has no index.html');
-    const manifest = { v: remoteV, files: {} };
-    for (const rel of files) {
-      const p = path.join(next, rel);
-      if (fs.existsSync(p)) manifest.files[rel] = fs.statSync(p).size;
-    }
-    fs.writeFileSync(path.join(next, 'site-manifest.json'), JSON.stringify(manifest));
-
+    fs.writeFileSync(path.join(next, 'index.html'), buf);
+    fs.writeFileSync(path.join(next, 'site-manifest.json'), JSON.stringify({ v: v, files: { 'index.html': buf.length } }));
     const cur = path.join(dataDir, 'site');
     const old = path.join(dataDir, 'site.old');
     fs.rmSync(old, { recursive: true, force: true });
@@ -289,7 +259,7 @@ async function checkForUpdate(force) {
     fs.renameSync(next, cur);
     fs.rmSync(old, { recursive: true, force: true });
     siteRoot = resolveSiteRoot();
-    log('update: installed ' + remoteV + ' (' + (bytes / 1048576).toFixed(1) + ' MB)');
+    log('update: installed one-file ' + v + ' (' + (buf.length / 1048576).toFixed(1) + ' MB)');
     if (win && !win.isDestroyed()) win.webContents.reload();
   } catch (e) {
     log('update failed: ' + String(e && e.message || e));
