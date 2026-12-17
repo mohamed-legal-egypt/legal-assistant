@@ -318,3 +318,8 @@ details.annex .annex-sec{border-top:1px dashed var(--line-soft);margin-top:8px;p
 .meta-rows>div:last-child{border-bottom:0}
 .meta-rows .k{color:var(--muted);flex:0 0 92px}
 .meta-rows .v{color:var(--text-2);flex:1}
+.toc-i.lvl0{font-weight:700;color:var(--text)}
+.toc-i.lvl1{font-weight:700;color:var(--text)}
+.toc-i.lvl2{color:var(--text-2)}
+.toc-i.lvl3,.toc-i.lvl4{color:var(--muted);font-size:12.5px}
+.toc-i.on{color:var(--gold-2)!important}

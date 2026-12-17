@@ -1175,18 +1175,37 @@ function fqUnits(raw) {
     return { i: i, title: String(title), text: String(text), meta: meta.join(' · ') };
   });
 }
+function fqLevelOf(title, prev) {
+  var t = String(title || '').replace(/^[\s\-—•]+/, '');
+  if (/^(القسم|الجزء)(\s|$)/.test(t)) return 1;
+  if (/^الباب(\s|$)/.test(t)) return 1;
+  if (/^الفصل(\s|$)/.test(t)) return 2;
+  if (/^المبحث(\s|$)/.test(t)) return 3;
+  if (/^المطلب(\s|$)/.test(t)) return 4;
+  if (/^(التمهيد|تمهيد|المقدمة|مقدمة|التصدير)(\s|$)/.test(t)) return 0;
+  return prev;
+}
 function fqToc(raw, units) {
   var t = (raw && Object.prototype.toString.call(raw.toc) === '[object Array]') ? raw.toc : [];
+  var out = [];
   if (t.length) {
-    return t.map(function (e) {
+    var prev = 1;
+    for (var k = 0; k < t.length; k++) {
+      var e = t[k];
       var idx = (typeof e.chunk === 'number') ? e.chunk : parseInt(e.chunk, 10);
       if (isNaN(idx) || idx < 0 || idx >= units.length) idx = 0;
-      return { idx: idx, title: String(e.heading || '') };
-    }).filter(function (e) { return e.title; });
+      var title = String(e.heading || '').trim();
+      if (!title) continue;
+      var lvl = fqLevelOf(title, prev);
+      if (lvl > prev + 1) lvl = prev + 1;   // مفيش قفزات غريبة في الشجرة
+      if (lvl < 0) lvl = 0;
+      prev = lvl;
+      out.push({ idx: idx, title: title, level: lvl });
+    }
+    return out;
   }
-  var out = [];
   for (var i = 0; i < units.length; i++) {
-    if (units[i].title) out.push({ idx: i, title: units[i].title });
+    if (units[i].title) out.push({ idx: i, title: units[i].title, level: 1 });
   }
   return out;
 }
@@ -1217,7 +1236,19 @@ function fqQuality(units) {
   }
   var vals = scores.filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
   var cut = vals.length ? vals[Math.floor(vals.length * 0.10)] : 0;
-  return { scores: scores, weakBelow: cut };
+  // نسبة الحروف الفارسية/الغريبة (مؤشر OCR بمحرك أو لغة غلط)
+  var JUNK = /[\u06A9\u06CC\u06D2\u06BA\u06C1\u06BE\u06D5\u06D0\u06C0]/g;
+  var junk = [], jvals = [];
+  for (i = 0; i < units.length; i++) {
+    var tx = units[i].text || '';
+    var m = tx.match(JUNK);
+    var r = tx.length ? (m ? m.length / tx.length : 0) : 0;
+    junk.push(r);
+    if (tx.length > 200) jvals.push(r);
+  }
+  jvals.sort(function (a, b) { return a - b; });
+  var bookJunk = jvals.length ? jvals[Math.floor(jvals.length / 2)] : 0;
+  return { scores: scores, weakBelow: cut, junk: junk, bookJunk: bookJunk };
 }
 function fqFirstGood(units, toc, q) {
   var start = 0;
@@ -1234,7 +1265,10 @@ function fqFirstGood(units, toc, q) {
     var words = txt.split(/\s+/).filter(Boolean);
     var wpl = lines.length ? words.length / lines.length : 0;
     // صفحات العنوان والمقدمات: سطور قصيرة كتير، أو نص قصير، أو من أضعف المقاطع
-    var front = (txt.length < 140) || (wpl < 9) || (sc !== null && sc <= q.weakBelow);
+    var head = txt.slice(0, 260);
+    var fmWords = /(حقوق الطبع|الطبع والنشر|جميع الحقوق|دار النشر|الناشر|الطبعة|مقدمة الطبعة|بسم الله|الفهرس|المحتويات|ISBN)/;
+    var front = (txt.length < 140) || (wpl < 9) || (sc !== null && sc <= q.weakBelow) ||
+                (fmWords.test(head) && (q.junk[start] || 0) > 0.005);
     if (!front) break;
     start++; guard++;
   }
@@ -1309,7 +1343,7 @@ ROUTES.sharh_book = function (r) {
       var q = fqQuality(units);
       if (!explicitIdx) idx = fqFirstGood(units, toc, q);
       if (idx >= units.length) idx = units.length - 1;
-      var weak = (q.scores[idx] !== null && q.scores[idx] <= q.weakBelow);
+      var weak = (q.bookJunk <= 0.01) && (q.scores[idx] !== null && q.scores[idx] <= q.weakBelow);
       var u = units[idx];
       var prev = idx > 0 ? '<button class="btn" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + (idx - 1) + '">السابق</button>' : '<span></span>';
       var next = idx < units.length - 1 ? '<button class="btn gold" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + (idx + 1) + '">التالي</button>' : '<span></span>';
@@ -1319,6 +1353,7 @@ ROUTES.sharh_book = function (r) {
       return '<div class="card" style="margin-top:8px">' +
         '<div class="card-h"><h2>' + esc((b && b.title) || '') + '</h2>' + badges + '</div>' +
         fqOcrNote(b) +
+        (q.bookJunk > 0.01 ? '<div class="ocr-note weak">جودة استخراج الكتاب ده أقل من باقي الكتب — فيه خلط حروف فارسية/عربية في النص كله. استخدمه للبحث والقراءة فقط.</div>' : '') +
         (b && (b.qualityLevel || b.quoteReady) ? '<div class="meta-rows">' +
           (b.qualityLevel ? '<div><span class="k">جودة النص</span><span class="v">' + esc(b.qualityLevel) + '</span></div>' : '') +
           (b.quoteReady ? '<div><span class="k">الاقتباس الحرفي</span><span class="v">' + esc(b.quoteReady) +
@@ -1344,8 +1379,10 @@ ROUTES.sharh_book = function (r) {
           for (var i = 0; i < toc.length && shown < LIMIT; i++) {
             if (f && norm(toc[i].title).indexOf(f) < 0) continue;
             shown++;
-            out += '<button class="toc-i' + (toc[i].idx === idx ? ' on' : '') + '" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + toc[i].idx + '">' +
-              esc(toc[i].title) + '</button>';
+            var lv = toc[i].level || 1;
+            var lbl = toc[i].title.length > 110 ? toc[i].title.slice(0, 108) + '…' : toc[i].title;
+            out += '<button class="toc-i lvl' + lv + (toc[i].idx === idx ? ' on' : '') + '" style="padding-right:' + (6 + lv * 13) + 'px" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + toc[i].idx + '">' +
+              esc(lbl) + '</button>';
           }
           if (!shown) out = '<div class="empty" style="padding:14px">مفيش نتائج في الفهرس.</div>';
           else if (shown >= LIMIT) out += '<div class="hint" style="padding:8px 4px">بيتم عرض أول ' + LIMIT + ' نتيجة — اكتب في البحث لتضييق النتائج.</div>';
