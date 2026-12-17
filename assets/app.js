@@ -1185,6 +1185,30 @@ function fqLevelOf(title, prev) {
   if (/^(التمهيد|تمهيد|المقدمة|مقدمة|التصدير)(\s|$)/.test(t)) return 0;
   return prev;
 }
+// تنضيف عناوين الفهرس: أقصى 45 حرف، واستبعاد اللي فيه أرقام أو أقواس أو جملة كاملة.
+// العنوان المشوّش ما يختفيش الفرع: يتسمّى «تابع: <أقرب عنوان أب>» بنفس مكان القراءة.
+function fqCleanToc(list) {
+  var out = [], i, j;
+  function tidyTitle(s) { return String(s).replace(/[\s.،؛:؟!»\u200f]+$/, '').trim(); }
+  function badTitle(s) {
+    if (s.length > 45) return true;
+    if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(s)) return true;
+    if (/[()\[\]{}«»"“”<>]/.test(s)) return true;
+    if (s.split(/\s+/).length > 9) return true;
+    return false;
+  }
+  for (i = 0; i < list.length; i++) {
+    var e = list[i];
+    var tid = tidyTitle(e.title);
+    if (tid && !badTitle(tid)) { out.push({ idx: e.idx, title: tid, level: e.level }); continue; }
+    var label = null;
+    for (j = out.length - 1; j >= 0; j--) if (out[j].level < e.level) { label = out[j].title; break; }
+    if (!label) for (j = out.length - 1; j >= 0; j--) { label = out[j].title; break; }
+    if (!label) continue;
+    out.push({ idx: e.idx, title: 'تابع: ' + label, level: e.level });
+  }
+  return out;
+}
 function fqToc(raw, units) {
   var t = (raw && Object.prototype.toString.call(raw.toc) === '[object Array]') ? raw.toc : [];
   var out = [];
@@ -1202,12 +1226,12 @@ function fqToc(raw, units) {
       prev = lvl;
       out.push({ idx: idx, title: title, level: lvl });
     }
-    return out;
+    return fqCleanToc(out);
   }
   for (var i = 0; i < units.length; i++) {
     if (units[i].title) out.push({ idx: i, title: units[i].title, level: 1 });
   }
-  return out;
+  return fqCleanToc(out);
 }
 var FQ_STOP = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g;
 function fqTokens(t) {
