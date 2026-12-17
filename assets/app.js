@@ -1108,42 +1108,47 @@ ROUTES.sharh_law = function (r) {
   });
 };
 
-/* ===================== مكتبة الفقهاء (داتا fiqh) ===================== */
-var FQ = { jurists: null, books: null, byId: {}, byJurist: {} };
+/* ===================== فقهاء القانون (داتا lawfiqh) ===================== */
+var FQ = { jurists: null, books: null, pending: [], byId: {} };
 
 function fqLoad() {
   if (FQ.jurists) return Promise.resolve(FQ);
+  var base = DATA + 'lawfiqh/';
   return Promise.all([
-    getJSON(DATA + 'fiqh/jurists.json').catch(function () { return null; }),
-    getJSON(DATA + 'fiqh/catalog.json').catch(function () { return null; })
+    getJSON(base + 'jurists.json').catch(function () { return null; }),
+    getJSON(base + 'catalog.json').catch(function () { return null; })
   ]).then(function (r) {
     var jr = (r[0] && r[0].jurists) || [];
     var bc = (r[1] && r[1].books_catalog) || [];
-    var partial = (r[1] && r[1].partial) || [];
+    FQ.pending = (r[1] && r[1].pending_jurists) || [];
 
     FQ.jurists = jr.map(function (j) {
       return {
         id: j.id, name: j.name_ar || j.name || j.id,
-        full: j.full_name || '', diedAh: j.died_ah || '', diedCe: j.died_ce || '',
-        madhhab: j.madhhab || '', bio: j.bio_ar || '', bookIds: j.books || []
+        full: j.full_name || '', specialty: j.specialty || '',
+        role: j.role || '', bio: j.bio_ar || '',
+        verified: !!j.verified_identity, bookIds: j.books || []
       };
     });
     FQ.books = bc.map(function (b) {
-      var id = b.book_id || b.id;
-      var isPartial = (partial.indexOf(id) >= 0) || (b.quality && b.quality.indexOf('كامل') !== 0) || b.partial === true;
       return {
-        id: id, title: b.title_ar || b.title || id,
-        juristId: b.author_id || '', juristName: b.author_name_ar || '',
-        units: b.units || 0, chars: b.chars || 0, volumes: b.volumes || [],
-        partial: !!isPartial, quality: b.quality || '', notes: b.quality_notes || [],
-        edition: b.edition || '', publisher: b.publisher || '',
-        file: b.file || ('fiqh/books/' + id + '.json')
+        id: b.book_id || b.id,
+        title: b.title_ar || b.title || b.book_id,
+        volume: b.volume_label || '',
+        juristId: b.author_id || '',
+        units: b.units || 0, chars: b.chars || 0, tocEntries: b.toc_entries || 0,
+        ocr: b.ocr === true || (r[1] && r[1].all_ocr === true),
+        ocrRatio: typeof b.ocr_arabic_ratio === 'number' ? b.ocr_arabic_ratio : null,
+        quality: b.quality || '', bytes: b.bytes || 0,
+        qualityLevel: b.quality_level || '', quoteReady: b.quote_ready || '',
+        quoteReason: b.quote_ready_reason || '', pages: b.pages_done ? (b.pages_done + (b.pages_total ? '/' + b.pages_total : '')) : '',
+        source: b.source || null,
+        file: b.file || ('lawfiqh/books/' + (b.book_id || b.id) + '.json')
       };
     });
     FQ.books.forEach(function (b) { FQ.byId[b.id] = b; });
     FQ.jurists.forEach(function (j) {
       j.books = FQ.books.filter(function (b) { return b.juristId === j.id || j.bookIds.indexOf(b.id) >= 0; });
-      j.books.forEach(function (b) { FQ.byJurist[b.id] = j; });
     });
     return FQ;
   });
@@ -1153,50 +1158,120 @@ function fqJuristOf(id) {
   for (var i = 0; i < FQ.jurists.length; i++) if (FQ.jurists[i].id === id) return FQ.jurists[i];
   return null;
 }
+function fqOcrNote(b) {
+  if (!b || !b.ocr) return '';
+  var extra = (b.ocrRatio !== null && b.ocrRatio < 0.8) ? ' جودة الاستخراج متوسطة — راجع الأصل قبل النقل الحرفي.' : '';
+  return '<div class="ocr-note">نص مستخرج آليًا من نسخة مصورة — للمراجعة قبل الاقتباس.' + extra + '</div>';
+}
 function fqUnits(raw) {
-  var arr = null;
-  if (raw) {
-    if (Object.prototype.toString.call(raw) === '[object Array]') arr = raw;
-    else if (Object.prototype.toString.call(raw.units) === '[object Array]') arr = raw.units;
-    else if (Object.prototype.toString.call(raw.sections) === '[object Array]') arr = raw.sections;
-    else if (Object.prototype.toString.call(raw.content) === '[object Array]') arr = raw.content;
-  }
-  if (!arr) return [];
+  var arr = (raw && Object.prototype.toString.call(raw.units) === '[object Array]') ? raw.units : [];
   return arr.map(function (u, i) {
-    var text = u.text || u.body || u.content || u.matn || '';
-    var title = u.title || u.t || u.bab || u.heading || '';
-    var vol = u.volume || u.vol || u.juz || u.part || '';
-    var page = u.page || u.p || '';
+    var text = u.text || u.body || u.content || '';
+    var title = u.heading || u.title || '';
     var meta = [];
-    if (vol !== '') meta.push('ج ' + vol);
-    if (page !== '') meta.push('ص ' + page);
+    if (u.volume !== undefined && u.volume !== '') meta.push('ج ' + u.volume);
+    if (u.page !== undefined && u.page !== '') meta.push('ص ' + u.page);
+    text = String(text).replace(/<<<\s*PAGE\s*(\d+)\s*>>>/gi, '\n— ص $1 —\n');
     return { i: i, title: String(title), text: String(text), meta: meta.join(' · ') };
   });
 }
+function fqToc(raw, units) {
+  var t = (raw && Object.prototype.toString.call(raw.toc) === '[object Array]') ? raw.toc : [];
+  if (t.length) {
+    return t.map(function (e) {
+      var idx = (typeof e.chunk === 'number') ? e.chunk : parseInt(e.chunk, 10);
+      if (isNaN(idx) || idx < 0 || idx >= units.length) idx = 0;
+      return { idx: idx, title: String(e.heading || '') };
+    }).filter(function (e) { return e.title; });
+  }
+  var out = [];
+  for (var i = 0; i < units.length; i++) {
+    if (units[i].title) out.push({ idx: i, title: units[i].title });
+  }
+  return out;
+}
+var FQ_STOP = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g;
+function fqTokens(t) {
+  var parts = String(t || '').split(/\s+/), out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var w = parts[i].replace(FQ_STOP, '').replace(/[^\u0621-\u064AA-Za-z0-9]/g, '');
+    if (w) out.push(w);
+  }
+  return out;
+}
+// درجة جودة تقريبية لكل مقطع: نسبة الكلمات اللي بتتكرر في الكتاب (النص المشوّه كلماته شبه فريدة)
+function fqQuality(units) {
+  var freq = {}, i, j, toks = [], t;
+  for (i = 0; i < units.length; i++) {
+    t = fqTokens(units[i].text);
+    toks.push(t);
+    for (j = 0; j < t.length; j++) freq[t[j]] = (freq[t[j]] || 0) + 1;
+  }
+  var scores = [];
+  for (i = 0; i < units.length; i++) {
+    t = toks[i];
+    if (!t.length) { scores.push(null); continue; }
+    var good = 0;
+    for (j = 0; j < t.length; j++) if (freq[t[j]] >= 3) good++;
+    scores.push(t.length >= 40 ? good / t.length : null);
+  }
+  var vals = scores.filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
+  var cut = vals.length ? vals[Math.floor(vals.length * 0.10)] : 0;
+  return { scores: scores, weakBelow: cut };
+}
+function fqFirstGood(units, toc, q) {
+  var start = 0;
+  if (toc && toc.length) {
+    var min = units.length;
+    for (var i = 0; i < toc.length; i++) if (toc[i].idx < min) min = toc[i].idx;
+    if (min > 0 && min < units.length) start = min;
+  }
+  var guard = 0;
+  while (start < units.length - 1 && guard < 12) {
+    var txt = (units[start].text || '').trim();
+    var sc = q.scores[start];
+    var lines = txt.split('\n').filter(function (l) { return l.trim(); });
+    var words = txt.split(/\s+/).filter(Boolean);
+    var wpl = lines.length ? words.length / lines.length : 0;
+    // صفحات العنوان والمقدمات: سطور قصيرة كتير، أو نص قصير، أو من أضعف المقاطع
+    var front = (txt.length < 140) || (wpl < 9) || (sc !== null && sc <= q.weakBelow);
+    if (!front) break;
+    start++; guard++;
+  }
+  return start;
+}
+
 function fqBookCard(b) {
-  var j = fqJuristOf(b.juristId);
   var bits = [];
+  if (b.volume) bits.push(b.volume);
   if (b.units) bits.push(num(b.units) + ' مقطع');
-  if (b.volumes && b.volumes.length) bits.push(b.volumes.length + ' جزء');
-  if (b.quality) bits.push(b.quality);
+  if (b.ocr) bits.push('نص OCR');
   return '<button class="row-item" data-go="/sharh/b/' + encodeURIComponent(b.id) + '">' +
-    '<div class="ri-t">' + esc(b.title) + (b.partial ? ' <span class="badge warn">جزئي</span>' : '') + '</div>' +
-    '<div class="ri-s">' + esc(j ? j.name : b.juristName) + (bits.length ? ' — ' + esc(bits.join(' · ')) : '') + '</div>' +
-    '</button>';
+    '<div class="ri-t">' + esc(b.title) + '</div>' +
+    '<div class="ri-s">' + esc(bits.join(' · ')) + '</div></button>';
 }
 
 ROUTES.fiqh_home = function () {
   return fqLoad().then(function (f) {
-    if (!f.jurists.length) return '';
+    if (!f.jurists.length && !f.pending.length) return '';
     var cards = f.jurists.map(function (j) {
       return '<button class="row-item" data-go="/sharh/j/' + encodeURIComponent(j.id) + '">' +
-        '<div class="ri-t">' + esc(j.name) + '</div>' +
-        '<div class="ri-s">' + (j.madhhab ? esc(j.madhhab) : '') +
-        (j.diedAh ? (j.madhhab ? ' · ' : '') + 'ت ' + esc(String(j.diedAh)) + 'هـ' : '') +
-        ' — ' + j.books.length + ' مؤلف</div></button>';
+        '<div class="ri-t">' + esc(j.name) + (j.verified ? '' : ' <span class="badge warn">تحقق جزئي</span>') + '</div>' +
+        '<div class="ri-s">' + (j.specialty ? esc(j.specialty) : '') +
+        (j.specialty ? ' — ' : '') + j.books.length + ' مؤلف</div></button>';
     }).join('');
+    var pending = '';
+    if (f.pending.length) {
+      pending = '<div class="sect-title" style="margin-top:14px"><b>' + f.pending.length + '</b> فقيه لسه من غير نص</div>' +
+        '<div class="screen-pad">' + f.pending.map(function (p) {
+          return '<div class="row-item pending"><div class="ri-t">' + esc(p.name || '') +
+            (p.specialty ? ' <span class="badge">' + esc(p.specialty) + '</span>' : '') + '</div>' +
+            '<div class="ri-s">' + esc(p.note || 'لم يُعثر بعد على نسخة بنص قابل للقراءة') +
+            ' <span class="tag-pending">قيد الاستكمال</span></div></div>';
+        }).join('') + '</div>';
+    }
     return '<div class="sect-title"><b>' + f.jurists.length + '</b> فقيه قانون · ' + f.books.length + ' مؤلف</div>' +
-      '<div class="screen-pad">' + cards + '</div>';
+      '<div class="screen-pad">' + cards + '</div>' + pending;
   }).catch(function () { return ''; });
 };
 
@@ -1205,46 +1280,59 @@ ROUTES.sharh_jurist = function (r) {
   return fqLoad().then(function () {
     var j = fqJuristOf(id);
     if (!j) return '<div class="empty"><b>الفقيه مش موجود</b><button class="btn gold" data-go="/sharh" style="margin-top:12px">رجوع للمكتبة</button></div>';
-    CURRENT.title = j.name; CURRENT.sub = j.madhhab || 'فقهاء القانون';
+    CURRENT.title = j.name; CURRENT.sub = j.specialty || 'فقهاء القانون';
     var head = '<div class="card">' +
       (j.full ? '<div class="card-h"><h2>' + esc(j.full) + '</h2></div>' : '') +
-      '<div class="hint" style="padding:0 2px">' +
-      (j.madhhab ? esc(j.madhhab) : '') + (j.diedAh ? ' · ت ' + esc(String(j.diedAh)) + 'هـ' + (j.diedCe ? ' (' + esc(String(j.diedCe)) + 'م)' : '') : '') +
-      '</div>' +
+      (j.specialty ? '<div class="hint" style="padding:0 2px">' + esc(j.specialty) + '</div>' : '') +
+      (j.role ? '<div class="book-t" style="margin-top:8px;font-size:14.5px">' + esc(j.role) + '</div>' : '') +
       (j.bio ? '<div class="book-t" style="margin-top:8px">' + esc(j.bio) + '</div>' : '') + '</div>';
-    var list = j.books.length ? j.books.map(fqBookCard).join('') : '<div class="empty">مفيش مؤلفات مضافة للفقيه ده.</div>';
+    var list = j.books.length ? j.books.map(fqBookCard).join('') : '<div class="empty">مفيش مؤلفات مضافة للفقيه ده بعد.<span class="tag-pending">قيد الاستكمال</span></div>';
     return head + '<div class="sect-title"><b>' + j.books.length + '</b> مؤلف</div><div class="screen-pad">' + list + '</div>';
   });
 };
 
 ROUTES.sharh_book = function (r) {
   var id = r.args[1];
+  var explicitIdx = (r.args.length > 2 && r.args[2] !== undefined && r.args[2] !== '');
   var idx = parseInt(r.args[2] || '0', 10);
   if (isNaN(idx) || idx < 0) idx = 0;
-  var units = [];
+  var units = [], toc = [];
   return fqLoad().then(function () {
     var b = fqBookOf(id);
     CURRENT.title = b ? b.title : 'كتاب';
-    CURRENT.sub = b ? (fqJuristOf(b.juristId) || {}).name || '' : '';
-    var path = DATA + (b && b.file ? b.file : ('fiqh/books/' + id + '.json'));
+    CURRENT.sub = b ? ((fqJuristOf(b.juristId) || {}).name || '') : '';
+    var path = DATA + (b && b.file ? b.file : ('lawfiqh/books/' + id + '.json'));
     return getJSON(path).then(function (raw) {
       units = fqUnits(raw);
       if (!units.length) return '<div class="empty"><b>الكتاب فاضي</b>الملف اتفتح بس مفيش مقاطع نصية جواه.</div>';
+      toc = fqToc(raw, units);
+      var q = fqQuality(units);
+      if (!explicitIdx) idx = fqFirstGood(units, toc, q);
       if (idx >= units.length) idx = units.length - 1;
+      var weak = (q.scores[idx] !== null && q.scores[idx] <= q.weakBelow);
       var u = units[idx];
       var prev = idx > 0 ? '<button class="btn" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + (idx - 1) + '">السابق</button>' : '<span></span>';
       var next = idx < units.length - 1 ? '<button class="btn gold" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + (idx + 1) + '">التالي</button>' : '<span></span>';
-      var meta = [];
-      if (b) { if (b.partial) meta.push('جزئي'); if (b.edition) meta.push(b.edition); if (b.publisher) meta.push(b.publisher); }
+      var badges = '';
+      if (b && b.volume) badges += '<span class="badge">' + esc(b.volume) + '</span>';
+      if (b && b.ocr) badges += '<span class="badge warn">نص OCR</span>';
       return '<div class="card" style="margin-top:8px">' +
-        '<div class="card-h"><h2>' + esc(u.title || ('مقطع ' + (idx + 1))) + '</h2>' + (u.meta ? '<span class="badge">' + esc(u.meta) + '</span>' : '') + '</div>' +
+        '<div class="card-h"><h2>' + esc((b && b.title) || '') + '</h2>' + badges + '</div>' +
+        fqOcrNote(b) +
+        (b && (b.qualityLevel || b.quoteReady) ? '<div class="meta-rows">' +
+          (b.qualityLevel ? '<div><span class="k">جودة النص</span><span class="v">' + esc(b.qualityLevel) + '</span></div>' : '') +
+          (b.quoteReady ? '<div><span class="k">الاقتباس الحرفي</span><span class="v">' + esc(b.quoteReady) +
+            (b.quoteReason ? ' — ' + esc(b.quoteReason) : '') + '</span></div>' : '') +
+          (b.pages ? '<div><span class="k">الصفحات</span><span class="v">' + esc(b.pages) + '</span></div>' : '') +
+          '</div>' : '') +
+        '<div class="book-h2">' + esc(u.title || ('مقطع ' + (idx + 1))) + (u.meta ? ' <span class="badge">' + esc(u.meta) + '</span>' : '') + '</div>' +
+        (weak ? '<div class="ocr-note weak">النص في المقطع ده أضعف من باقي الكتاب — استخراج آلي، راجعه في الأصل قبل الاعتماد عليه.</div>' : '') +
         '<div class="book-t">' + esc(u.text) + '</div>' +
-        (meta.length ? '<div class="hint" style="margin-top:10px">' + esc(meta.join(' · ')) + '</div>' : '') +
         '<div class="book-nav">' + prev + '<span class="hint">' + num(idx + 1) + ' / ' + num(units.length) + '</span>' + next + '</div>' +
         '</div>' +
-        '<details class="toc" id="tocBox" style="margin:12px"><summary>الفهرس (' + num(units.length) + ')</summary>' +
+        (toc.length ? '<details class="toc" id="tocBox" style="margin:12px"><summary>الفهرس (' + num(toc.length) + ')</summary>' +
         '<input class="field toc-q" id="tocQ" placeholder="دوّر في الفهرس…" autocomplete="off">' +
-        '<div class="toc-list" id="tocList"></div></details>';
+        '<div class="toc-list" id="tocList"></div></details>' : '');
     }).then(function (html) {
       CURRENT.after = function () {
         var box = $('#tocBox'), q = $('#tocQ'), list = $('#tocList');
@@ -1253,12 +1341,11 @@ ROUTES.sharh_book = function (r) {
         function paint(filter) {
           var f = norm(filter || '');
           var shown = 0, out = '';
-          for (var i = 0; i < units.length && shown < LIMIT; i++) {
-            var t = units[i].title || ('مقطع ' + (i + 1));
-            if (f && norm(t).indexOf(f) < 0 && norm(units[i].text).indexOf(f) < 0) continue;
+          for (var i = 0; i < toc.length && shown < LIMIT; i++) {
+            if (f && norm(toc[i].title).indexOf(f) < 0) continue;
             shown++;
-            out += '<button class="toc-i' + (i === idx ? ' on' : '') + '" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + i + '">' +
-              esc(t) + '</button>';
+            out += '<button class="toc-i' + (toc[i].idx === idx ? ' on' : '') + '" data-go="/sharh/b/' + encodeURIComponent(id) + '/' + toc[i].idx + '">' +
+              esc(toc[i].title) + '</button>';
           }
           if (!shown) out = '<div class="empty" style="padding:14px">مفيش نتائج في الفهرس.</div>';
           else if (shown >= LIMIT) out += '<div class="hint" style="padding:8px 4px">بيتم عرض أول ' + LIMIT + ' نتيجة — اكتب في البحث لتضييق النتائج.</div>';
