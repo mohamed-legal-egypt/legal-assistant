@@ -1,0 +1,28 @@
+name: egylex-publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site into repo root
+        run: |
+          set -e
+          ls -la egylex-site-*.zip
+          mkdir -p /tmp/site
+          unzip -o -q egylex-site-*.zip -d /tmp/site
+          rm -f egylex-site-*.zip
+          rm -f /tmp/site/README.md
+          cp -a /tmp/site/. .
+          ls -la
+      - name: Commit
+        run: |
+          git config user.name "egylex-bot"
+          git config user.email "egylex-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "EGYLEX: نشر واجهة التطبيق الجديدة" || echo "no changes"
+          git pull --rebase origin main || true
+          git push
