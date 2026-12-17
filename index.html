@@ -1,398 +1,52 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مساعدك في القانون المصري</title>
-<meta name="description" content="مساعدك القانوني: بحث موثّق في القانون المصري">
+<title>EGYLEX AI — مساعدك في القانون المصري</title>
+<meta name="description" content="EGYLEX AI: بحث موثّق في القانون المصري — مواد القوانين، الشروح، أحكام النقض، الجريدة الرسمية.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#071a3f">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#080e1a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Legal">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EGYLEX AI">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css">
-<style>html,body{margin:0;background:#0a1124}</style>
-<script>window.__STANDALONE__=true</script>
+<link rel="preload" href="assets/fonts/noto-naskh.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/egylex.css">
 </head>
-<body><div id="root"></div>
-<a id="gz-chip" href="gazette/" style="display:none;position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:calc(54px + env(safe-area-inset-left,0px));z-index:99999;padding:9px 14px;border-radius:999px;background:#9a7b2f;color:#fff;font:600 13px/1 system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.28)">الجريدة الرسمية</a>
-<a id="kb-chip" href="reference3.html" style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:99999;padding:9px 14px;border-radius:999px;background:#1f6f4a;color:#fff;font:600 13px/1 system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.28)">تحليل الوقائع</a>
+<body>
 
-<style>
-  html:not(.la-open) .la-share{display:none !important}
-  #la-more{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));z-index:99998;
-    width:34px;height:34px;border-radius:50%;border:1px solid #2b4272;background:#0d2550;color:#dfe8ff;
-    font:700 18px/1 system-ui,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;
-    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0}
-  #la-more:active{background:#16346b}
-  html.la-open #la-more{background:#1f6f4a;border-color:#1f6f4a;color:#fff}
-</style>
-<button id="la-more" type="button" aria-label="خيارات المشاركة" title="خيارات المشاركة">&#8943;</button>
-<script>
-(function(){
-  var b=document.getElementById('la-more');
-  if(!b) return;
-  b.addEventListener('click', function(ev){
-    ev.preventDefault(); ev.stopPropagation();
-    var r=document.documentElement;
-    r.classList.toggle('la-open');
-    b.textContent = r.classList.contains('la-open') ? '\u00D7' : '\u22EF';
-  });
-})();
-</script>
-<script>
-(function(){
-  /* بصمة كلمة السر الأصلية: SHA-256 ست عشري. فارغة = القفل غير مفعّل. */
-  var GATE_HASH = "9d37d88c922818b09242a1200887ea235f0bc65ba6aaf4b89ef9946c3110b310";
-  /* بصمة كود الاسترجاع: SHA-256 ست عشري. فارغة = لا يوجد استرجاع. */
-  var REC_HASH = "12888fa08c6bc7ee5617a734c0bac05ef2f77c961cd7a77425725cc9734d6d39";
-  var KEY = "lg_gate_ok";
-  var KEY2 = "lg_gate_pw2";
-  var root = document.getElementById("root");
-  var ST = "width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b4272;background:#0d2550;color:#fff;font-size:16px;text-align:center";
-  var BT = "width:100%;padding:14px;border:0;border-radius:12px;background:#2f6fed;color:#fff;font-size:16px;font-weight:600;margin-top:12px";
-  var ER = "color:#ff8a8a;font-size:13px;min-height:18px;margin-top:10px";
-  var LK = "font-size:13px;color:#8fb4ff;margin-top:16px;cursor:pointer;text-decoration:underline";
-  var HD = "font-size:20px;font-weight:700;margin-bottom:6px";
-  var SB = "font-size:13px;opacity:.7;margin-bottom:22px;line-height:1.7";
+<div id="app">
+  <header class="hdr">
+    <div class="hdr-row">
+      <button class="hdr-btn" id="btnMore" type="button" aria-label="المزيد">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg>
+      </button>
+      <div class="hdr-title" id="hdrTitle">EGYLEX AI<small id="hdrSub">مساعدك في القانون المصري</small></div>
+      <button class="hdr-btn" id="btnBack" type="button" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <div class="brandbar" id="brandbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d9bc63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17"/><path d="M8 20.5h8"/><path d="M4 7h16"/><path d="M6.5 7 3.5 13a3 3 0 0 0 6 0z"/><path d="M17.5 7l-3 6a3 3 0 0 0 6 0z"/><circle cx="12" cy="4.2" r="1.3" fill="#d9bc63" stroke="none"/></svg>
+        <b>EGYLEX AI</b>
+      </div>
+      <button class="moon-btn" id="btnTheme" type="button" aria-label="الوضع الليلي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
 
+  <main id="view" aria-live="polite"></main>
 
-  /* ---- قسم الجريدة الرسمية والقرارات: تاب حقيقى داخل شريط تابات التطبيق ---- */
-  var GZ_SECS=[["all","\u{1F4F0}","الجريدة الرسمية"],["ministerial","\u{1F4CB}","القرارات الوزارية"],["presidential","\u{1F58B}\uFE0F","قرارات رئيس الجمهورية"]];
-  function gzSrc(sec){ return "gazette/" + (sec && sec !== "all" ? "#" + sec : ""); }
-  function gzOpen(sec){
-    var o = document.getElementById("gz-ov");
-    var src = gzSrc(sec);
-    if (o) {
-      var fr0 = o.querySelector("iframe");
-      if (fr0 && fr0.getAttribute("src") !== src) fr0.src = src;
-      o.style.display = "flex";
-      return;
-    }
-    o = document.createElement("div");
-    o.id = "gz-ov";
-    o.style.cssText = "position:fixed;inset:0;z-index:100000;background:#071a3f;display:flex;flex-direction:column";
-    var bar = document.createElement("div");
-    bar.style.cssText = "flex:0 0 auto;display:flex;align-items:center;gap:10px;background:#0d2550;color:#fff;font:600 14px system-ui,Tahoma,sans-serif;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px));box-shadow:0 2px 10px rgba(0,0,0,.35);position:relative;z-index:3";
-    var t = document.createElement("span"); t.textContent = "الجريدة الرسمية والقرارات"; t.style.flex = "1";
-    var x = document.createElement("button");
-    x.textContent = "رجوع";
-    x.style.cssText = "border:0;border-radius:10px;min-width:76px;min-height:42px;padding:10px 16px;background:#2f6fed;color:#fff;font:700 14px system-ui,Tahoma,sans-serif;cursor:pointer";
-    x.onclick = function(){ gzClose(); };
-    bar.appendChild(t); bar.appendChild(x);
-    var fr = document.createElement("iframe");
-    fr.src = src; fr.style.cssText = "flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#fbf9f4";
-    fr.title = "الجريدة الرسمية";
-    o.appendChild(bar); o.appendChild(fr); document.body.appendChild(o);
-    try { history.pushState({gz:1}, ""); } catch(e){}
-  }
-  function gzClose(){
-    var o = document.getElementById("gz-ov");
-    if (o) o.style.display = "none";
-    try { if (history.state && history.state.gz) history.back(); } catch(e){}
-  }
-  window.addEventListener("popstate", function(){
-    var o = document.getElementById("gz-ov");
-    if (o && o.style.display !== "none") o.style.display = "none";
-  });
-  function gzLabel(el){
-    var t = (el.textContent || "").replace(/[^\u0621-\u064A]/g, "");
-    return t;
-  }
-  function gzClone(base, icon, label, sec, id){
-    var c = base.cloneNode(true);
-    c.removeAttribute("href");
-    c.classList.remove("la-on");
-    c.classList.add("la-sec");
-    if (id) c.id = id;
-    var ic = c.querySelector(".la-ic");
-    if (ic) ic.textContent = icon;
-    var set = false, kids = c.childNodes;
-    for (var i = kids.length - 1; i >= 0; i--){
-      if (kids[i].nodeType === 3 && (kids[i].textContent || "").trim()){
-        kids[i].textContent = " " + label; set = true; break;
-      }
-    }
-    if (!set) c.textContent = label;
-    c.style.cursor = "pointer";
-    c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); gzOpen(sec); };
-    return c;
-  }
-  function gzInject(){
-    if (document.getElementById("gz-tab")) return true;
-    var cands = document.querySelectorAll("button,[role=tab],[role=button],a,li,div");
-    var base = null, nav = null;
-    for (var i = 0; i < cands.length; i++){
-      var el = cands[i];
-      if (el.children.length > 3) continue;
-      var lab = gzLabel(el);
-      if (lab !== "القوانين" && lab !== "الأحكام" && lab !== "بحث") continue;
-      if (!el.parentNode || el.parentNode.children.length < 2) continue;
-      base = el; nav = el.parentNode; break;
-    }
-    if (!base) return false;
-    for (var k = 0; k < GZ_SECS.length; k++){
-      var s = GZ_SECS[k];
-      nav.appendChild(gzClone(base, s[1], s[2], s[0], k === 0 ? "gz-tab" : "gz-tab-" + s[0]));
-    }
-    var chip = document.getElementById("gz-chip");
-    if (chip) chip.style.display = "none";
-    return true;
-  }
-  /* ---- بعد الضغط على «تصفح» تظهر مواد القانون أسفل القائمة: ننزل إليها تلقائياً ---- */
-  document.addEventListener("click", function(ev){
-    var b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-    if (!b) return;
-    if ((b.textContent || "").replace(/\s+/g, " ").trim() !== "تصفح") return;
-    var before = document.querySelectorAll(".la-num").length;
-    var tries = 0;
-    var iv = setInterval(function(){
-      tries++;
-      var nums = document.querySelectorAll(".la-num");
-      if (nums.length > before){
-        clearInterval(iv);
-        var el = nums[before].closest(".la-card") || nums[before];
-        try { el.scrollIntoView({block: "start"}); } catch(e){}
-      } else if (tries > 40) clearInterval(iv);
-    }, 120);
-  }, true);
-  /* ---- تاب حقيقى فى شبكة الأيقونات: تحليل الوقائع ---- */
-  function kbInject(){
-    if (document.getElementById("kb-tab")) return true;
-    var cands = document.querySelectorAll("button,[role=tab],[role=button],a,li,div");
-    var base = null, nav = null;
-    for (var i = 0; i < cands.length; i++){
-      var el = cands[i];
-      if (el.children.length > 3) continue;
-      var lab = gzLabel(el);
-      if (lab !== "القوانين" && lab !== "الأحكام" && lab !== "بحث") continue;
-      if (!el.parentNode || el.parentNode.children.length < 2) continue;
-      base = el; nav = el.parentNode; break;
-    }
-    if (!base) return false;
-    var c = gzClone(base, "\u{1F52C}", "تحليل الوقائع", "kb", "kb-tab");
-    c.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); location.href = "reference3.html"; };
-    nav.appendChild(c);
-    var chip = document.getElementById("kb-chip");
-    if (chip) chip.style.display = "none";
-    return true;
-  }
-  var kbTries = 0;
-  var kbTimer = setInterval(function(){
-    kbTries++;
-    if (kbInject() || kbTries > 1200) clearInterval(kbTimer);
-  }, 500);
-  /* ---- أدوات جديدة + ترتيب الشبكة في مجموعات ---- */
-  var TL=[["\u{1F5C2}\uFE0F","قضاياي","tools/cases.html","tl-cases"],["\u2705","مدقق الاستشهاد","tools/cite.html","tl-cite"],["\u23F1\uFE0F","حاسبة المواعيد والتقادم","tools/calc.html","tl-calc"],["\u{1F5C3}\uFE0F","قاعدة القضايا","tools/db.html","tl-db"]];
-  var GR=[["المراجع والبحث",["بحث","القوانين","الأحكام","الجريدة الرسمية","القرارات الوزارية","قرارات رئيس الجمهورية"]],["العمل على القضية",["مذكرة","التحقيق","الأسباب","تحليل الوقائع","قضاياي","قاعدة القضايا","مكتبي"]],["أدوات",["المواعيد","حاسبة المواعيد والتقادم","مدقق الاستشهاد"]]];
-  function toolsInject(){
-    var kb=document.getElementById("kb-tab"); if(!kb) return false;
-    var nav=kb.parentNode;
-    if(!document.getElementById("tl-calc")){
-      TL.forEach(function(t){
-        var c=gzClone(kb,t[0],t[1],"tl",t[3]);
-        c.classList.remove("la-sec"); c.classList.add("la-sec");
-        c.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); location.href=t[2]; };
-        nav.appendChild(c);
-      });
-    }
-    var st=document.getElementById("la-grp-css");
-    if(!st){ st=document.createElement("style"); st.id="la-grp-css";
-      st.textContent=".la-nav{grid-template-rows:none!important;grid-auto-rows:auto!important}.la-nav{grid-template-columns:repeat(3,1fr)!important}.la-nav>.la-tab{min-height:72px;border:1px solid rgba(154,123,47,.28)!important;background:rgba(154,123,47,.06)!important}.la-nav>.la-tab.la-on{border-color:rgba(154,123,47,.6)!important;background:rgba(154,123,47,.16)!important}.la-grp{grid-column:1/-1;font-size:12px;font-weight:700;opacity:.7;padding:8px 4px 2px;letter-spacing:0}";
-      document.head.appendChild(st); }
-    var idx=0;
-    GR.forEach(function(g,gi){
-      var h=document.getElementById("la-grp-"+gi);
-      if(!h){ h=document.createElement("div"); h.id="la-grp-"+gi; h.className="la-grp"; h.textContent=g[0]; nav.appendChild(h); }
-      h.style.order=String(idx++);
-      g[1].forEach(function(lab){
-        var kids=nav.children;
-        for(var i=0;i<kids.length;i++){
-          if(kids[i].classList.contains("la-grp")) continue;
-          if(gzLabel(kids[i])===lab.replace(/[^\u0621-\u064A]/g,"")){ kids[i].style.order=String(idx++); break; }
-        }
-      });
-    });
-    return true;
-  }
-  setInterval(toolsInject,700);
-  var gzTries = 0;
-  var gzTimer = setInterval(function(){
-    gzTries++;
-    if (gzInject() || gzTries > 1200) clearInterval(gzTimer);
-  }, 500);
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
 
-  function loadApp(){
-    var g = document.getElementById("gate");
-    if (g && g.parentNode) g.parentNode.removeChild(g);
-    var chip = document.getElementById("gz-chip");
-    if (chip) chip.style.display = "block";
-    setTimeout(gzInject, 800);
-    root.style.display = "";
-    var s = document.createElement("script");
-    s.type = "module";
-    s.src = "app.js";
-    document.body.appendChild(s);
-  }
+<div id="gate"></div>
+<div id="toasts"></div>
 
-  function hex(buf){
-    var b = new Uint8Array(buf), out = "";
-    for (var i=0;i<b.length;i++){ out += ("00"+b[i].toString(16)).slice(-2); }
-    return out;
-  }
-
-  function digest(txt){
-    if (window.crypto && crypto.subtle && crypto.subtle.digest){
-      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(hex);
-    }
-    return Promise.reject(new Error("no-subtle"));
-  }
-
-  function normCode(v){
-    var s = (v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    s = s.replace(/O/g, "0").replace(/[IL]/g, "1");
-    return s;
-  }
-
-  function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-  function lss(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
-
-  if (!GATE_HASH) { loadApp(); return; }
-  var pw2 = ls(KEY2);
-  var ok = ls(KEY);
-  if (ok && (ok === GATE_HASH || (pw2 && ok === pw2))) { loadApp(); return; }
-
-  root.style.display = "none";
-  var wrap = document.createElement("div");
-  wrap.id = "gate";
-  wrap.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#071a3f;color:#f4f6fb;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;padding:24px");
-  document.body.appendChild(wrap);
-
-  function panel(html){
-    wrap.innerHTML = '<div style="width:100%;max-width:340px;text-align:center">' + html + '</div>';
-  }
-  function el(id){ return document.getElementById(id); }
-
-  function screenLogin(){
-    panel('<div style="'+HD+'">مساعدك القانوني</div>'
-      + '<div style="'+SB+'">أدخل كلمة السر للدخول</div>'
-      + '<input id="gate-pw" type="password" inputmode="text" autocomplete="current-password" style="'+ST+'" />'
-      + '<div id="gate-err" style="'+ER+'"></div>'
-      + '<button id="gate-go" style="'+BT+'">دخول</button>'
-      + (REC_HASH ? '<div id="gate-forgot" style="'+LK+'">نسيت كلمة السر؟</div>' : '')
-      + '<div style="font-size:11px;opacity:.5;margin-top:18px;line-height:1.7">الحماية على مستوى المتصفح فقط.</div>');
-    var inp = el("gate-pw"), err = el("gate-err"), btn = el("gate-go");
-    function go(){
-      var v = inp.value || "";
-      if (!v) { err.textContent = "اكتب كلمة السر"; return; }
-      btn.disabled = true; err.textContent = "";
-      digest(v).then(function(h){
-        var p2 = ls(KEY2);
-        if (h === GATE_HASH || (p2 && h === p2)){
-          lss(KEY, h); loadApp();
-        } else {
-          err.textContent = "كلمة السر غير صحيحة";
-          btn.disabled = false; inp.value = ""; inp.focus();
-        }
-      }).catch(function(){
-        err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
-        btn.disabled = false;
-      });
-    }
-    btn.addEventListener("click", go);
-    inp.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
-    var f = el("gate-forgot");
-    if (f) f.addEventListener("click", screenCode);
-    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
-  }
-
-  function screenCode(){
-    panel('<div style="'+HD+'">استرجاع كلمة السر</div>'
-      + '<div style="'+SB+'">اكتب كود الاسترجاع الطويل اللي حفظته</div>'
-      + '<input id="gate-code" type="text" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" style="'+ST+'" />'
-      + '<div id="gate-err" style="'+ER+'"></div>'
-      + '<button id="gate-go" style="'+BT+'">تحقق</button>'
-      + '<div id="gate-back" style="'+LK+'">رجوع</div>');
-    var inp = el("gate-code"), err = el("gate-err"), btn = el("gate-go");
-    function go(){
-      var v = normCode(inp.value);
-      if (v.length < 8) { err.textContent = "الكود قصير"; return; }
-      btn.disabled = true; err.textContent = "";
-      digest(v).then(function(h){
-        if (h === REC_HASH){ screenNew(); }
-        else {
-          err.textContent = "الكود غير صحيح";
-          btn.disabled = false; inp.value = ""; inp.focus();
-        }
-      }).catch(function(){
-        err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
-        btn.disabled = false;
-      });
-    }
-    btn.addEventListener("click", go);
-    inp.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
-    el("gate-back").addEventListener("click", screenLogin);
-    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
-  }
-
-  function screenNew(){
-    panel('<div style="'+HD+'">كلمة سر جديدة</div>'
-      + '<div style="'+SB+'">اكتب كلمة السر الجديدة مرتين</div>'
-      + '<input id="gate-np1" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة" style="'+ST+'" />'
-      + '<div style="height:10px"></div>'
-      + '<input id="gate-np2" type="password" autocomplete="new-password" placeholder="تأكيد كلمة السر" style="'+ST+'" />'
-      + '<div id="gate-err" style="'+ER+'"></div>'
-      + '<button id="gate-go" style="'+BT+'">حفظ ودخول</button>'
-      + '<div style="font-size:11px;opacity:.5;margin-top:18px;line-height:1.7">كلمة السر الجديدة تتحفظ على الجهاز ده بس. لو عايزها على جهاز تاني، استخدم كود الاسترجاع هناك برضه.</div>');
-    var a = el("gate-np1"), b = el("gate-np2"), err = el("gate-err"), btn = el("gate-go");
-    function go(){
-      var v1 = a.value || "", v2 = b.value || "";
-      if (v1.length < 8) { err.textContent = "كلمة السر لازم 8 حروف أو أرقام على الأقل"; return; }
-      if (v1 !== v2) { err.textContent = "كلمتا السر غير متطابقتين"; return; }
-      btn.disabled = true; err.textContent = "";
-      digest(v1).then(function(h){
-        lss(KEY2, h); lss(KEY, h); loadApp();
-      }).catch(function(){
-        err.textContent = "المتصفح لا يدعم التحقق هنا، افتح الرابط على https";
-        btn.disabled = false;
-      });
-    }
-    btn.addEventListener("click", go);
-    b.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
-    setTimeout(function(){ try{ a.focus(); }catch(e){} }, 250);
-  }
-
-  screenLogin();
-})();
-</script>
-
-<script>
-(function(){
-  function mount(){
-    var host=document.querySelector('.la-top');
-    if(!host) return false;
-    if(document.getElementById('la-net')) return true;
-    var s=document.createElement('span');
-    s.id='la-net'; s.className='la-net'; s.setAttribute('aria-live','polite');
-    host.appendChild(s);
-    function upd(){
-      var on=navigator.onLine!==false;
-      s.innerHTML='<i class="la-dot'+(on?' on':'')+'"></i>'+(on?'\u0645\u062a\u0635\u0644':'\u063a\u064a\u0631 \u0645\u062a\u0635\u0644');
-      s.title=on?'\u0645\u062a\u0635\u0644':'\u063a\u064a\u0631 \u0645\u062a\u0635\u0644';
-    }
-    upd();
-    window.addEventListener('online',upd);
-    window.addEventListener('offline',upd);
-    return true;
-  }
-  var n=0;
-  var t=setInterval(function(){ n++; if(mount()||n>240) clearInterval(t); },500);
-})();
-</script>
-<script src="review-notice.js"></script>
-<script src="edit.js"></script>
-</body></html>
+<script src="assets/app.js"></script>
+</body>
+</html>
