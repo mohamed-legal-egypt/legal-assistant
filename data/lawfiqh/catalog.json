@@ -1,10 +1,10 @@
 {
  "schema": "egylex-lawfiqh-catalog/1",
  "generated": "2026-12-17",
- "jurists": 3,
- "books": 14,
- "total_units": 10108,
- "total_chars": 23973357,
+ "jurists": 7,
+ "books": 18,
+ "total_units": 11425,
+ "total_chars": 27301666,
  "all_ocr": true,
  "pending_jurists": [
   {
@@ -38,21 +38,6 @@
    "note": "لم يُعثر بعد"
   },
   {
-   "name": "أحمد أبو الوفا",
-   "specialty": "مرافعات",
-   "note": "لم يُعثر بعد"
-  },
-  {
-   "name": "فتحي والي",
-   "specialty": "إثبات/مرافعات",
-   "note": "لم يُعثر بعد"
-  },
-  {
-   "name": "سليمان الطماوي",
-   "specialty": "إداري",
-   "note": "على archive.org: نظرية التعسف في استعمال السلطة (بلا نص OCR)"
-  },
-  {
    "name": "محمود حلمي",
    "specialty": "إداري",
    "note": "لم يُعثر بعد"
@@ -60,11 +45,6 @@
   {
    "name": "محمد فؤاد مهنا",
    "specialty": "إداري",
-   "note": "لم يُعثر بعد"
-  },
-  {
-   "name": "عبد الحميد متولي",
-   "specialty": "دستوري",
    "note": "لم يُعثر بعد"
   },
   {
@@ -390,7 +370,7 @@
    "author_id": "surur",
    "units": 395,
    "chars": 999167,
-   "toc_entries": 0,
+   "toc_entries": 126,
    "ocr": true,
    "quality": "كامل (OCR)",
    "quality_level": "OCR منضّف (tesseract ara عند ٢٠٠ نقطة/بوصة + إزالة رؤوس الصفحات المتكررة وأرقامها والأسطر غير العربية)",
@@ -402,6 +382,94 @@
     "library": "نقابة المحامين المصرية (egyls.com)",
     "url": "https://egyls.com/wp-content/uploads/2020/12/القانون-الجزائي-الدستوري.pdf",
     "note": "PDF صور بلا طبقة نص — OCR محلي بـtesseract (ara) عند ٢٠٠ نقطة/بوصة"
+   }
+  },
+  {
+   "book_id": "tamawi-taasof",
+   "title_ar": "نظرية التعسف في استعمال السلطة",
+   "volume_label": "كامل",
+   "author_id": "tamawi",
+   "units": 250,
+   "chars": 631451,
+   "toc_entries": 0,
+   "ocr": true,
+   "quality": "كامل (OCR)",
+   "quality_level": "OCR خام (مسح أرشيف الإنترنت، بلا تنضيف)",
+   "quote_ready": "لا",
+   "quote_ready_reason": "أخطاء OCR متفرقة؛ يصلح للبحث والقراءة لا للاقتباس الحرفي",
+   "file": "lawfiqh/books/tamawi-taasof.json",
+   "bytes": 1131874,
+   "source": {
+    "library": "archive.org",
+    "item": "temmawi",
+    "url": "https://archive.org/details/temmawi",
+    "note": "نص OCR من أرشيف الإنترنت (بلا تنضيف يدوي)"
+   }
+  },
+  {
+   "book_id": "wali-tahkim",
+   "title_ar": "قانون التحكيم في النظرية والتطبيق",
+   "volume_label": "كامل",
+   "author_id": "wali",
+   "units": 449,
+   "chars": 1136571,
+   "toc_entries": 0,
+   "ocr": true,
+   "quality": "كامل (OCR)",
+   "quality_level": "OCR خام (مسح أرشيف الإنترنت، بلا تنضيف)",
+   "quote_ready": "لا",
+   "quote_ready_reason": "أخطاء OCR متفرقة؛ يصلح للبحث والقراءة لا للاقتباس الحرفي",
+   "file": "lawfiqh/books/wali-tahkim.json",
+   "bytes": 2050750,
+   "source": {
+    "library": "archive.org",
+    "item": "00_20250812",
+    "url": "https://archive.org/details/00_20250812",
+    "note": "نص OCR من أرشيف الإنترنت (بلا تنضيف يدوي)"
+   }
+  },
+  {
+   "book_id": "abualwafa-marafaat",
+   "title_ar": "التعليق على نصوص قانون المرافعات — القواعد العامة في التنفيذ",
+   "volume_label": "كامل",
+   "author_id": "abu-alwafa",
+   "units": 359,
+   "chars": 907363,
+   "toc_entries": 0,
+   "ocr": true,
+   "quality": "كامل (OCR ضعيف)",
+   "quality_level": "OCR ضعيف (مسح أرشيف الإنترنت — أخطاء حروف كثيرة، يصلح للبحث لا للقراءة المتصلة)",
+   "quote_ready": "لا",
+   "quote_ready_reason": "أخطاء OCR كثيفة؛ يلزم إعادة OCR من PDF أو مقابلة بالأصل",
+   "file": "lawfiqh/books/abualwafa-marafaat.json",
+   "bytes": 1663001,
+   "source": {
+    "library": "archive.org (مكتبة الإسكندرية)",
+    "item": "AAlexandrina-049184",
+    "url": "https://archive.org/details/AAlexandrina-049184",
+    "note": "نص OCR من المسح نفسه؛ جودة ضعيفة (أخطاء حروف كثيرة)"
+   }
+  },
+  {
+   "book_id": "mutawali-dusturi",
+   "title_ar": "القانون الدستوري والنظم السياسية",
+   "volume_label": "كامل",
+   "author_id": "mutawali",
+   "units": 259,
+   "chars": 652924,
+   "toc_entries": 0,
+   "ocr": true,
+   "quality": "كامل (OCR ضعيف)",
+   "quality_level": "OCR ضعيف (مسح أرشيف الإنترنت — أخطاء حروف كثيرة، يصلح للبحث لا للقراءة المتصلة)",
+   "quote_ready": "لا",
+   "quote_ready_reason": "أخطاء OCR كثيفة؛ يلزم إعادة OCR من PDF أو مقابلة بالأصل",
+   "file": "lawfiqh/books/mutawali-dusturi.json",
+   "bytes": 1190297,
+   "source": {
+    "library": "archive.org (مكتبة الإسكندرية)",
+    "item": "AAlexandrina-134421",
+    "url": "https://archive.org/details/AAlexandrina-134421",
+    "note": "نص OCR من المسح نفسه؛ جودة ضعيفة"
    }
   }
  ],
