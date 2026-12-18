@@ -1,0 +1,834 @@
+{
+ "law_id": "eg-ps-syriac-2003",
+ "name": "قانون الأحوال الشخصية للسريان الأرثوذكس لسنة 2003",
+ "number": "",
+ "status": "حزمة ٢٠٢٦-١٢-١٨: نص جزئي غير رسمي، لم يُقابل على الجريدة الرسمية — 103 مادة",
+ "source": "https://mizanai.vercel.app/laws/syriac_ps",
+ "layer": "netnew",
+ "articles": [
+  {
+   "label": "1",
+   "text": "تسمى هذه الأحكام أحكام الأحوال الشخصية للسريان الأرثوذكس.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "2",
+   "text": "تسري هذه الأحكام على كافة الأشخاص التابعين للكنيسة السريانية الأرثوذكسية بغض النظر إلى تابعيتهم، وتسري على العقود الجارية كافة بين زوجين سريانيين أرثوذكسيين مطلقاً، أو على الزوج سريانياً أرثوذكسياً في الأصل، أو كانت أرثوذكسيته حادثة، مهما كان مذهب الزوجة، ويعتبر سريانياً أرثوذكسياً كل من ولد من أب سرياني أرثوذكسي أو اعتنق مذهب السريان الأرثوذكس متمماً الواجبات الدينية والمدنية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "3",
+   "text": "الخطبة هي وعد اختياري بالاقتران بين ذكر وأنثى غير مرتبطين بعقد سابق، والعقد هو الإيجاب والقبول بين الخطيبين بحضور كاهن وشاهدين مسيحيين عاقلين بالغين، على أن يكونا سليمي الحواس الرئيسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "4",
+   "text": "يشترط في الخطبة وعقد الزواج أن لا تقل فيهما سن الشاب عن الثامنة عشرة، وسن الفتاة عن السادسة عشرة مع مراعاة القوانين المحلية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "5",
+   "text": "1 لا تخطب الفتاة عند بلوغها السادسة عشرة إلاّ من أبيها أو ولي أمرها. 2 يشترط في الخطبة والزواج موافقة الخطيبين الصريحة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "7",
+   "text": "يشترط في كل من الولي والوكيل أن لا تقل سنه عن العشرين. وأن يكون من أبناء الكنيسة عاقلاً حسن الأخلاق.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "8",
+   "text": "يصحّ للقسيس أن يكون وكيلاً عن ابنته، ولا يصحّ أن يكون شاهداً لها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "9",
+   "text": "إذا وقعت الخطبة بعد السن الشرعية لكل من الطرفين، ولم يعيّن زمن لإجراء العقد، وجب إجراؤه بعد سنة من تاريخ الخطبة إن كان الخطيبان في بلد واحد، وإذا كانا في بلدين، فسنتين، إلاّ إذا كانت هناك حجة ظاهرة كعرض أو دَين، أو غياب بعيد ناتج عن ضرورة، فتقدّر المحكمة الكنسية مدة مناسبة بحسب الأحوال.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "10",
+   "text": "لا تخول الخطبة أحد الخطيبين حق الادعاء بإكراه الآخر على الزواج وإنما تخوّله المطالبة بتحديد موعد الزواج وتنفيذه، وعند استنكافه منه تخول الآخر الادعاء بإعادة العربون وبهدايا الخطبة وتنفيذ شرط التضمين المتفق عليه بينهما، وإن لم يكن من شرط فبالعطل والضرر تقدّرهما المحكمة الكنسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "13",
+   "text": "يحق لكل من الخطيبين أن يفسخ الخطبة غير الرسمية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "14",
+   "text": "يرد العربون وكافة الهدايا إلى الخطيب، بعد الطلب في الحالات الآتية: 1 إذا حصل الفسخ بالتراضي. 2 إذا امتنعت الخطيبة أو وليها من الانتظار بعد المدة المضروبة في المادة التاسعة. 3 الوفاة. 4 حدوث عاهة في أحد الزوجين تمنع من إتمام عقد الزواج. 5 إذا لم تكن الخطبة رسمية، ولم يتمّ عقد الزواج. 6 إذا كانت هناك أسباب مانعة من الخطبة، وكان طالب الفسخ لا يعلم بوجودها عند تقديم العربون والهدايا.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "15",
+   "text": "ترد الهدايا ويرد العربون وحده ضعفين في الحالات الآتية: 1 إذا كان الراغب في الفسخ هي الخطيبة، أو وليها وكان كل منهما أو أحدهما عالماً بالأسباب المانعة في الرجل عند الخطبة. 2 إذ امتنعت الخطيبة أو وليها من إجراء العقد في مدته المعينة في المادة التاسعة. 3 إذا كانت الخطيبة هي طالبة الفسخ بحجة الرهبنة ولم تترهب، وفي هذه الحالة يرد ما أنفق عليها حتى زمن الفسخ.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "16",
+   "text": "لا تعاد الهدايا والعربون في الحالات الآتية: 1 إذا كان الخطيب هو طالب الفسخ، وكان يعلم عند الخطبة بالسبب المانع في الخطيبة قبل تقديم الهدايا والعربون ورضي بذلك. 2 إذا امتنع الخطيب من إتمام عقد الزواج في المدة المعينة في المادة التاسعة. 3 إذا غرر الخطيب بخطيبته ثم استنكف من عقد الزواج لزمه تأدية بدل البكارة بنسبة أمثالها والتضمينات التي تقررها المحكمة، وفقدان العربون.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "17",
+   "text": "تسقط المداعاة بجميع الحقوق الناشئة عن فسخ الخطبة بمضي سنة من تاريخ الفسخ.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "18",
+   "text": "لا يصحّ عقد الزواج ما لم يقم به الكاهن المجاز لهذا الغرض من مطران الأبرشية أو نائبه في أثناء غياب الأول بعد أن يتحقق من الرضا التام وأهلية الزوجين وبقية الشروط المنصوص عليها في هذه الأحكام.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "19",
+   "text": "تمنح رخصة من مطران الأبرشية أو نائبه في غيابه بناء على استئذان كاهن طالبي الزواج، والكاهن المذكور مسؤول عن كل مخالفة تظهر في طلب الإذن في الإكليل.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "20",
+   "text": "يجري عقد الزواج بحفلة علنية، يحضرها العروسان بعد أن يؤديا الفرائض الكنسية المعتادة من اعتراف وتناول القربان المقدس، فيبارك الكاهن لهما الخاتمين والإكليلين بحضور شاهدين على الأقل بالإضافة إلى الإشبينين ولئن كان العروسان أو أحدهما أرمل.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "21",
+   "text": "لا يكفي إقرار الزوجين وحده لإثبات الزواج، بل يثبت ذلك بصك ينظمه الكاهن الذي يباركه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "22",
+   "text": "يشترط أن يكون الزوجان أو أحدهما سريانياً أرثوذكسياً.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "23",
+   "text": "إذا كان طالب الزواج من أبرشية أخرى أو بلاد غريبة، فعليه أن يقدم شهادة من مرجعه الروحي، وإذا كان أحد طالبي الزواج غير سرياني أرثوذكسي، يترتّب عليه: 1 أن يقدّم شهادة من رئاسته الروحية بعدم ارتباطه بخطبة أو زواج، وإذا استنكف فليقدم شهوداً عدولاً. 2 أن يقدم طلباً خطياً في الانضمام إلى الكنيسة السريانية الأرثوذكسية متعهداً بالخضوع لجميع فرائضها وأحكامها بحسب الأصول المقررة دينياً ومدنياً وأن يتمّ قبوله في الكنيسة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "24",
+   "text": "لا يجوز الإكليل في أيام الصيام إلاّ بإذن من مطران الأبرشية وللضرورة القصوى.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "25",
+   "text": "لا يجوز الطعن في عقد الزواج أو فسخه إلاّ للأسباب المبيّنة في باب فسخ عقد الزواج.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "26",
+   "text": "إذا انضم إلى الكنيسة السريانية الأرثوذكسية أحد الزوجين التابعين غيرها من المذاهب المسيحية دون الآخر، يبقى أمر النظر في كل خلاف زوجي بينهما عائداً إلى محكمة الطائفة التي عقدت زواجهما، أما إذا انضم إليها الزوجان كلاهما ومضت سنة على ذلك فيخضعان لأحكام محكمتها مع مراعاة القوانين المحلية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "27",
+   "text": "إذا انتقل أحد الزوجين من الكنيسة السريانية الأرثوذكسية إلى دين أو مذهب آخر فلا يسري حكم هذا الانتقال على الزوج الآخر، ويبقى خاضعاً فيما يتعلّق بعقد الزواج وموجباته وما يتفرّع عنه لاختصاص محاكم السلطة السريانية الأرثوذكسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "30",
+   "text": "إذا عقدت خطبة أو زواج بين سريانيين أرثوذكسيين بواسطة كاهن غير سرياني أرثوذكسي بوجود كاهن سرياني أرثوذكسي في المنطقة، يعتبر العقد باطلاً لا مفعول له البتة، ويطبّق على ذلك القانون العام.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "31",
+   "text": "إذا لم يتمّ عقد الخطبة أو الزواج لسريانيين أرثوذكسيين وفقاً لأحكام الكنيسة السريانية الأرثوذكسية فيعتبر باطلاً، ويؤخذ بعين الاعتبار الاتفاقات المجمعية مع الكنائس الشقيقة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "32",
+   "text": "لا تعترف الكنيسة السريانية الأرثوذكسية بعقد زواج يعقده المنتمون إليها سواء بقوة التابعية الأجنبية التي اتخذوها أو بقوة الشرائع المدنية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "33",
+   "text": "الزوجة ملزمة بمطاوعة زوجها بعد العقد، وعليها مرافقته إلى أي محل كان وإن نأى إلاّ عند الاضطرار واقتناع المحكمة الكنسية بأعذارها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "34",
+   "text": "يلتزم الزوج بالإنفاق على زوجته وأولاده القاصرين لغرض الطعام والكسوة والسكن، وكذلك الخدمة عند المرض والضعف بحسب حالته المالية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "35",
+   "text": "إذا كانت حالة الزوج ضعيفة مالياً، وكان يمكن سكناه مع زوجته بحسب عرف البلدة في دار واحدة مع عيال أخرى من دينه معروفة بحسن الأخلاق، فلا يلزم بإسكان زوجته في دار مستقلة، ولكن يشترط على كل حال أن يكون لهما غرفة خاصة بهما.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "36",
+   "text": "تعتبر داراً شرعية الدار المحتوية على المرافق اللازمة للسكنى المعتادة وعلى الزوج أن يقوم بتأثيثها بحسب العرف المحلي.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "37",
+   "text": "لكل من الزوجين أن يستقل بثروته الخاصة ويتصرّف بها، إلاّ إذ اتفقا على غير ذلك عند عقد الزواج أو بعقد مستقل، على أن لا يتعارض مع النظام الكنسي العام وإلاّ عدّ باطلاً.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "38",
+   "text": "لا يجوز لأحد الزوجين بعد عقد الزواج أن ينفرد في تبديل ما تمّ بينهما من اتفاق.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "39",
+   "text": "كل ما تملكه الزوجة بجهودها الخاصة خلا الأعمال البيتية فهو لها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "41",
+   "text": "البائنة نوعان، إما أن تعطيها الزوجة أو أهلها للزوج بدون ورقة اتفاق، فيكون الزوج حراً بالتصرف بها، وأما أن تعطى بموجب اتفاق مخطوط فلا ينفقها الزوج إلا باتفاق زوجته في سبيل مصلحة العائلة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "42",
+   "text": "تدفع البائنة نقداً دفعاً لمشاكل يمكن حدوثها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "43",
+   "text": "ليس المهر بشرط لعقد الزواج وقلته مستحسنة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "44",
+   "text": "يثبت المهر أو الجهاز العلني بشهادة شاهدين مسيحيين عادلين.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "45",
+   "text": "يثبت المهر أو الجهاز السرّيان بشهادة ثلاثة شهود مسيحيين، كما يثبت بكافة الوثائق التحريرية، عرفية كانت أم رسمية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "46",
+   "text": "تستحق المرأة مهرها المعجّل قبل الإكليل وبعد العقد مباشرة، ما لم يكن هناك شرط بتعجيله أو تأجيله. فإذا أُجِّل فلا تستحقه الزوجة إلا عند انتفاء الزوجية ويكون دَيناً في ذمة الزوج.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "47",
+   "text": "إذا اختلف الزوجان في ملكية متاع البيت فيما يختص عرفاً بأحدهما حُقَّ له، ما لم يقم الآخر البيّنة على عكس ذلك.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "49",
+   "text": "إذا كانت الزوجة هي المعتدية وحكم عليها بالهجر بسبب تعديها سقطت نفقتها ولا يحق لها طلب معاشرة زوجها طوال مدة الفراق.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "50",
+   "text": "إذا ثبت لدى المحكمة الكنسية نشوز الزوجة وعدم ارعوائها يمكنها أن تحكم عليها بنفقة شهرية لزوجها تقدرها المحكمة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "51",
+   "text": "تجب نفقة الزوجة على زوجها المعتدي، وليس له أن يطلب مساكنتها كما لا يحق له معاشرتها طوال مدة الحكم بالهجر.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "52",
+   "text": "تكون النفقة متناسبة والوضع المالي للمحكوم عليه، وإعساره لا يعفيه منها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "53",
+   "text": "تسقط نفقة الزوجة إذا أقرت المحكمة الكنسية تفريقها عن زوجها لأسباب من جهتها. ولا تسقط النفقة بسبب المرض أو الامتناع بسبب عذر مشروع كالصيام وما أشبه ذلك.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "55",
+   "text": "لا يصحّ الطلاق أو فسخ الزواج بين الزوجين لمجرد رضاهما المتبادل.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "57",
+   "text": "يجب أن يقترن كل حكم طلاق أو فسخ زواج أو بطلان صادر عن المحكمة الكنسية، بمصادقة قداسة البطريرك بعد اكتسابه الدرجة القطعية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "58",
+   "text": "لكل من المرأة والرجل الزواج بعد الفسخ مرة أخرى، إلاّ للمطلَّق بسبب الزنى، أو المروق عن الدين ولمطران الأبرشية معالجة الأمر عند التوبة والرجوع.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "59",
+   "text": "الزوجان اللذان فصل بينهما حكم بفسخ الزواج، لهما أن يعودا ويتّحدا ثانية إن لم يحل مانع شرعي آخر وتتم إعادة الحياة الزوجية إليهما بقرار من المحكمة الكنسية وبصلاة خاصة ويجري بعد ذلك التسجيل الكنسي والمدني.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "60",
+   "text": "لا يجوز لأحد الزوجين المفسوخ زواجهما الزواج ثانية إلاّ بعد اكتساب الحكم الدرجة القطعية بحقهما ومصادقة قداسة البطريرك عليه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "62",
+   "text": "مدة الحضانة تسع سنوات للصبي وإحدى عشرة سنة للبنت وفي حالة الضرورة يمكن زيادة مدة الحضانة سنتين كاملتين.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "63",
+   "text": "عند انحلال الروابط الزوجية يرجّح غير المسبب من الزوجين بتربية الأولاد إلاّ إذا ارتبط بزواج ثانٍ.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "64",
+   "text": "الأم هي الحاضنة وتسقط عنها الحضانة في الحالات التالية: 1 إذا كانت متعدية وطلّقت. 2 إذا توفي الزوج وكانت هي في الأصل غير سريانية أرثوذكسية. 3 إذا ارتبطت الأم بزواج آخر. 4 إذا لم تحسن في إعطاء المحضون حقه من الحضانة. 5 إذا أقدمت على تعليم الطفل المحضون تعاليم مغايرة لإيمان وطقوس الكنيسة السريانية الأرثوذكسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "65",
+   "text": "إذا سقطت حضانة الأم انتقلت إلى الأب إن لم يكن متعدياً أو سيء السلوك عند الأنفصال .",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "66",
+   "text": "إذا كانت الفرقة أو الفسخ قد وقعا بسبب الزوجين كليهما كانت الرضاعة للأم والنفقة على الأب.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "67",
+   "text": "عند عدم وجود الأب أو الأم يقوم الأولياء مقامهما.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "68",
+   "text": "الأمور التي تمنع سلامة أحد الوالدين من الحضانة، كالجنون والخشية على سلامة الولد أو دينه أو آدابه تقدرها المحكمة الكنسية وتنيط الحضانة والتربية بمن تعهد فيه حسن السيرة والأمانة. ويحق لكل من الزوجين رؤية أولاده الموجودين لدى الزوج الآخر دورياً. وعند اختلاف الزوجين حول رؤية أولادهما تعيّن المحكمة مكان الرؤية وموعدها ومدتها بحسب الحال.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "69",
+   "text": "يثبت نسب الولد إذا عاش ثلاثة أيام بعد الولادة، ولا يطعن بعدم انتسابه إلى أبيه إلاّ إذا ثبت عدم اتصال الزوج بزوجته سنة شمسية كاملة سابقة للولادة أو إذا ولد بعد دخول الزوج بزوجته لأقل من ستة أشهر ما لم يعترف به الزوج.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "70",
+   "text": "يثبت النسب إذا أقرّ البالغ العاقل بنسب لحقه، ما لم يكذّبه الحس أو البينة كمن يقول “إن هذا ولدي” إلا أن يكونا متقاربين في العمر وأن يكون للمقر له نسب آخر معروف محقق. أو يقيم ورثة المقر له البيّنة على إبطال الإقرار.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "71",
+   "text": "إذا ادّعى ولد بأبوة شخص ما ولم يكن الحس أو البيّنة مكذبين له لزمه الإثبات شرعاً فإن كان مولوداً له من زيجة غير شرعية، فحاله مع أبيه وورثته من جهة الإعالة والتربية على ما تراه المحكمة الكنسية، وإن كان من زيجة شرعية فحكمه كأقرانه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "72",
+   "text": "تثبت البنوة بإبراز صك الولادة المسجل في دائرة الأحوال الشخصية والمدنية في المحل الذي تمّت الولادة فيه، وعند عدم وجوده يستند إلى شهادة يوقّعها ذوو الاعتبار في المحلة التي حدثت فيها تلك الولادة، ويمكن اعتماد الوسائل العلمية والطبية المعاصرة، ويصدّقها الكاهن المحلي ثم المطران.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "73",
+   "text": "إذا أراد رجل أن يتبنّى ولداً سواء أكان من أقاربه أم لا، يجب أن يكون ثماني عشرة سنة أكبر من المتبنى على الأقل، وبموافقته أو موافقة أوليائه إذا كان تحت ولاية أو وصاية، ثم يرفع المتبني استدعاء إلى الرئاسة الكنسية فيه يبيّن سبب التبني، ثم تصدر المحكمة الكنسية حكماً بذلك.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "74",
+   "text": "إذا أرضعت امرأة ولداً إرضاعاً تاماً عن قصد كوالدة لولدها صارت لذلك الولد قرابة وضعية مع تلك المرأة فيكون ابنها بالوضع، ويجب عليها إعالته إلى أن يبلغ رشده إذا أمكنها ذلك وإلاّ فتدبر أمره المحكمة الكنسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "75",
+   "text": "إذا تبنّى رجل ولداً مجهول النسب وربّاه تربية كاملة كوالد طبيعي لولده صارت لذلك الولد قرابة وضعية مع ذلك الرجل، فيكون ابنه بالوضع، ويلزمه معاملته في الإعالة والرعاية بحسب ما يمكنه وطبقاً لما قرره أمام الرئاسة الكنسية عند تبنيه، كما أن الولد يلتزم بالطاعة للرجل نظير الأولاد الطبيعيين لوالديهم.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "76",
+   "text": "أبناء الجنس الذين تحق لهم النفقة هم الأولاد وأولادهم والآباء ووالدوهم العاجزون المعوزون الذين لا يمكنهم العمل سواء كان بسبب الصبوة أو الشيخوخة أو بداعي مرض اعتراهم.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "77",
+   "text": "للأب سلطان على أولاده من الزواج أو من التبني، فيجب أن يعولهم ويربيهم دينياً واجتماعياً، ويؤدّبهم بقدر ما تسمح به القوانين المدنية والعرف، ويستخدمهم بما فيه مصلحة العائلة، ويقيم لهم وصياً مختاراً، ويتصرّف في أموالهم حتى بلوغهم سن الرشد، وحينئذ تبطل السلطة الأبوية عنهم.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "78",
+   "text": "يخرج الأولاد عن سلطة أبيهم بالوفاة، أو إذا أراد إكراههم على السير في ما يخالف الدين والآداب والقوانين العامة، أو إذا تبُني هو أو ابنه لآخر، أو إذا تزوّجت البنت.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "79",
+   "text": "إذا تباخل الأب على أولاده مأذون للأم في أن تسدّ حاجتهم من مالها بدون أمره، وإذا استقرضت فليكن بأمر الرئاسة الكنسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "80",
+   "text": "يلزم الأولاد بإعالة والديهم وأجدادهم المحتاجين، وإذا غاب الابن واحتاج والداه وأجداده، فلهم أن يبيعوا من ماله (ما عدا الأموال غير المنقولة) ويسدّوا رمقهم، ولهم أيضاً أن يستدينوا بإذن الرئاسة الكنسية، ومتى عاد الابن يفي. أما الغريب الذي عنده وديعة للابن فبأمر المحكمة الكنسية يعطيها لوالديه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "81",
+   "text": "الولاية على القاصر شرعاً وطبيعياً هي أولاً للوالد ما لم يكن محجوراً عليه أو مفارقاً الدين أو متعذراً عليه القيام بواجب الولاية، ثم لمن يوليه الأب نفسه قبل موته من المسيحيين.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "82",
+   "text": "إن لم يولِ الأب أحداً فالولاية بعده للجد الصحيح وبعد الجد للأخ الأرشد وبعده للعم فلابن العم ثم للأم ما دامت غير متزوجة، وبعدم وجود المذكورين يولي الرئيس الكنسي ولياً من الأقارب الباقين إن وجدوا وإلاّ فمن غيرهم.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "83",
+   "text": "للأب أن يقيم وصياً مختاراً على أولاده القاصرين ويوقّع بذلك صكاً يصدّقه الرئيس الكنسي وتثبت الوصاية أيضاً بحكم المحكمة الكنسية، وولاية هذا الوصي تحجب كل ولاية سواها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "84",
+   "text": "إذا تعارضت مصلحة القاصرين ومصلحة الأولياء أو الأوصياء فعلى المحكمة الكنسية أن تقيم وصياً عليهم الذي تقرره.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "85",
+   "text": "عند وفاة الأب إذا وجد بين الورثة غائب أو قاصر ومن هو في حكم القاصر تقوم المحكمة الكنسية أو من تنتدبه بتحرير التركة بموجب ضبط ينظم وفقاً للأصول ويوقّعه منظموه والحاضرون من ذوي العلاقة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "86",
+   "text": "إذا غاب شخص وانقطعت أخباره مدة خمس سنوات فأكثر، عدت غيبته منقطعة وترتّب على المحكمة الكنسية بناء على مراجعة ذوي العلاقة اتّخاذ جميع التدابير للتحقيق عن حياته أو مماته وأن تنصّب قيِّماً على أمواله بحسب الأصول المتعلقة بالقيِّم على القاصر.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "87",
+   "text": "لا يرث الغائب غيبة منقطعة إذا أوصي له إلاّ بعد ثبوت حياته.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "88",
+   "text": "يلتزم الوصي أو الولي أن يفي للقاصر بالغذاء واللباس والمسكن والزواج إذا وجب ويجتهد بتعليمه قواعد الدين المسيحي للسريان الأرثوذكس ويهذّبه بالآداب والأخلاق والمعارف الضرورية ويقوم له بكل ضروريات الحياة ويحافظ على ماله محافظة تعود عليه بالمنفعة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "89",
+   "text": "لا يجوز للولي أو الوصي أن يبيع شيئاً من مال القاصر لوفاء خراج أو دَين إلاّ بعد استئذان الرئاسة الكنسية التي تعطي إذناً خطياً في ذلك. وكذلك لا يجوز أن يفرّط في شيء من مال القاصر في سفر أو بيع مؤجّل إلا لعلة ظاهرة وبضمان أو رهن إذا أمكن. ولا أن يقرض منه شيئاً إلاّ إذا أراد سفراً أو اضطر إلى إيداعه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "90",
+   "text": "إذا أوفى بهذه الواجبات استمرت ولايته لغايتها، وإن أخلّ بها وثبت ذلك فللرئيس الكنسي أن يقيم آخر صالحاً بدلاً منه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "91",
+   "text": "لا يجوز للقاصر أن يتصرف في عقد أو قرار لا لنفسه ولا لغيره، وإن رغب في امتلاك منافع أو زواج فلا يتمّ له ذلك ولئن أتمّ السادسة عشرة من عمره إلاّ بمعرفة الولي أو الوصي وتفويضه الخطي وموافقة السلطة الكنسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "92",
+   "text": "إذا توقف الولي أو الوصي في الضروريات كالزواج مثلاً، فللقاصر أن يراجع السلطة الكنسية، وإذا كان التوقف في غير ذلك من الضروريات الموجبة فالرئاسة الكنسية تكلفه بوفائها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "93",
+   "text": "عند عدم وجود قيد رسمي للولادة تقدر السن بناء على شهادة أقارب أو معارف أو جيران القاصر وعائلته، أو بشهادة طبية، وبكل الأحوال فالتقدير النهائي يعود إلى السلطة الكنسية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "94",
+   "text": "متى بلغ القاصر الثامنة عشرة من عمره انتهت مدة الوصاية عليه وصار له السلطان الذاتي على نفسه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "95",
+   "text": "الوقف الخيري هبة منافع ما يوقف بطريق الصدقة أي ما يحسبه مالكه لجهة برّ لا ينقطع كالوقف على الكنيسة وسائر المؤسسات الملية الخيرية وعلى الفقراء.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "96",
+   "text": "ولئن كانت الأشياء الموقوفة لا توهب ولكنها لا تسترد أبداً. وتمنح فوائد ما يوقف بطريق الصدقة لا بطريق الشرف أو الشكر.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "97",
+   "text": "يجب أن يكون الموقوف ملكاً للواقف ومنجزاً غير معلق قابلاً التصرف معروفاً ومحدوداً من منقول وغير منقول ومفيداً فائدة تامة ببقائه وألاّ يكون واقعاً تحت محذور كحجز أو رهن أو هرباً من دَين.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "98",
+   "text": "يجب أن يكون الواقف لدى وقفه بالغاً راشداً حراً مختاراً عاقلاً وفي حالة تخوّله حق التصرف في ملكه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "99",
+   "text": "يشترط لصحة الوقف اقتران إقرار الواقف والإشهاد، والأولى أن يكتب بذلك كتاب وقف يوثّق بالتسجيل. ولا يصحّ شرط الواقف أن يتصرف في الوقف ما دام حياً إذ لا تبقى له سيادة على الوقف.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "100",
+   "text": "إذا كان الواقف يسمي شخصاً مخصوصاً أنه هو يتصرف في الوقف كمتولٍ أو ناظر، يجوز له ويقبل كلامه ولو شرط أجرة محدودة لذلك المتصرف. وإذا لم يُسمِّ فالموقوف له يتصرف به إن كان منفرداً. ولكن إن كان مشاعاً مثل دير أو كنيسة إلخ... فالرئيس الكنسي يبقى وكيلاً ليقوم بتدبيره.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "101",
+   "text": "إذا ثبت للمحكمة الكنسية فساد تصرف المتولّي أو الناظر الذي يعيّنه الواقف، فللرئيس الكنسي عزله وإقامه غيره.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "102",
+   "text": "لا يباع الوقف ولا يُتصرف فيه إلاّ بالأنفع. الفصل العشرون في الوصية",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "103",
+   "text": "الوصية هي ما يرى الإنسان وجوب توزيعه من ماله بعد وفاته خارجاً عن الميراث، وذلك بطريق التبرع إلى وارث أو غيره، وهي واجبة شرعاً.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "104",
+   "text": "يجب أن يكون الموصي عاقلاً بالغاً حراً مختاراً ولذا فلا تصحّ وصية القاصر والمحجور عليه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "105",
+   "text": "لا يجوز للموصي أن يحرم من إرثه الورثة الشرعيين الأب والأم والزوج والزوجة والأولاد ذكوراً وإناثاً حقاً شرعياً يعود إليهم بعد وفاته إن كانوا أحياء، إلاّ بالنسبة المبينة في قانون الوصية المدني.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "106",
+   "text": "يراعى في توزيع الحصص الشرعية من الإرث للورثة الشرعيين قانون الوصية المدني. ويحق للموصي شرعاً طالما هو متمتع بالأوصاف المعتبرة أن يعدّل أو يغير الصيغة كلما شاء ذلك وكل وصية لاحقة تبطل السابقة.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "107",
+   "text": "يشترط في الموصى له أن يكون حياً أو بحكم الحي حين وفاة الموصي.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "108",
+   "text": "ينظم الموصي الوصية بحضور شهود ويثبّتها الرئيس الكنسي الذي يتلوها على موقعيها ثم تسجّل في السجل الخاص.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "109",
+   "text": "بما أن البطريرك الأنطاكي للسريان الأرثوذكس يرث شرعاً سلفه في الكرسي الأنطاكي المقدس، لذلك متى توفي فكل متروكاته هي للكرسي الأنطاكي، وليس لأحد من أقربائه حق الادعاء بشيء منها.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "110",
+   "text": "عند وفاة المطران أو الأسقف، فالألبسة الكنسية والآنية المقدسة والكتب تعود إلى مقر أبرشيته والبقية من متروكاته نصفها للبطريركية ونصفها لمركز الأبرشية التي كان مرتبطاً بخدمتها وليس لأقاربه حق الادعاء بإرثه.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "112",
+   "text": "إن كان الراهب ممن يعيشون في الأديار عيشة مشتركة فلا وصية له ولا ميراث لكن كل ما يخصّه هو للدير الذي ترهّب أو عاش فيه. وإن كان يعيش منفرداً لا شركة بينه وبين مجامع الرهبان فله إن أراد أن يوصي بشيء لأهله ولكن بشرط أن لا يزيد عن ثلث ماله. أما الثلثان الباقيان والكتب والآنية المقدسة فتكون للبطريركية.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "114",
+   "text": "للإكليروس السرياني الأرثوذكسي ولا سيما البطريرك والمطران زي خاص فلا يجوز لأية طائفة أخرى استعماله. وكذلك إذا حدث ومرق منها أحد المطارنة أو البسطاركة تابعاً طائفة أخرى فلا يجوز له استعماله مطلقاً.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "115",
+   "text": "في كل حالات هذا القانون يبقى دستور كنيسة أنطاكية السريانية الأرثوذكسية هو المرجع الأساس.",
+   "source_url": "https://mizanai.vercel.app/laws/syriac_ps",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  }
+ ]
+}

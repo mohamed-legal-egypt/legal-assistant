@@ -1,0 +1,26 @@
+{
+ "law_id": "eg-law-170-2025",
+ "name": "القانون رقم 170 لسنة 2025 بتنظيم بعض الأحكام الخاصة بملكية الدولة في الشركات المملوكة لها أو التي تساهم فيها",
+ "number": "رقم 170 لسنة 2025",
+ "status": "حزمة ٢٠٢٦-١٢-١٨: نص جزئي غير رسمي، لم يُقابل على الجريدة الرسمية — 2 مادة",
+ "source": "https://mizanai.vercel.app/laws/state_companies2025",
+ "layer": "netnew",
+ "articles": [
+  {
+   "label": "11",
+   "text": "تعرض التوصيات الصادرة عن الوحدة على اللجنة الوزارية الاقتصادية قبل عرضها على مجلس الوزراء وتكون توصيات الوحدة الصادرة طبقًا لاختصاصاتها المنصوص عليها في هذا القانون، بعد اعتمادها من مجلس الوزراء، واجبة النفاذ وملزمة للسلطة المختصة فى الجهة المالكة وممثلى الدولة وشركاتها .",
+   "source_url": "https://mizanai.vercel.app/laws/state_companies2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "13",
+   "text": "يتعين على الرئيس التنفيذى للوحدة حال مخالفة أى من نصوص المواد (9، 10 ، 11 ، 12) من هذا القانون أن يرفع تقريرًا مفصلاً ، مشفوعًا بالتدابير والإجراءات المقترحة للعرض على مجلس الوزراء ، وذلك للنظر واتخاذ ما يراه مناسبًا من قرارات بشأن المخالفة .",
+   "source_url": "https://mizanai.vercel.app/laws/state_companies2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  }
+ ]
+}

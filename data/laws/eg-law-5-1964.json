@@ -1,0 +1,98 @@
+{
+ "law_id": "eg-law-5-1964",
+ "name": "القانون رقم 5 لسنة 1964 بتنظيم مصلحة الشهر العقاري والتوثيق",
+ "number": "رقم 5 لسنة 1964",
+ "status": "حزمة ٢٠٢٦-١٢-١٨: نص جزئي غير رسمي، لم يُقابل على الجريدة الرسمية — 11 مادة",
+ "source": "https://mizanai.vercel.app/laws/notary_office",
+ "layer": "netnew",
+ "articles": [
+  {
+   "label": "1",
+   "text": "تكون مصلحة الشهر العقارى والتوثيق مصلحة قائمة بذاتها وتتبع وزارة العدل.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "2",
+   "text": "تشكل مصلحة الشهر العقارى والتوثيق من أمين عام وأمين عام مساعد وعدد كاف من مديرى الإدارات والأعضاء الآخرين بالكادر الفنى العالى. ويلحق بها العدد اللازم من الموظفين بالكادر الإدارى والفنى المتوسط والكادر الكتابى. وتحدد مكاتب الشهر العقارى والتوثيق ومأمورياتها ودائرة اختصاص كل منها وعدد أعضائها بقرار من وزير العدل بناء على اقتراح وكيل الوزارة المختص.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "3",
+   "text": "يعين كل من الأمين العام والأمين العام المساعد بقرار من رئيس الجمهورية بناء على اقتراح وزير العدل. ويعين باقى الأعضاء بقرار من وزير العدل بعد أخذ رأى المجلس الأعلى للمصلحة.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "5",
+   "text": "يحلف الأمين العام والأمين العام المساعد وسائر الأعضاء قبل مباشرة أعمالهم يمينا بأن يؤدوا أعمال وظائفهم بالذمة والصدق، ويكون الحلف أمام وزير العدل.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "6",
+   "text": "لوزير العدل أن يخول من لا تقل درجته عن الثالثة من رؤساء الإدارات أو المكاتب أو الأعضاء الآخرين – حق توقيع عقوبتى الانذار والخصم من المرتب فى الحدود المقررة قانونا لرئيس المصلحة.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "7",
+   "text": "يقدم رئيس مصلحة الشهر العقارى والتوثيق كل سنة على الأكثر تقريرا إلى وزير العدل متضمنا ملاحظاته على سير العمل بالمصلحة وما يراه من أوجه الإصلاح.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "10",
+   "text": "لا تجوز ترقية العضو أو الموظف الإدارى حتى الدرجة الثالثة إلا إذا كان مقدرا بدرجة متوسط على الأقل. ولا تجوز ترقيته الى درجة أعلى من الدرجة الثالثة إلا إذا كان مقدرا بدرجة فوق المتوسط على الأقل.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "12",
+   "text": "لا يجوز أن تزيد مدة إعارة عضو المصلحة أو أحد موظفيها أو ندبه طول الوقت لغير عمله على ثلاث سنوات متصلة. ويجوز فى حالة الضرورة القصوى أن تزيد المدد على هذا القدر بالنسبة للاعارات الخارجية لدولة أخرى. وتعتبر المدة متصلة فى حكم هذه المادة إذا تتابعت أيامها أو فصل بينها فاصل زمنى يقل عن خمس سنوات.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "13",
+   "text": "إذا انقطع أحد الأعضاء أو الموظفين عن عمله خمسة عشر يوما كاملة بدون إذن اعتبر مستقيلا ولو كان الانقطاع بعد انتهاء مدة إجازته أو إعارته أو ندبه لغير عمله، فإذا قدم أسبابا مقبولة جاز لوزير العدل بناء على اقتراح رئيس المصلحة أن يقرر عدم اعتباره مستقيلا. وفى هذه الحالة تحسب مدة الغياب إجازة من نوع الإجازة السابقة أو إجازة اعتيادية بحسب الأحوال.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "14",
+   "text": "يشترط فيمن يعين بإحدى الوظائف الإدارية أو الفنية المتوسطة أو الكتابية الأحكام العامة للتوظف فى الحكومة على أن يتم الامتحان وفقا لأحكام اللائحة التنفيذية لهذا القانون التى تبين مواده وشروطه وإجراءاته. ويجوز الإعفاء من شرط الامتحان المذكور إذا التزم فى التعيين ترتيب التخرج بين المتقدمين لشغل الوظيفة.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "15",
+   "text": "لا تجوز ترقية أحد موظفى الكادر الفنى المتوسط أو الكتابى من الدرجة التى عين فيها إلى الدرجة التى تليها إلا إذا حسنت الشهادة فى حقه ونجح فى امتحان يختبر فيه كتابة وشفاها. وتحدد اللائحة التنفيذية مواد هذا الامتحان وشروطه وإجراءاته.",
+   "source_url": "https://mizanai.vercel.app/laws/notary_office",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  }
+ ]
+}

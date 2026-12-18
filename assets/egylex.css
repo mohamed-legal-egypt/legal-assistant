@@ -194,6 +194,7 @@ html[data-theme="light"] .tabbar{background:rgba(255,255,255,.96);border:1px sol
 .badge.ok{color:#8fd3ae;border-color:rgba(63,158,110,.45);background:rgba(63,158,110,.12)}
 .badge.warn{color:#e2bd72;border-color:rgba(184,134,47,.45);background:rgba(184,134,47,.12)}
 .badge.mut{color:var(--muted)}
+.badge.del{color:#f0a6a6;border-color:rgba(196,72,72,.5);background:rgba(196,72,72,.13)}
 
 .sect-title{display:flex;align-items:center;gap:8px;padding:4px 16px 10px;color:var(--muted);font-size:12.5px}
 .sect-title b{color:var(--text-2);font-size:13px}
@@ -323,3 +324,6 @@ details.annex .annex-sec{border-top:1px dashed var(--line-soft);margin-top:8px;p
 .toc-i.lvl2{color:var(--text-2)}
 .toc-i.lvl3,.toc-i.lvl4{color:var(--muted);font-size:12.5px}
 .toc-i.on{color:var(--gold-2)!important}
+
+.extra-para{margin-top:12px;padding:10px 12px;border:1px dashed rgba(184,134,47,.55);border-radius:12px;background:rgba(184,134,47,.06)}
+.extra-para-h{font-size:11.5px;color:#e2bd72;margin-bottom:6px;font-weight:700}

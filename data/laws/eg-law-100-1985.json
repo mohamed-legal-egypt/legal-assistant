@@ -1,0 +1,50 @@
+{
+ "law_id": "eg-law-100-1985",
+ "name": "تعديل بعض أحكام قوانين الأحوال الشخصية",
+ "number": "رقم 100 لسنة 1985",
+ "status": "حزمة ٢٠٢٦-١٢-١٨: نص جزئي غير رسمي، لم يُقابل على الجريدة الرسمية — 5 مادة",
+ "source": "https://mizanai.vercel.app/laws/ps1985",
+ "layer": "netnew",
+ "articles": [
+  {
+   "label": "7",
+   "text": "يشترط فى الحكمين أن يكونا عدلين من أهل الزوجين أن أمكن وإلا فمن غيرهم ممن لهم خبرة بحالهما وقدرة على الإصلاح بينهما.",
+   "source_url": "https://mizanai.vercel.app/laws/ps1985",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "8",
+   "text": "(1) ( أ ) يشتمل قرار بعث الحكمين على تاريخ بدء وانتهاء مأموريتهما على ألا تجاوز مدة ستة أشهر وتخطر المحكمة الحكمين والخصم بذلك. وعليهما تحليف كل من الحكمين اليمين بأن يقوم بمهمته بعدل وأمانة. (ب) يجوز للمحكمة أن تعطى للحكمين مهلة أخرى مرة واحدة لا تزيد على ثلاثة أشهر فإن لم يقدما تقريرهما اعتبرتهما غير متفقين.",
+   "source_url": "https://mizanai.vercel.app/laws/ps1985",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "9",
+   "text": "لا يؤثر فى سير عمل الحكمين إمتناع أحد الزوجين عن حضور مجلس التحكيم متى تم إخطاره. وعلى الحكمين ان يتعرفا أسباب الشقاق بين الزوجين ويبذلا جهدهما فى الإصلاح بينهما على أية طريقة ممكنة.",
+   "source_url": "https://mizanai.vercel.app/laws/ps1985",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "10",
+   "text": "إذا عجز الحكمان عن الإصلاح: 1 – فإن كانت الإساءة كلها من جانب الزوج اقترح الحكمان التطليق بطلقة بائنة دون مساس بشئ من حقوق الزوجة المترتبة على الزواج والطلاق. 2 – وإذا كانت الإساءة كلها من جانب الزوجة اقترحا التطليق نظير بدل مناسب يقدرانه تلتزم به (1) الزوجة. 3 – وإذا كانت الإساءة مشتركة إقترحا التطليق دون بدل أو ببدل يتناسب مع نسبة الإساءة. 4 – وأن جهل الحال فلم يعرف المسئ منهما اقترح الحكمان تطليقا دون بدل.",
+   "source_url": "https://mizanai.vercel.app/laws/ps1985",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "18 مكرراً",
+   "text": "الزوجة المدخول بها فى زواج صحيح إذا طلقها زوجها دون رضاها ولا بسبب من قبلها تستحق فوق نفقة عدتها متعة تقدر بنفقة سنتين على الأقل وبمراعاة حال المطلق يسرا وعسرا وظروف الطلاق ومدة الزوجية، ويجوز أن يرخص للمطلق فى سداد هذه المتعة على أقساط.",
+   "source_url": "https://mizanai.vercel.app/laws/ps1985",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "law_id": "eg-law-172-2025",
+ "name": "القانون رقم 172 لسنة 2025 بإصدار قانون تنظيم مرفق مياه الشرب والصرف الصحي",
+ "number": "رقم 172 لسنة 2025",
+ "status": "حزمة ٢٠٢٦-١٢-١٨: نص جزئي غير رسمي، لم يُقابل على الجريدة الرسمية — 41 مادة",
+ "source": "https://mizanai.vercel.app/laws/water_utility2025",
+ "layer": "netnew",
+ "articles": [
+  {
+   "label": "2",
+   "text": "تخصص الدولة الأراضى اللازمة لإقامة مشروعات مرفق مياه الشرب والصرف الصحى المختلفة وفقاً للتشريعات المنظمة للتصرف فى الأراضي المملوكة لها . كما تلتزم الدولة بتوفير وإدراج الاعتمادات المالية اللازمة لتنفيذ مشروعات مرفق مياه الشرب والصرف الصحى المختلفة وفقاً لخطط وسياسات الدولة ، ووفقاً للموارد المتاحة بما يكفل ضمان استمرار تنفيذ تلك المشروعات ، وبما يؤدى إلى ضمان جودتها .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "3",
+   "text": "يحظر التعدى على منظومة مياه الشرب أو الصرف الصحى بأى وسيلة كانت ، وحال وقوع هذا التعدى يكون لرئيس الجهة الإدارية المختصة أو من يفوضه سلطة إزالة هذا التعدى بالطريق الإدارى على نفقة المتعدى دون الإخلال بالمسئولية الجنائية والمدنية له .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "5",
+   "text": "يُحظر على أى شخص طبيعي أو اعتباري صرف مياه الصرف الصناعى على شبكات الصرف الصحى إلا بموافقة مسبقة من مقدمي الخدمة .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "6",
+   "text": "في حالة رغبة الجهة المالكة لمرفق مياه الشرب والصرف الصحى والصرف الصناعي بالمنطقة أو المدينة الصناعية أن تتم أعمال التشغيل والصيانة لمرفق مياه الشرب والصرف الصحى والصرف الصناعي عن طريق مقدم خدمة مرخص له ، يكون ذلك من خلال عقد خاص يبرم بين الجهة المالكة لمنظومة الصرف الصحى والصرف الصناعى وبين مقدم الخدمة .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "10",
+   "text": "تلتزم الجهة الإدارية المختصة بإدراج قيمة التكاليف الفعلية لمياه الأمطار التي تم صرفها أو المتوقع صرفها على شبكات الصرف الصحى ضمن مشروع موازنتها ، وسداد ما يخص مقدمى الخدمة منها ، وتحدد اللائحة التنفيذية لهذا القانون الإجراءات والقواعد الخاصة بالمحاسبة .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "11",
+   "text": "تعفى جميع منشآت وأراضى مرفق مياه الشرب والصرف الصحى من الضريبة على العقارات المبنية .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "12",
+   "text": "يجوز بقرار من وزير العدل تخويل الموظفين الذين يحددهم الوزير المختص صفة مأمورى الضبط القضائى بالنسبة إلى الجرائم التي تقع بالمخالفة لأحكام هذا القانون ، وتكون متعلقة بأعمال وظائفهم .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "13",
+   "text": "جهاز تنظيم مرفق مياه الشرب والصرف الصحى وحماية المستهلك هيئة عامة خدمية ، يتمتع بالشخصية الاعتبارية ، ويتبع مجلس الوزراء ، ويكون مقره الرئيس مدينة القاهرة ، ويجوز بقرار من مجلس إدارة الجهاز إنشاء فروع له في المحافظات .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "20",
+   "text": "يمثل الرئيس التنفيذى الجهاز أمام القضاء وفي علاقته بالغير .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "24",
+   "text": "أموال الجهاز أموال عامة ، وله فى سبيل اقتضاء حقوقه اتخاذ جميع إجراءات الحجز الإدارى طبقاً لأحكام القانون رقم 308 لسنة 1955 فى شأن الحجز الإدارى .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "27",
+   "text": "يلتزم مقدمو الخدمة بموافاة الجهاز بما يطلبه من تقارير ، أو ميزانيات ، أو بيانات أو إحصاءات ، أو معلومات أو دراسات أو خطط .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "28",
+   "text": "يتعين على مقدمى الخدمة إعداد خطة للرقابة الدائمة أثناء التشغيل ومواجهة الحالات الطارئة ، وعلى الجهاز التحقق من هذه الخطة ، ومراجعتها بصفة دورية ، ومتابعة تنفيذها طبقاً للقواعد التى تحددها اللائحة التنفيذية لهذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "31",
+   "text": "لا يجوز لمقدم الخدمة إعادة استخدام مياه الصرف الصحى المعالجة إلا طبقاً للمعايير والشروط الواردة بالكود المصرى ، وتحديثاته ، لإعادة الاستخدام وفقاً للقوانين واللوائح ذات الصلة ، والذى يصدر به قرار من الوزير المختص بعد التنسيق مع الوزارات المعنية .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "32",
+   "text": "يحظر صرف تخفيض المياه الجوفية على شبكات الصرف الصحى إلا بموافقة مسبقة من مقدمى الخدمة ، حسب القدرات الاستيعابية الهيدروليكية لعناصر منظومة الصرف الصحى ومواقع الخلاص من مياه الصرف الصحى المعالجة ، وبعد سداد المقابل النقدى المقرر . وذلك كله على النحو الذي تحدده اللائحة التنفيذية لهذا القانون ، واللوائح التجارية المعتمدة المنظمة لذلك .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "35",
+   "text": "يلتزم منشئو ومقدمو الخدمة بوضع نظام مناسب لتلقى الشكاوى والرد عليها ، يعتمد من الجهاز ، ويتولى الجهاز متابعة تطبيق هذا النظام بصفة منتظمة ، وصولاً إلى الغاية المستهدفة وهى الرد على الشكاوى ، وإزالة أسبابها ، وذلك على النحو الذي تبينه اللائحة التنفيذية لهذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "36",
+   "text": "تحدد بنود عقود تقديم أى من خدمات مرفق مياه الشرب والصرف الصحى المختلفة جميع الحقوق والالتزامات الخاصة بكل من مقدمى ومتلقى تلك الخدمات ، وذلك في إطار القوانين واللوائح ذات الصلة والترخيص الصادر من الجهاز .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "37",
+   "text": "يجب أن يوفر مقدم الخدمة نسخاً أصلية من نموذج عقد تقديم الخدمة المعتمد من الجهاز لكل من يطلبها ، وأن يتيحه على مواقعه على شبكة المعلومات الدولية ، وذلك على النحو الذي يتحقق به علم الجميع بأحكام تقديم تلك الخدمة ، ولا يجوز تعديل النموذج المشار إليه قبل موافقة الجهاز، وذلك على النحو الذي تحدده اللائحة التنفيذية لهذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "38",
+   "text": "يلتزم منشئو ومقدمو الخدمة بشروط السلامة والصحة المهنية والبيئية المقررة في جميع القوانين واللوائح والقرارات الصادرة في هذا الشأن .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "39",
+   "text": "فيما عدا الحالات الطارئة ، يلتزم مقدمو الخدمة بإخطار الجهاز وكذا بالإعلان عن انقطاع تلك الخدمات نتيجة إجراءات الصيانة ، وذلك قبل حدوث الانقطاع بوقت كاف ، وذلك على النحو الذى تبينه اللائحة التنفيذية لهذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "40",
+   "text": "لا يجوز تحميل مقدمى الخدمة بقيمة أى إعفاءات أو تخفيضات مقررة لصالح متلقى الخدمات المنصوص عليها بهذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "41",
+   "text": "دون الإخلال بأحكام الباب الرابع من هذا القانون يجوز للجهات التي تختص بإنشاء مرافق مياه الشرب والصرف الصحى الحصول على ترخيص من الجهاز للقيام بالاختصاصات المقررة لمقدم الخدمة بموجب قرار من الوزير المختص . وللجهات التى تختص بتقديم خدمة مياه الشرب والصرف الصحى بعد الحصول على ترخيص من الجهات المختصة قانوناً القيام بالاختصاصات المتعلقة بأعمال الإنشاء ، وذلك بموجب قرار من الوزير المختص .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "45",
+   "text": "يلتزم متلقو الخدمة بعدم استخدام المياه فى غير الغرض المخصصة له في عقد تقديم الخدمة . كما يلتزم متلقو الخدمة بعدم استخدام ، أو السماح باستخدام المياه الصالحة للشرب في غسيل السيارات أو المعدات ، أو تنظيف الأفنية الخارجية للمباني أو المنشآت ، سواء باستخدام خراطيم المياه ، أو غيرها من وسائل التدفق المباشر .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "46",
+   "text": "يلتزم متلقو الخدمة بتركيب عداد لقياس استهلاك مياه الشرب من خلال مقدم الخدمة المختص بعد توافر شروط الانتفاع بالخدمة ، وفقاً للضوابط والإجراءات التي تحددها اللائحة التنفيذية لهذا القانون . ويكون مقابل تركيب العداد وتوصيل الخدمة بموجب عقد مبرم بين الطرفين على وفق نماذج العقود المعتمدة من الجهاز . ويُحظر بأي حال من الأحوال على مقدم الخدمة أداؤها إلا بعد الحصول على موافقة الجهة الإدارية المختصة .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "48",
+   "text": "يلتزم كل من يحصل على خدمة مياه الشرب والصرف الصحى أو ينتفع بأي منهما دون سند قانونى بأداء المستحق عليه طوال فترة انتفاعه بأى منهما ، وتتم المحاسبة طبقاً للوائح المنظمة لذلك الصادرة من الجهاز ، والتعريفة المعتمدة من مجلس الوزراء في هذا الشأن .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "50",
+   "text": "يُحظر على مقدمى الخدمة مزاولة النشاط إلا بترخيص من الجهاز ، يصدر وفقاً للأسس والضوابط والقواعد والاشتراطات والإجراءات الصادرة عن مجلس إدارة الجهاز طبقاً لأحكام هذا القانون ولائحته التنفيذية . ويجب على كل من يزاول أياً من أنشطة مرفق مياه الشرب والصرف الصحى المختلفة أن يتخذ شكل الشخص الاعتباري .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "54",
+   "text": "لا يجوز للمرخص له التنازل عن كل أو جزء من النشاط موضوع الترخيص إلى الغير إلا بعد الحصول على موافقة كتابية مسبقة من الجهاز ، وذلك وفقاً للشروط وفى الحالات التي يحددها مجلس إدارة الجهاز ، سواء كان ذلك دون مقابل ، أو نظير المقابل النقدى الذى يراه مجلس الإدارة عادلاً وبما لا يجاوز (2٪) من قيمة رسوم الترخيص ، ويلزم به المتنازل إليه .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "59",
+   "text": "تلتزم أى جهة عامة أو خاصة تقوم بتحديد تعريفة لاستهلاك المياه أو الصرف الصحى أقل من التعريفة المعتمدة المقررة من مجلس الوزراء ، فى أى إقليم من أقاليم الدولة بأن تسدد لمقدم الخدمة الفرق بين التعريفة المقررة من مجلس الوزراء والتعريفة الأقل التى حددتها ، وذلك إذا كانت الجهة العامة أو الخاصة تستخدم مرافق مقدم الخدمة ، وذلك كله على النحو الذي تحدده اللائحة التنفيذية لهذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "60",
+   "text": "يلتزم مقدم الخدمة بتركيب عداد أو أكثر لقياس استهلاك مياه الشرب لمتلقى الخدمة بمجرد توافر شروط الانتفاع بها ، وذلك وفقاً للضوابط التي تحددها اللائحة التنفيذية لهذا القانون . وفى حالة رفض مقدم الخدمة لطلب تركيب العداد يجب أن يكون الرفض مسبباً ، ويجوز لمقدم الطلب أن يتظلم إلى الجهاز وتكون قرارات الجهاز بالبت في التظلم ملزمة لمقدم الخدمة . وذلك كله دون الإخلال بحق ذوى الشأن في اللجوء للقضاء .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "62",
+   "text": "في حالة إمداد أى منطقة ، أو هيئة ، أو مدينة صناعية بمياه الشرب من شبكة مياه شرب عامة تابعة لمقدم خدمة تتم المحاسبة بتركيب عداد رئيسى على مدخل المنطقة أو المدينة الصناعية ، وتقوم الإدارة المسئولة عن المنطقة ، أو الهيئة ، أو المدينة الصناعية بسداد المستحقات المالية للاستهلاك الكلى طبقاً لقراءات العداد الرئيسى المشار إليه ، وطبقاً للتعريفة السارية والمعتمدة التي يطبقها مقدم الخدمة .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "63",
+   "text": "يلتزم الجهاز بأن يضع السياسات والأهداف العامة لترشيد الاستهلاك ومتابعة متلقى ومقدمى الخدمة فى تنفيذ ذلك ، كما يجب أن يراعى عند إعداده تعريفة مياه الشرب والصرف الصحى هيكلة شرائح الاستهلاك بما يضمن حث المواطنين على الترشيد .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "65",
+   "text": "يلتزم متلقى الخدمة باستخدام أحدث التقنيات اللازمة للترشيد بما يحقق الصالح العام للدولة ، ويعظم من الاستفادة من المياه خاصة فيما يخص مياه الشرب .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "66",
+   "text": "مع عدم الإخلال بأية عقوبة أشد منصوص عليها فى أى قانون آخر ، يعاقب على الجرائم التى تقع بالمخالفة لأحكام هذا القانون بالعقوبات المقررة في المواد الآتية .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "68",
+   "text": "يُعاقب بغرامة لا تقل عن مائة ألف جنيه ولا تزيد على مليون جنيه كل مرخص له خالف التعريفة المعتمدة لخدمات مرفق مياه الشرب والصرف الصحى . وتقضى المحكمة بإلزام المحكوم عليه برد المبالغ التي قام بتحصيلها من متلقى الخدمة دون وجه حق .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "69",
+   "text": "يُعاقب بغرامة لا تقل عن خمسة آلاف جنيه ولا تزيد على مائة ألف جنيه كل من استخدم مياه الشرب فى غير الأغراض المخصصة لها فى عقد تقديم الخدمة وتقضى المحكمة بإلزام المحكوم عليه بسداد قيمة فرق المحاسبة طبقاً للتعريفة المعتمدة .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "72",
+   "text": "يُعاقب بالحبس مدة لا تقل عن ستة أشهر وبغرامة لا تقل عن خمسين ألف جنيه ولا تزيد على خمسمائة ألف جنيه ، أو بإحدى هاتين العقوبتين ، كل من قام بصرف مياه الصرف الصناعي على شبكة الصرف الصحى دون موافقة مسبقة من مقدم الخدمة . وتقضى المحكمة بإلزام المحكوم عليه بنفقات إعادة الشيء إلى أصله .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "73",
+   "text": "يُعاقب بغرامة لا تقل عن خمسين ألف جنيه ولا تزيد على خمسمائة ألف جنيه ، كل من قام بترويج شائعات ، أو معلومات غير صحيحة بأية وسيلة كانت عن جودة المياه ، بقصد تكدير السلم والأمن الاجتماعى لدى المواطنين بشأن حالة المياه ، وجودتها .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "74",
+   "text": "مع مراعاة حكم المادة الثانية من مواد إصدار هذا القانون ، يعاقب بالحبس وبغرامة لا تقل عن خمسين ألف جنيه ولا تزيد على خمسمائة ألف جنيه ، أو بإحدى هاتين العقوبتين ، كل من قام بمزاولة أنشطة مرفق مياه الشرب والصرف الصحى دون ترخيص من الجهاز .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "75",
+   "text": "يُعاقب بالحبس وبغرامة لا تقل عن خمسين ألف جنيه ولا تزيد على خمسمائة ألف جنيه ، أو بإحدى هاتين العقوبتين ، كل مقدم خدمة يقوم بإعادة استخدام مياه الصرف الصحى المعالجة دون تطبيق المعايير والشروط الواردة بالكود المصرى الذى يصد ربه قرار من الوزير المختص .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "76",
+   "text": "يُعاقب بالحبس مدة لا تقل عن ستة أشهر وبغرامة لا تقل عن عشرين ألف جنيه ولا تزيد على خمسمائة ألف جنيه ، أو بإحدى هاتين العقوبتين ، كل من قام بصرف تخفيض المياه الجوفية على شبكات الصرف الصحى دون موافقة مسبقة من مقدم الخدمة . وتقضى المحكمة بمصادرة الأشياء المستخدمة فى ارتكاب المخالفة ، وبإلزام المخالف بنفقات إعادة الشيء إلى أصله .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "77",
+   "text": "يُعاقب بالحبس وبغرامة لا تقل عن عشرة آلاف جنيه ولا تزيد على خمسين ألف جنيه ، أو بإحدى هاتين العقوبتين ، كل من قام أثناء تأدية أعمال وظيفته في أنشطة مرفق مياه الشرب والصرف الصحى أو بسببها في أي مما يأتي : 1- تقديم أى من خدمات مرفق مياه الشرب والصرف الصحى لأى من الأفراد أو الجهات دون سند قانونی . 2- الامتناع عن تقديم أى من خدمات مياه الشرب والصرف الصحى دون سند قانونی .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "78",
+   "text": "يُعاقب المسئول عن الإدارة الفعلية للشخص الاعتبارى المخالف بذات العقوبات المقررة عن الأفعال التي ترتكب بالمخالفة لأحكام هذا القانون متى ثبت علمه بها ، وكانت المخالفة قد وقعت بسبب إخلاله بواجبات وظيفته . ويكون الشخص الاعتبارى مسئولاً بالتضامن عن الوفاء بما يحكم به من عقوبات مالية وتعويضات بالتطبيق لأحكام هذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/water_utility2025",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  }
+ ]
+}

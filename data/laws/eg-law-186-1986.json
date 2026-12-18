@@ -1,0 +1,26 @@
+{
+ "law_id": "eg-law-186-1986",
+ "name": "قانون تنظيم الإعفاءات الجمركية رقم 186 لسنة 1986",
+ "number": "رقم 186 لسنة 1986",
+ "status": "حزمة ٢٠٢٦-١٢-١٨: نص جزئي غير رسمي، لم يُقابل على الجريدة الرسمية — 2 مادة",
+ "source": "https://mizanai.vercel.app/laws/customs_exemptions",
+ "layer": "netnew",
+ "articles": [
+  {
+   "label": "5",
+   "text": "تخضع المكونات اللازمة لتجميع وتصنيع أجهزة التليفزيون والراديو والمسجل والبيك آب التي تستوردها شركات القطاع العام لفئة ضريبة وارد جمركية بواقع 5% من القيمة وذلك لمدة عام من تاريخ العمل بهذا القانون. وتسري بعد انقضاء هذه المدة أحكام المادة (6) من قرار رئيس الجمهورية بإصدار التعريفة الجمركية.",
+   "source_url": "https://mizanai.vercel.app/laws/customs_exemptions",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "7",
+   "text": "يجوز بقرار من وزير المالية بناء على اقتراح وزارة الخارجية إعفاء ما يرد للاستعمال الشخصي لبعض ذوي المكانة من الأجانب وذلك بقصد المجاملة الدولية.",
+   "source_url": "https://mizanai.vercel.app/laws/customs_exemptions",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  }
+ ]
+}

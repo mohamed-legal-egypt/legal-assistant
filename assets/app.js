@@ -454,6 +454,21 @@ function findArticle(lawData, label) {
   return null;
 }
 
+/* تنبيه النفاذ: مادة لسه ما دخلتش حيز النفاذ */
+var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function effFuture(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return false;
+  var d = new Date(+m[1], (+m[2]) - 1, +m[3]);
+  var t = new Date(); t.setHours(0, 0, 0, 0);
+  return d.getTime() > t.getTime();
+}
+function effAr(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return String(s || '');
+  return (+m[3]) + ' ' + AR_MONTHS[(+m[2]) - 1] + ' ' + m[1];
+}
+
 ROUTES.art = function (r) {
   var slug = r.args[0], label = r.args[1] || '';
   var law = S.lawById[slug];
@@ -480,9 +495,18 @@ ROUTES.art = function (r) {
         (official ? '<span class="badge ok">نص رسمي متحقق</span>' : '<span class="badge warn">نسخة غير رسمية — قيد المراجعة</span>') +
         (sh ? '<span class="badge gold">شرح</span>' : '') +
         (art.amended ? '<span class="badge warn">معدّلة</span>' : '') +
+        (art.eff && effFuture(art.eff) ? '<span class="badge warn">غير نافذ — يبدأ العمل به في ' + esc(effAr(art.eff)) + '</span>' : '') +
+        (art.repealed ? '<span class="badge del">ملغاة</span>' : '') +
       '</div>' +
       '</div>' +
       '<div class="card"><div class="art-text">' + esc(art.text || '—') + '</div>' +
+      (art.extra_paragraph_text ? '<div class="extra-para"><div class="extra-para-h">فقرة إضافية غير مؤكدة — مش من صورة المصدر</div><div style="opacity:.85">' + esc(art.extra_paragraph_text) + '</div></div>' : '') +
+      (art.risk_note ? '<div class="note"><b>تنبيه الترقيم:</b> ' + esc(art.risk_note) + '</div>' : '') +
+      (art.repealed ? '<div class="note"><b>حالة المادة:</b> ملغاة بحسب ' + esc(art.repealed_basis || 'نسخة مركز معلومات محكمة النقض') + '</div>' : '') +
+      (art.text_note ? '<div class="note">' + esc(art.text_note) + '</div>' : '') +
+      (art.paragraph_note ? '<div class="note">' + esc(art.paragraph_note) + '</div>' : '') +
+      (art.partial_repeal_note ? '<div class="note">' + esc(art.partial_repeal_note) + '</div>' : '') +
+      (art.missing_paragraph ? '<div class="note"><b>فقرة ناقصة:</b> ' + esc(art.missing_paragraph.note || '') + (art.missing_paragraph.law ? ' (القانون ' + esc(art.missing_paragraph.law) + ')' : '') + '</div>' : '') +
       (official ? '<div class="kv">' +
         '<div><b>المستند:</b> ' + esc(art.doc || '—') + (art.page ? ' — ص ' + esc(art.page) : '') + '</div>' +
         (art.verification ? '<div><b>التحقق:</b> ' + esc(art.verification) + '</div>' : '') +
@@ -547,7 +571,7 @@ ROUTES.law = function (r) {
     };
     var rows = list.map(function (a) {
       return '<button class="row-item" data-k="' + esc(a.label + ' ' + (a.text || '').slice(0, 120)) + '" data-go="/art/' + slug + '/' + encodeURIComponent(a.label) + '">' +
-        '<div class="ri-t">المادة ' + esc(a.label) + (a.off ? '' : ' <span class="badge warn" style="font-size:9.5px">غير رسمي</span>') + '</div>' +
+        '<div class="ri-t">المادة ' + esc(a.label) + (a.off ? '' : ' <span class="badge warn" style="font-size:9.5px">غير رسمي</span>') + (a.risk_note ? ' <span class="badge warn" style="font-size:9.5px">ترقيم مشكوك</span>' : '') + (a.repealed ? ' <span class="badge del" style="font-size:9.5px">ملغاة</span>' : '') + '</div>' +
         '<div class="ri-s">' + esc((a.text || '').slice(0, 150)) + '</div></button>';
     }).join('');
     return '<div class="card"><div class="card-h"><h2>' + esc(law.name) + '</h2>' + ic('bookOpen') + '</div>' +

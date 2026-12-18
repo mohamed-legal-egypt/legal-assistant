@@ -1,0 +1,410 @@
+{
+ "law_id": "eg-law-6-2022",
+ "name": "قانون المالية العامة الموحد رقم 6 لسنة 2022",
+ "number": "رقم 6 لسنة 2022",
+ "status": "حزمة ٢٠٢٦-١٢-١٨: نص جزئي غير رسمي، لم يُقابل على الجريدة الرسمية — 50 مادة",
+ "source": "https://mizanai.vercel.app/laws/public_finance",
+ "layer": "netnew",
+ "articles": [
+  {
+   "label": "2",
+   "text": "تصدر الموازنة العامة للدولة عن سنة مالية مقبلة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "4",
+   "text": "تلتزم الجهات الإدارية بتطبيق مبدأ الشفافية خلال مراحل إعداد وتنفيذ الموازنة ، ونشر التقارير والبيانات المرتبطة بالأداء لكل منها بشكل دوري بما يسمح بتحقيق المشاركة المجتمعية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "5",
+   "text": "مع عدم الإخلال بالقواعد المقررة قانونًا بسرية البيانات والمعلومات ، تلتزم الجهات الإدارية بالإفصاح عن المعلومات المالية وغير المالية ، والقوائم المالية والحساب الختامي .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "6",
+   "text": "تقدر الموارد دون أن يستنزل منها أية نفقات ، ولا يجوز تخصيص مورد معين لمواجهة استخدام محدد إلا بناءً علي قانون .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "9",
+   "text": "تلتزم الوزارة بالتنسيق مع الوزارة المختصة بشئون التخطيط بتخصيص نسب من الإنفاق الحكومي للصحة ، والتعليم ، والتعليم الجامعي ، والبحث العلمي من الناتج القومي الإجمالي وفقًا لما نص عليه الدستور .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "10",
+   "text": "تعد وتنفذ الموازنة العامة للدولة وفقًا للأساس النقدي ، وتعد وتنفذ موازنات الهيئات العامة الاقتصادية والهيئة القومية للإنتاج الحربي وفقًا لأساس الاستحقاق .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "11",
+   "text": "يعد إطار موازني متوسط المدي للموازنة العامة للدولة ، وموازنات الهيئات العامة الاقتصادية والهيئة القومية للإنتاج الحربي لمدة ثلاث سنوات مالية تالية لسنة الموازنة في ضوء أهداف الخطة العامة للتنمية الاقتصادية والاجتماعية والأهداف الاستراتيجية للدولة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "13",
+   "text": "تصنف الحسابات الحكومية إلي حسابات البرامج والاستخدامات والموارد ، وحسابات الأصول والخصوم ، والحسابات النظامية ، ويتم تصنيف وتبويب هذه الحسابات وفقًا لتقسيمات الموازنة العامة للدولة ، ودليل إحصاءات مالية الحكومة ، وتحدد اللائحة التنفيذية أنواع هذه الحسابات علي المستوي الإجمالي والتفصيلي .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "14",
+   "text": "مع مراعاة أحكام القانون المنظم للإدارة المحلية تدرج برامج واعتمادات المجالس المحلية بموازنة ديوان عام المحافظة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "15",
+   "text": "تعد الوزارة المختصة بشئون التخطيط الخطة العامة للتنمية الاقتصادية والاجتماعية والأهداف الإستراتيجية للدولة ، بجميع قطاعاتها لسنة الموازنة والإطار الموازني متوسط المدي بالتنسيق مع الوزارة والبنك المركزي والوزارات والجهات المستقلة بحسب الأحوال، مع تحديد أولويات تنفيذ تلك الأهداف ، وتعرضها علي مجلس الوزراء لاعتمادها .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "16",
+   "text": "تتولي الوزارة اقتراح السياسة المالية العامة للدولة ، مع توفير مقومات تطبيقها ومتابعة تنفيذها في ضوء الأهداف الاستراتيجية للدولة والخطة العامة للتنمية الاقتصادية والاجتماعية حال إقرارها من مجلس الوزراء ، وتحدد اللائحة التنفيذية مقومات التطبيق والمتابعة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "17",
+   "text": "يصدر الوزير سنويًا منشورًا عامًا يتضمن القواعد والإجراءات التي تلتزم الجهات الإدارية باتباعها عند إعداد مشروعات موازناتها ، وتخطر الوزارة كل وزارة أو جهة مستقلة بالسقف المالي لموازناتها المحدد من مجلس الوزراء وفقًا لمستهدفات السياسة المالية العامة للدولة. كما تخطر الوزارة المختصة بشئون التخطيط بالسقف المالي فيما يتعلق بالاستثمارات.",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "18",
+   "text": "تلتزم كل جهة إدارية بإعداد مشروع موازنتها وفق مستهدف الخطة العامة للتنمية الاقتصادية والاجتماعية والأهداف الاستراتيجية لكل وزارة أو جهة مستقلة ، علي أن يتم تقديم مشروع الموازنة إلي الوزارة في الميعاد الذي يحدده الوزير وبحد أقصي ستة أشهر قبل بدء السنة المالية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "19",
+   "text": "تُعد كل وزارة أو جهة مستقلة مشروع الإطار الموازني متوسط المدي ، ويقدم مع مشروع موازنتها السنوية ، وعلي أن يعد الإطار وفق القواعد والإجراءات المتبعة في إعداد مشروع الموازنة السنوية وفي ضوء أهداف الخطة العامة للتنمية الاقتصادية والاجتماعية والأهداف الاستراتيجية للدولة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "22",
+   "text": "تعد الوزارة جداول الخزانة العامة المرافقة لقانون ربط الموازنة العامة للدولة ويعرض بها العجز أو الفائض النقدي ، والعجز أو الفائض الكلي ، والعجز أو الفائض الأولي ، ويوضح بها مصادر التمويل .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "24",
+   "text": "يتولي الوزير عرض مشروع الإطار الموازني متوسط المدي علي مجلس الوزراء ، لمناقشته واعتماده وصدور قرار من مجلس الوزراء به ، واعتبار المعتمد لإجمالي الإطار علي مستوي كل وزارة أو جهة مستقلة هو السقف المالي لكل منها لدي إعدادها لمشروع موازنتها لسنوات الإطار ما لم يطرأ أي تغيير .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "25",
+   "text": "تصدر الموازنة العامة للدولة بقانون ويجوز أن يتضمن قانون ربط الموازنة العامة للدولة تعديلاً في قانون قائم بالقدر اللازم لتحقيق التوازن بين إجمالي الموارد والاستخدامات . كما تصدر موازنات الهيئات العامة الاقتصادية والهيئة القومية للإنتاج الحربي بقوانين. (الباب الثالث) قواعد تنفيذ الموازنة وأحكام الصرف والتحصيل",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "26",
+   "text": "يعد صدور قانون ربط الموازنة العامة للدولة ترخيصًا لكل جهة تتضمنها الموازنة، في حدود اختصاصها ، باستخدام الاعتمادات المقررة لها في البرامج المخصصة من أجلها ، وذلك من أول السنة المالية ، وتكون كل جهة مسئولة عن اتخاذ الإجراءات اللازمة لتنفيذ موازنتها وتحقيق الأهداف الاستراتيجية المحددة لها . ويعد صدور قوانين ربط موازنات الهيئات العامة الاقتصادية والهيئة القومية للإنتاج الحربي ترخيصًا لكل منها بالصرف في حدود مواردها .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "27",
+   "text": "التأشيرات العامة الملحقة بقانون ربط الموازنة العامة للدولة جزء لا يتجزأ منه ويكون لها قوة القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "28",
+   "text": "إذا لم تصدر قوانين ربط الموازنات قبل بدء السنة المالية يتم الصرف في حدود اعتمادات موازنات السنة المالية السابقة إلي حين صدورها ، علي أن يصدر الوزير قرارًا بذلك .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "29",
+   "text": "لا يعفي وجود اعتماد بقوانين ربط الموازنات من الالتزام بأحكام القوانين واللوائح المعمول بها سواء فيما يخص تنظيم السلطات المالية والنظام المحاسبي أو ما يتطلبه تنفيذ موازنات الجهات الإدارية من إجراءات .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "31",
+   "text": "لا يجوز لأية جهة من الجهات الإدارية عقد قروض أو الحصول على تمويل أو الارتباط ببرامج غير واردة فى الموازنة العامة للدولة أو موازنات الهيئات العامة الاقتصادية والهيئة القومية للإنتاج الحربى يترتب عليها إنفاق مبالغ من موازنتها أو ترتيب أعباء مالية عليها في مدة مقبلة إلا بعد موافقة مجلس النواب.",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "32",
+   "text": "تلتزم الوزارة بتنفيذ الفتاوي الصادرة عن الجمعية العمومية لقسمي الفتوي والتشريع بمجلس الدولة وغيرها من القرارات الملزمة الصادرة عن الجهات المختصة قانونًا بنظر وتسوية المنازعات الناشئة بين الجهات الإدارية وبعضها البعض ، أما القرارات والفتاوي الصادرة عن جهات أخري ويترتب عليها أعباء مالية فيتم تنفيذها بعد موافقة وزارة المالية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "33",
+   "text": "تُفتح بالوحدة الحسابية المركزية حسابات لكل جهة من الجهات التي تتضمنها الموازنة العامة للدولة ، والهيئات العامة الاقتصادية والهيئة القومية للإنتاج الحربي وغيرها من الأشخاص الاعتبارية العامة غير الداخلة ضمن الموازنة العامة للدولة والصناديق والحسابات الخاصة.",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "37",
+   "text": "يجوز في حالة وجود اعتمادات مالية غير مستخدمة خلال السنة المالية السابقة تعزيز موازنات الجهات الإدارية في ضوء المنفذ الفعلي وقيمة الأنشطة المرحل تنفيذها من سنة مالية لأخري بعد موافقة الوزارة والوزارة المختصة بشئون التخطيط فيما يتعلق بالاستثمارات، بما لا يجاوز هذه الاعتمادات ، وتحدد اللائحة التنفيذية الضوابط الحاكمة لذلك.",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "38",
+   "text": "يحظر صرف أية مبالغ أو تسويتها إلا بعد اعتماد أمر الصرف أو التسوية من رئيس الجهة أو من يفوضه وبعد استيفاء المستندات اللازمة ، وتحدد اللائحة التنفيذية لهذا القانون المستندات الواجب توافرها لتأييد عمليات الصرف والتسوية ، والمستويات الوظيفية التي لها حق التوقيع نيابة عن رئيس الجهة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "41",
+   "text": "تلتزم الجهة الإدارية بناءً علي طلب المستفيدين بإبلاغهم بالمبالغ المالية التي تم تحويلها إلي حساباتهم شهريًا بأي من وسائل الدفع الإلكتروني الحكومي بها ، وأسباب تحويل هذه المبالغ، وذلك عن طريق البريد الإلكتروني المقدم منهم ، أو بأية وسيلة أخري ممكنة ، علي أن يتحمل المستفيد تكلفة هذه الخدمة خصمًا من مستحقاته ويستثني من ذلك البريد الإلكتروني ، وتحدد اللائحة التنفيذية القواعد المنظمة لذلك .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "42",
+   "text": "يتم تحصيل الموارد وفقا لأحكام قانون تنظيم استخدام وسائل الدفع غير النقدي الصادر بالقانون رقم 18 لسنة 2019 ، وعلي ممثلي الوزارة بالوحدات الحسابية التأكد من توريد المبالغ المحصلة ، وتحدد اللائحة التنفيذية مواعيد وإجراءات التوريد .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "43",
+   "text": "لا يجوز لأي جهة إدارية أو أي من مسئوليها أو موظفيها قبول أي تبرعات أو إعانات أو هبات لصالح الجهة إلا بعد الحصول علي الموافقات اللازمة وفقًا للقوانين واللوائح السارية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "45",
+   "text": "للوزير الخصم علي حسابات الجهات الإدارية بقيمة أية مستحقات مالية لصالح الخزانة العامة للدولة بما تسمح به أرصدتها ، وعلي أن يتم إخطار الجهة الإدارية بذلك .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "46",
+   "text": "يندرج ضمن إيرادات الجهة أجور ومكافآت وبدلات العاملين بها التي لم يطالب بها خلال خمس سنوات من تاريخ استحقاقها .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "47",
+   "text": "تتولي الخزانة العامة تمويل عجز موازنات الجهات التي تتضمنها الموازنة العامة للدولة ، ويئول إليها فوائض تلك الجهات ، ما لم تنص قوانين إنشائها علي خلاف ذلك. ويتم التشاور بين الوزير والوزير المختص لتحديد ما يئول إلي الخزانة العامة من فوائض الجهات التي ترحل فوائضها ، وتحدد اللائحة التنفيذية ضوابط وإجراءات ذلك .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "48",
+   "text": "يكون الوزير مسئولاً عن متابعة تنفيذ أداء الموازنة العامة للدولة وعرض التقارير الخاصة بها علي مجلس الوزراء ومجلس النواب ، وأي مهام أخري لازمة لتنفيذ أحكام هذا القانون فيما عدا ما ورد بشأنه نص خاص في هذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "52",
+   "text": "تختص الوزارة بالرقابة المالية قبل الصرف علي تنفيذ موازنات الجهات الإدارية وتتم الرقابة عن طريق ممثليها ، ولهم في سبيل ذلك حق الاطلاع علي جميع المستندات التي تتطلبها طبيعة عملهم ، وللجهات الإدارية القيام بالرقابة الداخلية بما لا يخل باختصاصات الوزارة ، ويشرف ممثلو الوزارة علي أعمال الحسابات بالجهات الإدارية ، وتبين اللائحة التنفيذية سلطات واختصاصات ممثلي الوزارة في مراقبة تنفيذ هذا القانون .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "53",
+   "text": "يشرف ممثلو الوزارة علي العاملين بالوحدات الحسابية بالجهات الإدارية فنيًا ، وتحدد اللائحة التنفيذية قواعد تنفيذ ذلك .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "55",
+   "text": "تعد كل جهة من الجهات الإدارية سجلاً لكل من الأصول الثابتة ، وموجودات المخازن، يتم تحديثهما بشكل دوري لأغراض المتابعة والرقابة ، مع إظهار تكلفة كل منهما في نهاية السنة المالية ، ويرفق بيان بهذه الأصول والموجودات بالقوائم المالية والحساب الختامي مع توضيح التغييرات التي طرأت عليها خلال السنة المالية ، وذلك وفقًا للأسس والقواعد التي تبينها اللائحة التنفيذية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "56",
+   "text": "علي رئيس الجهة الإدارية تشكيل لجنة من العاملين بها لجرد الخزائن ، وتحدد اللائحة التنفيذية ضوابط ذلك .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "58",
+   "text": "تختص أجهزة التفتيش المالي بالوزارة بالتفتيش علي الوحدات الحسابية للجهات الإدارية ، وللمفتشين حق الاطلاع علي جميع المستندات والسجلات التي تتطلبها طبيعة عملهم ، واستخراج صور ضوئية مما يلزم في حال الضرورة ، ولهم حق التفتيش علي المخازن والخزائن ووحدات التحصيل، وذلك دون الإخلال باختصاصات الجهاز المركزي للمحاسبات في الرقابة طبقًا لقانونه . وتحدد اللائحة التنفيذية اختصاصات أجهزة التفتيش المالي بالوزارة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "59",
+   "text": "ترشح الوزارة بناءً علي طلب النيابة العامة أو هيئة النيابة الإدارية ، بحسب الأحوال، أحد أعضاء التفتيش المالي بالوزارة لاستطلاع رأيه فنيًا وذلك في المسائل المتعلقة بما تجريه سلطات التحقيق وفي حدود الاختصاص ، ويعتبر عضو التفتيش في هذه الحالة فاحصًا فنيًا محايدًا في الواقعة محل التحقيق .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "61",
+   "text": "تلتزم الجهات الإدارية بإخطار الوزارة والجهاز المركزي للمحاسبات والجهات الرقابية والمعنية ، بما يقع بالجهة من حوادث الاختلاس والسرقة والحريق والتبديد والإتلاف والإهمال والتعدي علي أملاكها وما في حكمها يوم اكتشافها ، وتحدد اللائحة التنفيذية الإجراءات التي يتم اتباعها في هذه الحالات . (الباب الخامس) القوائم المالية والحساب الختامي",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "63",
+   "text": "تلتزم كل جهة إدارية بإعداد القوائم المالية والحساب الختامي الخاصين بها متضمنة جميع البيانات المالية اللازمة وأي تقارير أو مستندات أخري تطلبها الوزارة .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "67",
+   "text": "تحال إلي مجلس النواب ، وإلي الجهاز المركزي للمحاسبات مشروعات قوانين ربط الحسابات الختامية للموازنة العامة للدولة ، والهيئات العامة الاقتصادية والهيئة القومية للإنتاج الحربي ، وبياناتها التفصيلية بعد إجراء جميع التسويات التعديلية اللازمة في موعد أقصاه أربعة أشهر من انتهاء السنة المالية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "68",
+   "text": "يقدم الجهاز المركزي للمحاسبات إلي مجلس النواب تقريرًا سنويًا عن مراجعة القوائم المالية والحساب الختامي وتقييم الأداء في ضوء أهداف الخطة العامة للتنمية الاقتصادية والاجتماعية والأهداف الاستراتيجية للجهات الإدارية في موعد أقصاه ستة أشهر من تاريخ انتهاء السنة المالية ، ويرسل نسخة منها إلي مجلس الشيوخ والوزارة والوزارة المختصة بشئون التخطيط والوزارات المختصة أو الجهات المستقلة . (الباب السادس) أحكام عامة",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "70",
+   "text": "تلتزم الجهات الإدارية بتوفير الموارد المادية والبشرية اللازمة للوحدات الحسابية التابعة لها، وذلك كله وفقًا لما تحدده اللائحة التنفيذية . ويشترط لشغل أو الاستمرار في شغل وظائف مسئولي إعداد وتنفيذ ورقابة الموازنة بالوزارة، وموظفي الوحدات الحسابية بالجهات الإدارية ، التأهيل العلمي المناسب واجتياز التدريب اللازم .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "71",
+   "text": "يحظر علي ممثلي الوزارة الحصول علي أية مزايا مالية أو عينية من الجهات الإدارية، وتئول جميع المزايا والمكافآت المقررة لهم من الجهات الإدارية إلي الوزارة لإثابتهم ، علي أن يحدد الوزير قواعد صرفها .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "72",
+   "text": "تختص الوزارة بإنشاء الوحدات الحسابية أو دمجها أو إلغائها في ضوء المعايير والضوابط التي تحددها اللائحة التنفيذية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "73",
+   "text": "تعد المراسلات والتعليمات المالية المرسلة عبر البريد الإلكتروني الحكومي ، وعبر منظومة الوزارة من خلال الأكواد المؤسسية للوحدات الحسابية بالجهات الإدارية ، والموافقات المالية المرسلة عبر النظم الآلية المرتبطة بالتصديق الإلكتروني المعتمد مخاطبات وموافقات رسمية، وتعد من المستندات الأصلية المعتمدة ، وتحدد اللائحة التنفيذية ضوابط وإجراءات ذلك.",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "74",
+   "text": "مع عدم الإخلال بما ورد في شأنه نص خاص ، لا يجوز للجهة الإدارية إصدار أو تعديل لوائح خاصة يترتب عليها آثار مالية علي الخزانة العامة للدولة ، إلا بعد الحصول علي موافقة كتابية من الوزارة ، ولا تلتزم الخزانة العامة بتدبير أي أعباء مالية تخص لوائح خاصة غير معتمدة من الوزارة حاليًا أو مستقبلاً .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "75",
+   "text": "يصدر الوزير اللائحة المالية للموازنة والحسابات ، والتي تعد دليلاً للإجراءات المنظمة لأعمال ممثلي الوزارة والمسئولين الماليين بالجهات الإدارية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  },
+  {
+   "label": "77",
+   "text": "تلتزم الجهات الإدارية باستخدام الأنظمة والتطبيقات الذكية في إعداد وتنفيذ موازناتها علي النحو الذي تقرره الوزارة وتحدده اللائحة التنفيذية .",
+   "source_url": "https://mizanai.vercel.app/laws/public_finance",
+   "text_status": "complete_as_published_in_compilation",
+   "verification": "partial",
+   "gazette_compared": false
+  }
+ ]
+}
