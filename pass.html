@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>توليد كود كلمة السر</title>
 <meta name="robots" content="noindex, nofollow">
@@ -19,7 +21,7 @@ code{display:block;word-break:break-all;background:#0d2550;border:1px solid #2b4
 <body>
 <div class="box">
   <h1>كود كلمة السر</h1>
-  <p>اكتب كلمة السر اللي تختارها هنا. الصفحة بتحسب كود مشفّر (SHA-256) لكلمة السر، والكود ده بس هو اللي يتحفظ في التطبيق. كلمة السر نفسها مش بتتبعت لأي مكان.</p>
+  <p>اكتب كلمة السر اللي تختارها هنا. الصفحة بتحسب كود مشفّر قوي (PBKDF2-SHA256، ٣١٠ ألف دورة، بملح ثابت) لكلمة السر، والكود ده بس هو اللي يتحفظ في التطبيق. كلمة السر نفسها مش بتتبعت لأي مكان.</p>
   <input id="pw" type="password" placeholder="كلمة السر الجديدة" autocomplete="new-password">
   <button id="go">احسب الكود</button>
   <code id="out">—</code>
@@ -33,7 +35,12 @@ document.getElementById("go").addEventListener("click",function(){
   var out=document.getElementById("out");
   if(!v){out.textContent="اكتب كلمة السر الأول";return;}
   if(!(window.crypto&&crypto.subtle)){out.textContent="المتصفح لا يدعم الحساب هنا، افتح الصفحة على https";return;}
-  crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(d){out.textContent=hex(d);});
+  var SALT="2f0c7efc7e95a0f8d79dfbee2275fe2f", ITER=310000;
+  var salt=new Uint8Array(SALT.match(/../g).map(function(h){return parseInt(h,16);}));
+  crypto.subtle.importKey("raw",new TextEncoder().encode(v),{name:"PBKDF2"},false,["deriveBits"])
+    .then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",salt:salt,iterations:ITER,hash:"SHA-256"},k,256);})
+    .then(function(d){out.textContent="pbkdf2$"+ITER+"$"+SALT+"$"+hex(d);})
+    .catch(function(){out.textContent="خطأ في الحساب";});
 });
 document.getElementById("copy").addEventListener("click",function(){
   var t=document.getElementById("out").textContent;
