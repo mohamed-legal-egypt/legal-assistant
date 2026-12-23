@@ -3,7 +3,7 @@
 'use strict';
 
 /* ===================== إعدادات ===================== */
-var GATE_HASH = "9d37d88c922818b09242a1200887ea235f0bc65ba6aaf4b89ef9946c3110b310";
+var GATE_HASH = "pbkdf2$310000$2f0c7efc7e95a0f8d79dfbee2275fe2f$a9067b79b739692dca8271116869dac946e563b26bd84e14ed8aacd25298b5e4";
 var REC_HASH  = "12888fa08c6bc7ee5617a734c0bac05ef2f77c961cd7a77425725cc9734d6d39";
 var KEY = 'lg_gate_ok', KEY2 = 'lg_gate_pw2';
 
@@ -1572,7 +1572,7 @@ ROUTES.owner = function () {
       if (b) b.onclick = function () {
         var v = $('#owPw').value;
         if (!v) { $('#owErr').textContent = 'اكتب كلمة السر'; return; }
-        sha(v).then(function (h) {
+        verifyGate(v).then(function (h) {
           if (h === GATE_HASH || h === localStorage.getItem(KEY2)) { S.ownerOk = true; go('/owner', true); }
           else $('#owErr').textContent = 'كلمة السر غير صحيحة';
         });
@@ -1630,6 +1630,23 @@ function sha(txt) {
     return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('00' + x.toString(16)).slice(-2); }).join('');
   });
 }
+function pbkdf2hex(pw, saltHex, iters) {
+  var salt = new Uint8Array(saltHex.match(/../g).map(function (h) { return parseInt(h, 16); }));
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), { name: 'PBKDF2' }, false, ['deriveBits'])
+    .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: iters, hash: 'SHA-256' }, k, 256); })
+    .then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('00' + x.toString(16)).slice(-2); }).join('');
+    });
+}
+function verifyGate(pw) {
+  if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('no crypto'));
+  var p = String(GATE_HASH || '');
+  if (p.indexOf('pbkdf2$') === 0) {
+    var a = p.split('$');
+    return pbkdf2hex(pw, a[2], parseInt(a[1], 10)).then(function (h) { return h === a[3] ? p : ''; });
+  }
+  return sha(pw).then(function (h) { return h === p ? h : ''; });
+}
 function gate() {
   var host = $('#gate');
   if (!GATE_HASH) { host.remove(); return true; }
@@ -1645,7 +1662,7 @@ function gate() {
   var go = function () {
     var v = $('#gPw').value;
     if (!v) { $('#gErr').textContent = 'اكتب كلمة السر'; return; }
-    sha(v).then(function (h) {
+    verifyGate(v).then(function (h) {
       if (h === GATE_HASH || h === localStorage.getItem(KEY2)) {
         localStorage.setItem(KEY, h); host.remove(); boot();
       } else $('#gErr').textContent = 'كلمة السر غير صحيحة';

@@ -2,7 +2,7 @@
 (function () {
   var LS = 'la_edits_v1';
   var KEY = 'lg_gate_ok', KEY2 = 'lg_gate_pw2';
-  var GATE_HASH = '9d37d88c922818b09242a1200887ea235f0bc65ba6aaf4b89ef9946c3110b310';
+  var GATE_HASH = 'pbkdf2$310000$2f0c7efc7e95a0f8d79dfbee2275fe2f$a9067b79b739692dca8271116869dac946e563b26bd84e14ed8aacd25298b5e4';
 
   function load() {
     try { var d = JSON.parse(localStorage.getItem(LS) || '{}') || {}; return d; } catch (e) { return {}; }
@@ -308,7 +308,7 @@
       if (!v0) { msg.textContent = 'اكتب كلمة السر الحالية'; return; }
       if (v1.length < 8) { msg.textContent = 'الجديدة لازم 8 حروف أو أرقام على الأقل'; return; }
       if (v1 !== v2) { msg.textContent = 'الجديدتان غير متطابقتين'; return; }
-      digest(v0).then(function (h) {
+      verify(v0).then(function (h) {
         var p2 = null; try { p2 = localStorage.getItem(KEY2); } catch (e) {}
         if (h !== GATE_HASH && !(p2 && h === p2)) { msg.textContent = 'كلمة السر الحالية غير صحيحة'; return; }
         return digest(v1).then(function (h2) {
@@ -321,6 +321,21 @@
     body.appendChild(go);
   }
 
+  function verify(pw) {
+    var p = String(GATE_HASH || '');
+    if (p.indexOf('pbkdf2$') !== 0) {
+      return digest(pw).then(function (h) { return h === p ? h : ''; });
+    }
+    var a = p.split('$');
+    var salt = new Uint8Array(a[2].match(/../g).map(function (h) { return parseInt(h, 16); }));
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), { name: 'PBKDF2' }, false, ['deriveBits'])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: parseInt(a[1], 10), hash: 'SHA-256' }, k, 256); })
+      .then(function (b) {
+        var u = new Uint8Array(b), o = '';
+        for (var i = 0; i < u.length; i++) o += ('00' + u[i].toString(16)).slice(-2);
+        return o === a[3] ? p : '';
+      });
+  }
   function digest(txt) {
     if (window.crypto && crypto.subtle && crypto.subtle.digest) {
       return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(function (buf) {
