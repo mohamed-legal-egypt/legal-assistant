@@ -1,6 +1,6 @@
 {
-"version": "2026.12.26.1",
-"built": "2026-12-26T10:45:47Z",
+"version": "2026.12.27.1",
+"built": "2026-12-27T07:30:00Z",
 "files": {
 "assets/app.js": {
 "h": "bf88dc6beb058a945b69f83ca6f64881a864c61f5cde0044f881feccbf98f1c6",
@@ -1371,8 +1371,8 @@
 "s": 1738
 },
 "data/laws/vat.json": {
-"h": "fac783db12f08408504419ebf1388a98aadfeb0ff56066f1cb4351bd41dbab65",
-"s": 90438
+"h": "6a07e6e04168ec6a19191866d161f8d4adfcc28b2639d52364ef47d293b1adc2",
+"s": 89004
 },
 "data/laws/waqf.json": {
 "h": "e5cbb6978011c6fde7dcc13f4a55d5ea3e704030a21d11e17c5fd7ce861817b4",
