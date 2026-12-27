@@ -1,6 +1,6 @@
 {
-"version": "2026.12.27.1",
-"built": "2026-12-27T07:30:00Z",
+"version": "2026.12.27.2",
+"built": "2026-12-27T07:32:37Z",
 "files": {
 "assets/app.js": {
 "h": "bf88dc6beb058a945b69f83ca6f64881a864c61f5cde0044f881feccbf98f1c6",
@@ -215,8 +215,8 @@
 "s": 12978
 },
 "data/laws/cassproc.json": {
-"h": "b480a734a11357df51338780bb43a215e537fa18c507e73a61e87499824ead82",
-"s": 32750
+"h": "8e016dd1deef93bd472f416e4e90b5a5cbf848c9a0c90e7f033c944555d09ec0",
+"s": 44126
 },
 "data/laws/centralbank.json": {
 "h": "f39b49ae75e9ad97d6d949a5c321bbf17b12c1dc91423524769b7c2bd427a5c0",
