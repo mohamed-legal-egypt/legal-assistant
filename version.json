@@ -1,6 +1,6 @@
 {
-"version": "2026.12.29.10",
-"built": "2026-12-29T07:46:13Z",
+"version": "2026.12.29.11",
+"built": "2026-12-29T07:50:08Z",
 "files": {
 "assets/app.js": {
 "h": "808b975c3d5cfab525dbcd9d79aead0a7a91fa2774d4a10bef9dbef5b8463c3e",
@@ -315,8 +315,8 @@
 "s": 60833
 },
 "data/laws/crimproc.json": {
-"h": "bad2b7c12f99ff0f82753a8878006f07b59227e9a844e8c414eee9fcc2595a80",
-"s": 277864
+"h": "8b12a55860a90f545b89fa1a0b2c7c204639cb221515f10468a7702610263e1b",
+"s": 277814
 },
 "data/laws/crimproc2025.json": {
 "h": "68d9b8a08095748389409ed42fd86dd446f2480e63002ce31f84647e1f28c264",
@@ -591,8 +591,8 @@
 "s": 23572
 },
 "data/laws/insurance.json": {
-"h": "7185eda87e675842c704fb34f5d76172b821ebe9af44d3a91a068db62e8c9c4d",
-"s": 240881
+"h": "457834603f1add4f48b1bc6b1492a16547a50dbb97a9dca41b821e57d6dcc8dc",
+"s": 240835
 },
 "data/laws/insurancecompanies.json": {
 "h": "7c881d5de00e90751f5c8a73d70a80cf1ef97e7739a45b03810a69614801e514",
@@ -1095,8 +1095,8 @@
 "s": 13119
 },
 "data/laws/pharmacy.json": {
-"h": "9b5547ad52d183477a9cfe073ab2a9e52a69396764408612b4aa16379ebe5fe3",
-"s": 77646
+"h": "21592a7512aba7293fb91e40a846059f90c5c2dfeace7e4324e41832a67cfafe",
+"s": 77571
 },
 "data/laws/pharmasynd.json": {
 "h": "31f8897019865ce89ed4340828d1b8937e26266b6c34b454a29ea51d591f9879",
@@ -1447,24 +1447,24 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "c7d1b96fa48a34bf0c97a5003d19b7b02780eca89e4ec2027a75253be2d30a3f",
-"s": 3144696
+"h": "002b371d0c186d6623eb8abacd88a842b2ff9fa5f07f6861dc32195d783dd46a",
+"s": 3144646
 },
 "data/search-2.json": {
-"h": "6149d6524d29609170210d5ce464cf56b46766852f5b76237d02e68466812d2b",
-"s": 4125040
+"h": "3671a77d80abeb83c7f0b4c727b51e16c3d68deca1cbb7e7595b3dca6753f531",
+"s": 4124994
 },
 "data/search-3.json": {
-"h": "89b69a26cdaa158293461619248b7149a41c2091738152a67d57c1782a615ff2",
-"s": 4162194
+"h": "c57e37a0c954a89df9c07cb3b6e5999bd81f197a0c9764b61d9dca32b51a6f83",
+"s": 4162119
 },
 "data/search-4.json": {
 "h": "6d0a7a4146eab59370761564e72edc61ed8c5f8ac0f17aa7a55615ffdbed8ecd",
 "s": 3512729
 },
 "data/search.json": {
-"h": "fccf6b13347d44aaaf15c600d81c35713cde8136deddba70820b589a08392930",
-"s": 14986246
+"h": "aa923e12f00a32418cdb94fb18bc94472d88f90d22bf1c2e71fae373137c4e05",
+"s": 14986075
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
