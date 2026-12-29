@@ -3,8 +3,8 @@
 "counts": {
 "laws": 321,
 "articles": 21123,
-"official_laws": 7,
-"official_articles": 1320
+"official_laws": 8,
+"official_articles": 1394
 },
 "categories": [
 {
@@ -947,11 +947,11 @@
 "id": "constcourt",
 "name": "قانون المحكمة الدستورية العليا",
 "number": "48 لسنة 1979",
-"status": "نافذ بحسب المصدر — نسخة غير رسمية تُراجع مع الجريدة الرسمية",
+"status": "نافذ — نص رسمي متحقق",
 "source": "https://fahmqanon.com/laws/48-1979",
 "articles": 64,
-"official": null,
-"official_count": 0,
+"official": "48-1979",
+"official_count": 74,
 "cats": [
 "dustori"
 ],

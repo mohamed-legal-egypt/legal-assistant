@@ -435,8 +435,11 @@ function loadLawMerged(law) {
     if (law.official && a[1]) {
       var seen = {};
       arts.forEach(function (x) { seen[norm(x.label)] = 1; });
+      var byNorm = {};
+      arts.forEach(function (x) { byNorm[norm(x.label)] = x; });
       (a[1].articles || []).forEach(function (x) {
-        if (seen[norm(x.label)]) return;
+        var k = norm(x.label);
+        if (seen[k]) { if (x.aliases && byNorm[k] && !byNorm[k].aliases) byNorm[k].aliases = x.aliases; return; }
         var c = Object.assign({}, x); c.off = false; arts.push(c);
       });
     }
@@ -450,6 +453,7 @@ function findArticle(lawData, label) {
     var a = list[i];
     if (norm(a.label) === want || norm(String(a.label)) === want) return a;
     if (a.n != null && norm(String(a.n)) === want) return a;
+    if (a.aliases) { for (var q = 0; q < a.aliases.length; q++) { if (norm(String(a.aliases[q])) === want) return a; } }
   }
   return null;
 }

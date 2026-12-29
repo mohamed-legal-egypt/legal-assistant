@@ -1,10 +1,10 @@
 {
-"version": "2026.12.27.4",
-"built": "2026-12-27T07:47:55Z",
+"version": "2026.12.29.2",
+"built": "2026-12-29T07:14:16Z",
 "files": {
 "assets/app.js": {
-"h": "bf88dc6beb058a945b69f83ca6f64881a864c61f5cde0044f881feccbf98f1c6",
-"s": 101502
+"h": "03b1deacfa42fd2ffafc77d5304240d6cd3c2451c7f2ea01e1986efbe21bff1b",
+"s": 102812
 },
 "assets/egylex.css": {
 "h": "7820849728735667c2d137ed7d1427820110c4f4b845f47974a9fc9db028b836",
@@ -23,8 +23,8 @@
 "s": 125221
 },
 "data/catalog.json": {
-"h": "149926c427c7636021a08574645c647ee95d2d23feed9174afa93e660a4c3eea",
-"s": 139426
+"h": "db7cbd20f18674647ab1a3a260f202ff712aa81a8a6d61e51fc794445a6e0242",
+"s": 139360
 },
 "data/corrections.json": {
 "h": "e0543886f89316600ad0a844293f0754f95e262bc9915692f9eea6a322f189bb",
@@ -171,8 +171,8 @@
 "s": 71226
 },
 "data/laws/antiquities.json": {
-"h": "7d44aae4396f35a8e3efb5273c51099eca362ee7f420ae38aa464697b95a8a44",
-"s": 56021
+"h": "52f95da6c56ed621cdfa42f7c3c28dcfffa7ddbdca7ac609de9574a32651807f",
+"s": 52964
 },
 "data/laws/appliedartssynd.json": {
 "h": "c4432cd06a0756038d094df67b2322562c0a215f03076bccdc44facd5dd6110d",
@@ -215,8 +215,8 @@
 "s": 12978
 },
 "data/laws/cassproc.json": {
-"h": "401706d6668418e68ca5a8a264a254337e16ccfa08338f4d6369b63d186896e8",
-"s": 42546
+"h": "6a5b68a6b7f348d91bac6a6d1f6225762ebe1f1d8fc531606df7b18df8f730ee",
+"s": 42385
 },
 "data/laws/centralbank.json": {
 "h": "f39b49ae75e9ad97d6d949a5c321bbf17b12c1dc91423524769b7c2bd427a5c0",
@@ -311,8 +311,8 @@
 "s": 36530
 },
 "data/laws/courtfees.json": {
-"h": "1ce2c6cf811ca58cb5b9a1dc3bc6fda0c624f3c2868bfa6fad2e402cd7f330ae",
-"s": 62118
+"h": "6e7ee6f134f57459e5bfd28169c162e3738476120406679707334ad1b6c5cfd7",
+"s": 60833
 },
 "data/laws/crimproc.json": {
 "h": "dda0c6eea6112bf586181d05be38c53d2804c2457abe74b85900cd7f88df36cc",
@@ -1087,8 +1087,8 @@
 "s": 12028
 },
 "data/laws/penal.json": {
-"h": "afd3246588e02e1238bfde1805652c8d4c04506a4be0a3a82fda5b00694f149e",
-"s": 351412
+"h": "11e8dbed00778094be389587caf01e45b76eebb6c4d202566df589560580aad5",
+"s": 359774
 },
 "data/laws/petroleum.json": {
 "h": "da426519203c124e4eef2ab2a174797f4033fcaf8eefac96b921fbedddeb4cfb",
@@ -1395,8 +1395,8 @@
 "s": 5997
 },
 "data/laws/workersabroad.json": {
-"h": "3d533205d9234614a427326c4f951891a59b1ec9322d1e180acd343da6d863fb",
-"s": 6235
+"h": "0d5473c30f7240a129077ae06de4b2e03440722d7d588252f0733b970144af76",
+"s": 3065
 },
 "data/laws/workerunions.json": {
 "h": "fe294dc99eaeeb1b2889c413e5a7db141ec114b38daaf9e2a9d2eba17aa64035",
@@ -1447,24 +1447,24 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "d0a0cf80d30711530df5f0788cf0deb2a8fbbea9f1e83851942c6341074fb421",
-"s": 3121813
+"h": "f063ae6cc35bedb9d9372f29f46c56793958cac6741239f20724f6f06349d9db",
+"s": 3106973
 },
 "data/search-2.json": {
-"h": "4114cbc52109594b47cf6d3d6198dbd68d1f404a32c206c4c45d201648939fd6",
-"s": 4134816
+"h": "bf7ebcc10f3cd97b0930972b66e12d11d5400ee14252ee9a39c90fdc7cbf378c",
+"s": 4125983
 },
 "data/search-3.json": {
-"h": "4fc05087b4b609f9438e50afa9880eceff311f3d06c51116d04fbaca5bd8fb21",
-"s": 4176218
+"h": "fb31d389c0a39669c4e5e1e1e9fe0ad59ff32461dae632dbfb8483e839a7b6e8",
+"s": 4161152
 },
 "data/search-4.json": {
-"h": "8c9cef4cb95e0db6f16065ed3cd40379543ab7c9a1d3c14928c12ebbde41173f",
-"s": 3541416
+"h": "9fd1793c20613ca574a2ab21f1b9382e72065b08bef1db08054de3bc5837ec8b",
+"s": 3506036
 },
 "data/search.json": {
-"h": "d013eb28ea5a4543e76c3ba22018c01439dc242ed48487328277c40c99bd72b2",
-"s": 15015850
+"h": "0f4760f44d9648b5b32065cb8f32b9b9b85933eacd007eafc3f91e3ae980aa94",
+"s": 14941731
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
@@ -1495,8 +1495,12 @@
 "s": 1365
 },
 "data/official/57-1959.json": {
-"h": "f6414001928a2e4f643269fc1e85a8a88c5aa19c15971a62f8ec0c0d2fe976f7",
-"s": 39951
+"h": "8d1cb71f62d2a1a4cae50ac873daa8ddb1c17050bb78d7a0c0786cd1d7e5c0d5",
+"s": 50687
+},
+"data/official/48-1979.json": {
+"h": "5149322b3cc475e7dc030e4679054e63c75e595ca855cd42d265809d65c1a81b",
+"s": 88491
 }
 }
 }
