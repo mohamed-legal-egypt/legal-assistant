@@ -491,6 +491,11 @@ ROUTES.art = function (r) {
       return '<div class="empty">لم تُوجد المادة ' + esc(label) + ' في ' + esc(law.name) + '.<br><button class="btn gold" style="margin-top:14px" data-go="/law/' + slug + '">كل مواد القانون</button></div>';
     }
     var official = art.off === true;
+    var repealed = art.repealed === true || art.status === 'repealed';
+    var repNote = art.repeal_note || (repealed ? ('ملغاة بحسب ' + (art.repealed_basis || 'نسخة مركز معلومات محكمة النقض')) : '');
+    var bodyRaw = String(art.text || '').trim();
+    var bodyStub = !bodyRaw || /^ملغاة[\s.۔]*$/.test(bodyRaw);
+    var histNote = art.historical_note || (repealed && !bodyStub ? bodyRaw : '');
     var sh = sharh && (sharh[art.label] || sharh[String(art.n)] || sharh[norm(art.label)]);
     var html = '<div class="art-head">' +
       '<div class="law">' + esc(law.name) + ' — ' + esc(law.number) + '</div>' +
@@ -500,13 +505,15 @@ ROUTES.art = function (r) {
         (sh ? '<span class="badge gold">شرح</span>' : '') +
         (art.amended ? '<span class="badge warn">معدّلة</span>' : '') +
         (art.eff && effFuture(art.eff) ? '<span class="badge warn">غير نافذ — يبدأ العمل به في ' + esc(effAr(art.eff)) + '</span>' : '') +
-        (art.repealed ? '<span class="badge del">ملغاة</span>' : '') +
+        (repealed ? '<span class="badge del">ملغاة</span>' : '') +
       '</div>' +
       '</div>' +
-      '<div class="card"><div class="art-text">' + esc(art.text || '—') + '</div>' +
+      '<div class="card">' +
+      (repealed ? '<div class="rep-banner"><b>مادة ملغاة.</b> مش سارية — الحاشية الرسمية تحت، والنص القديم للعلم فقط.</div>' : '<div class="art-text">' + esc(art.text || '—') + '</div>') +
+      (repealed && histNote ? '<details class="hist"><summary>النص التاريخي — غير ساري (للعلم فقط)</summary><div class="hist-body">' + esc(histNote) + '</div></details>' : '') +
       (art.extra_paragraph_text ? '<div class="extra-para"><div class="extra-para-h">فقرة إضافية غير مؤكدة — مش من صورة المصدر</div><div style="opacity:.85">' + esc(art.extra_paragraph_text) + '</div></div>' : '') +
       (art.risk_note ? '<div class="note"><b>تنبيه الترقيم:</b> ' + esc(art.risk_note) + '</div>' : '') +
-      (art.repealed ? '<div class="note"><b>حالة المادة:</b> ملغاة بحسب ' + esc(art.repealed_basis || 'نسخة مركز معلومات محكمة النقض') + '</div>' : '') +
+      (repealed && repNote ? '<div class="note"><b>حالة المادة:</b> ' + esc(repNote) + '</div>' : '') +
       (art.text_note ? '<div class="note">' + esc(art.text_note) + '</div>' : '') +
       (art.paragraph_note ? '<div class="note">' + esc(art.paragraph_note) + '</div>' : '') +
       (art.partial_repeal_note ? '<div class="note">' + esc(art.partial_repeal_note) + '</div>' : '') +
@@ -515,7 +522,7 @@ ROUTES.art = function (r) {
         '<div><b>المستند:</b> ' + esc(art.doc || '—') + (art.page ? ' — ص ' + esc(art.page) : '') + '</div>' +
         (art.verification ? '<div><b>التحقق:</b> ' + esc(art.verification) + '</div>' : '') +
         (art.amendment_status ? '<div><b>التعديلات:</b> ' + esc(art.amendment_status) + '</div>' : '') +
-        (art.notes ? '<div><b>حواشٍ:</b> ' + esc(art.notes) + '</div>' : '') +
+        (art.notes && art.notes !== repNote ? '<div><b>حواشٍ:</b> ' + esc(art.notes) + '</div>' : '') +
         (art.eff ? '<div><b>النفاذ:</b> ' + esc(art.eff) + (art.eff_basis ? ' — ' + esc(art.eff_basis) : '') + '</div>' : '') +
         (art.url ? '<div><b>المصدر:</b> <a href="' + esc(art.url) + '" target="_blank" rel="noopener">فتح الصفحة الرسمية</a></div>' : '') +
         '</div>' : '<div class="kv"><div><b>المصدر:</b> ' + esc(law.source || 'نسخة غير رسمية') + '</div><div>' + esc(law.status || '') + '</div></div>') +
@@ -536,7 +543,7 @@ ROUTES.art = function (r) {
     CURRENT.after = function () {
       var b = $('#btnCopy');
       if (b) b.onclick = function () {
-        var t = 'المادة ' + art.label + ' — ' + law.name + ' (' + law.number + ')\n' + (art.text || '');
+        var t = 'المادة ' + art.label + ' — ' + law.name + ' (' + law.number + ')\n' + (repealed ? ('ملغاة — ' + repNote + (histNote ? '\n\nالنص التاريخي (غير ساري):\n' + histNote : '')) : (art.text || ''));
         if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('تم النسخ'); });
         else toast('النسخ غير متاح');
       };
@@ -575,7 +582,7 @@ ROUTES.law = function (r) {
     };
     var rows = list.map(function (a) {
       return '<button class="row-item" data-k="' + esc(a.label + ' ' + (a.text || '').slice(0, 120)) + '" data-go="/art/' + slug + '/' + encodeURIComponent(a.label) + '">' +
-        '<div class="ri-t">المادة ' + esc(a.label) + (a.off ? '' : ' <span class="badge warn" style="font-size:9.5px">غير رسمي</span>') + (a.risk_note ? ' <span class="badge warn" style="font-size:9.5px">ترقيم مشكوك</span>' : '') + (a.repealed ? ' <span class="badge del" style="font-size:9.5px">ملغاة</span>' : '') + '</div>' +
+        '<div class="ri-t">المادة ' + esc(a.label) + (a.off ? '' : ' <span class="badge warn" style="font-size:9.5px">غير رسمي</span>') + (a.risk_note ? ' <span class="badge warn" style="font-size:9.5px">ترقيم مشكوك</span>' : '') + ((a.repealed || a.status === 'repealed') ? ' <span class="badge del" style="font-size:9.5px">ملغاة</span>' : '') + '</div>' +
         '<div class="ri-s">' + esc((a.text || '').slice(0, 150)) + '</div></button>';
     }).join('');
     return '<div class="card"><div class="card-h"><h2>' + esc(law.name) + '</h2>' + ic('bookOpen') + '</div>' +

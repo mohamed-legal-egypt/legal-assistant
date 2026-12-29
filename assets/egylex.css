@@ -257,6 +257,7 @@ label.lbl{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 5px}
 .note{
   font-size:12px;line-height:1.85;color:var(--muted);background:var(--card-2);
   border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 12px 12px;
+  white-space:pre-wrap;
 }
 mark{background:var(--gold-soft);color:var(--gold-2);border-radius:4px;padding:0 2px}
 hr.sep{border:0;border-top:1px solid var(--line-soft);margin:14px 0}
@@ -327,3 +328,8 @@ details.annex .annex-sec{border-top:1px dashed var(--line-soft);margin-top:8px;p
 
 .extra-para{margin-top:12px;padding:10px 12px;border:1px dashed rgba(184,134,47,.55);border-radius:12px;background:rgba(184,134,47,.06)}
 .extra-para-h{font-size:11.5px;color:#e2bd72;margin-bottom:6px;font-weight:700}
+
+.rep-banner{background:#fdecea;border:1px solid #e3b0aa;color:#7d2b22;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.9;margin-bottom:10px}
+.hist{margin:8px 0 2px;border:1px dashed #cfc6b4;border-radius:10px;background:#fbf8f1}
+.hist summary{cursor:pointer;padding:9px 13px;font-size:13px;font-weight:700;color:#7a6a4f}
+.hist-body{padding:0 13px 12px;font-size:15px;line-height:2;white-space:pre-wrap;color:#5b5348}
