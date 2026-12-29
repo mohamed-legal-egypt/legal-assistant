@@ -508,6 +508,7 @@ ROUTES.art = function (r) {
         (repealed ? '<span class="badge del">ملغاة</span>' : '') +
       '</div>' +
       '</div>' +
+      (art.section_title ? '<div class="sec-h"><span class="sec-k">باب/فصل</span>' + esc(art.section_title) + '</div>' : '') +
       '<div class="card">' +
       (repealed ? '<div class="rep-banner"><b>مادة ملغاة.</b> مش سارية — الحاشية الرسمية تحت، والنص القديم للعلم فقط.</div>' : '<div class="art-text">' + esc(art.text || '—') + '</div>') +
       (repealed && histNote ? '<details class="hist"><summary>النص التاريخي — غير ساري (للعلم فقط)</summary><div class="hist-body">' + esc(histNote) + '</div></details>' : '') +
@@ -580,8 +581,12 @@ ROUTES.law = function (r) {
         });
       });
     };
+    var prevSec = null;
     var rows = list.map(function (a) {
-      return '<button class="row-item" data-k="' + esc(a.label + ' ' + (a.text || '').slice(0, 120)) + '" data-go="/art/' + slug + '/' + encodeURIComponent(a.label) + '">' +
+      var secH = '';
+      if (a.section_title && a.section_title !== prevSec) { secH = '<div class="sec-row">' + esc(a.section_title) + '</div>'; }
+      prevSec = a.section_title || prevSec;
+      return secH + '<button class="row-item" data-k="' + esc(a.label + ' ' + (a.text || '').slice(0, 120)) + '" data-go="/art/' + slug + '/' + encodeURIComponent(a.label) + '">' +
         '<div class="ri-t">المادة ' + esc(a.label) + (a.off ? '' : ' <span class="badge warn" style="font-size:9.5px">غير رسمي</span>') + (a.risk_note ? ' <span class="badge warn" style="font-size:9.5px">ترقيم مشكوك</span>' : '') + ((a.repealed || a.status === 'repealed') ? ' <span class="badge del" style="font-size:9.5px">ملغاة</span>' : '') + '</div>' +
         '<div class="ri-s">' + esc((a.text || '').slice(0, 150)) + '</div></button>';
     }).join('');

@@ -1,14 +1,14 @@
 {
-"version": "2026.12.29.8",
-"built": "2026-12-29T07:42:15Z",
+"version": "2026.12.29.9",
+"built": "2026-12-29T07:43:13Z",
 "files": {
 "assets/app.js": {
-"h": "2560d982ddc23b299281025a0216b650acc40906dc5202fe43857371fd497991",
-"s": 103737
+"h": "808b975c3d5cfab525dbcd9d79aead0a7a91fa2774d4a10bef9dbef5b8463c3e",
+"s": 104094
 },
 "assets/egylex.css": {
-"h": "442489bdbebfd395a66d7dafef199898bb1c9769df2aa3e322a225271a70ab56",
-"s": 17140
+"h": "793a47933ae961ffb05e20a127dd433d818ba74a12d2117f90fefd0e8c15be40",
+"s": 17638
 },
 "assets/fonts/noto-naskh.woff2": {
 "h": "2a10d33e1f7129ab2b6ec76666e82ac5b509fbcfa7b4a3a1289bff42d2d64cd7",
@@ -235,8 +235,8 @@
 "s": 29551
 },
 "data/laws/civil.json": {
-"h": "21ba1496d77aa36c0f8e5f2750dc70b114258730c01a09f2fd8d90bcfb1dce2a",
-"s": 600245
+"h": "64c4c20c0ef00ded0f8ee53fff9c647a91e8d47bca491a4f5929712a8eba7e82",
+"s": 604330
 },
 "data/laws/civilplaces.json": {
 "h": "947accefe49283b40479ca87421305d360f0f165c2daf7fa75e1af70fe6a68a6",
@@ -315,8 +315,8 @@
 "s": 60833
 },
 "data/laws/crimproc.json": {
-"h": "dda0c6eea6112bf586181d05be38c53d2804c2457abe74b85900cd7f88df36cc",
-"s": 270303
+"h": "bad2b7c12f99ff0f82753a8878006f07b59227e9a844e8c414eee9fcc2595a80",
+"s": 277864
 },
 "data/laws/crimproc2025.json": {
 "h": "68d9b8a08095748389409ed42fd86dd446f2480e63002ce31f84647e1f28c264",
@@ -591,8 +591,8 @@
 "s": 23572
 },
 "data/laws/insurance.json": {
-"h": "f257a38a4a46558c58f7a22099a36c26a05ea6b8c5a31891d5c71b84fccd05ae",
-"s": 237762
+"h": "7185eda87e675842c704fb34f5d76172b821ebe9af44d3a91a068db62e8c9c4d",
+"s": 240881
 },
 "data/laws/insurancecompanies.json": {
 "h": "7c881d5de00e90751f5c8a73d70a80cf1ef97e7739a45b03810a69614801e514",
@@ -1087,16 +1087,16 @@
 "s": 12028
 },
 "data/laws/penal.json": {
-"h": "ebbe4f03cdbfc5d47c93d58b608f279f93edcf8056f6eadfb1ebe7f20838ce60",
-"s": 359676
+"h": "c8a64f5e22a908eb4c4f4d0796de6de522e86453209e4d0b146342fa32dd17bb",
+"s": 364419
 },
 "data/laws/petroleum.json": {
 "h": "da426519203c124e4eef2ab2a174797f4033fcaf8eefac96b921fbedddeb4cfb",
 "s": 13119
 },
 "data/laws/pharmacy.json": {
-"h": "ba765bd8b5e41f09c86f3341ab3ade10c7ff28628c6dad0b592bcfda05556471",
-"s": 77285
+"h": "9b5547ad52d183477a9cfe073ab2a9e52a69396764408612b4aa16379ebe5fe3",
+"s": 77646
 },
 "data/laws/pharmasynd.json": {
 "h": "31f8897019865ce89ed4340828d1b8937e26266b6c34b454a29ea51d591f9879",
@@ -1435,8 +1435,8 @@
 "s": 93380
 },
 "data/official/58-1937.json": {
-"h": "0a7f54a192f4a7b6f29823ef296d463bde03459ab2d538559232d17bcc7525fc",
-"s": 702341
+"h": "9fab861bb918a9a9f2493206f243581a97e4b55854545eb58b637e6a0657a1ef",
+"s": 706999
 },
 "data/official/94-2015.json": {
 "h": "c6a276a66f7d0b853e6831bdcca34a8623929de6285df9d394733c7bf7e670a4",
@@ -1447,8 +1447,8 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "da43e4870564fdae115458039a1ef50ac07790ff4dce3dd19f5d782eed3b01ad",
-"s": 3144855
+"h": "75aee088bbabf138dc0ac74e6dd055d8424c88ac1b87df654d6406b47fa78ea3",
+"s": 3144465
 },
 "data/search-2.json": {
 "h": "6149d6524d29609170210d5ce464cf56b46766852f5b76237d02e68466812d2b",
@@ -1463,8 +1463,8 @@
 "s": 3512729
 },
 "data/search.json": {
-"h": "c97692f9681679ae7909471a909f348703c00e9f30a9f073736b8064d51c1550",
-"s": 14986405
+"h": "54ca3e114189207c9abe20e86a9cc5d8d94108681ef3ec58b7841d1877b88370",
+"s": 14986015
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
