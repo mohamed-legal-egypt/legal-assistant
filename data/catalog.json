@@ -3,8 +3,8 @@
 "counts": {
 "laws": 321,
 "articles": 21123,
-"official_laws": 9,
-"official_articles": 1913
+"official_laws": 10,
+"official_articles": 2685
 },
 "categories": [
 {
@@ -708,11 +708,11 @@
 "id": "commercial",
 "name": "القانون التجاري",
 "number": "17 لسنة 1999",
-"status": "نافذ بحسب المصدر — نسخة غير رسمية تُراجع مع الجريدة الرسمية",
+"status": "نافذ — نص رسمي متحقق (٥٤٩ مادة سارية + ٢٢٣ ملغاة بالقانون ١١/٢٠١٨)",
 "source": "https://fahmqanon.com/laws/17-1999",
 "articles": 549,
-"official": null,
-"official_count": 0,
+"official": "17-1999",
+"official_count": 772,
 "cats": [
 "tijari"
 ],

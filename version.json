@@ -1,6 +1,6 @@
 {
-"version": "2026.12.29.13",
-"built": "2026-12-29T09:13:56Z",
+"version": "2026.12.29.14",
+"built": "2026-12-29T09:36:08Z",
 "files": {
 "assets/app.js": {
 "h": "808b975c3d5cfab525dbcd9d79aead0a7a91fa2774d4a10bef9dbef5b8463c3e",
@@ -23,8 +23,8 @@
 "s": 125221
 },
 "data/catalog.json": {
-"h": "930210ec8cad60e58e44ab51b559b48739b446b1aaabbde268608dd8b76f1f6c",
-"s": 139295
+"h": "fa0e79a99b0b3196365724db841fb3daa691e1919dabfc53161986526d4e1bb6",
+"s": 139311
 },
 "data/corrections.json": {
 "h": "e0543886f89316600ad0a844293f0754f95e262bc9915692f9eea6a322f189bb",
@@ -255,8 +255,8 @@
 "s": 296477
 },
 "data/laws/commercial.json": {
-"h": "1998b8ef3e6f1fe5188661f0e5db43e14cf8d7a5bcd07e2350cf1694fef098bc",
-"s": 344598
+"h": "f16668572135067ce00f68607f7b709d74b9f46832dd86349b810b0cf6e29d2e",
+"s": 343822
 },
 "data/laws/commercialagency.json": {
 "h": "94bd6da39cab324914c31fc2586d1fa7ad5ea124756b59a01c7edc8660bf8528",
@@ -1447,24 +1447,24 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "59fbac1a6bacaab57a7882c657e7531364429f55542b6e33c7808f72520053ba",
-"s": 3144643
+"h": "3aee7adf50bb47fdf1ee335bf2c8425c7c09315adf556bbba84192e4df12444b",
+"s": 3109007
 },
 "data/search-2.json": {
-"h": "3671a77d80abeb83c7f0b4c727b51e16c3d68deca1cbb7e7595b3dca6753f531",
-"s": 4124994
+"h": "c7919b30a6438018ba487f0bd63b0fe57f9e5c8e4bb11daeadd918c7090adcdc",
+"s": 4179978
 },
 "data/search-3.json": {
-"h": "c57e37a0c954a89df9c07cb3b6e5999bd81f197a0c9764b61d9dca32b51a6f83",
-"s": 4162119
+"h": "9596699a9d00590ff955fb42f0f6146cef53050bec449d0bfa38b132e38814ed",
+"s": 4185896
 },
 "data/search-4.json": {
-"h": "6d0a7a4146eab59370761564e72edc61ed8c5f8ac0f17aa7a55615ffdbed8ecd",
-"s": 3512729
+"h": "343ce36aded13db5a2cdb1e3ad5042ab835db6a6c9677fe2e42548cd9a7b8c88",
+"s": 3580626
 },
 "data/search.json": {
-"h": "a7d43c5e8246f89523a0f50e66fb2e99daf631af96f44e80f161264bcbecd0eb",
-"s": 14986072
+"h": "280605b8275131d8c0504ef1c339e92fbd6263c59f6fa1442b5f5568c4936d92",
+"s": 15097094
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
@@ -1505,6 +1505,10 @@
 "data/official/13-1968.json": {
 "h": "ee38eabb43359b749dacb6d64d583acb7117d4d570354ed9da88c8f2c22e8b32",
 "s": 557373
+},
+"data/official/17-1999.json": {
+"h": "896f2d0033450afe5bb583409712c863dd249ef3928698920efb4d2d7e48ca06",
+"s": 1037918
 }
 }
 }
