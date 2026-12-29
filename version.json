@@ -1,6 +1,6 @@
 {
-"version": "2026.12.29.4",
-"built": "2026-12-29T07:23:14Z",
+"version": "2026.12.29.5",
+"built": "2026-12-29T07:32:00Z",
 "files": {
 "assets/app.js": {
 "h": "03b1deacfa42fd2ffafc77d5304240d6cd3c2451c7f2ea01e1986efbe21bff1b",
@@ -1087,8 +1087,8 @@
 "s": 12028
 },
 "data/laws/penal.json": {
-"h": "11e8dbed00778094be389587caf01e45b76eebb6c4d202566df589560580aad5",
-"s": 359774
+"h": "ca7903e84a9b7495f5cae9aa92c752c2609b330d31a05b353d916f6ad0a0abd4",
+"s": 359777
 },
 "data/laws/petroleum.json": {
 "h": "da426519203c124e4eef2ab2a174797f4033fcaf8eefac96b921fbedddeb4cfb",
@@ -1435,8 +1435,8 @@
 "s": 93380
 },
 "data/official/58-1937.json": {
-"h": "10d03ddda9e11502c27e33a4ad60f0b1d238735c502ce1219452c299b7373dc3",
-"s": 690146
+"h": "59bce2d800d4930db333527a9aa70ebdc1cc6e3aa689a05f9fb3cb3ed5af1ee4",
+"s": 690149
 },
 "data/official/94-2015.json": {
 "h": "c6a276a66f7d0b853e6831bdcca34a8623929de6285df9d394733c7bf7e670a4",
@@ -1447,8 +1447,8 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "5fab8b4ec329021958c020ba9468d22884816b66196a574492a345ade306ef77",
-"s": 3107045
+"h": "35f5cc1d90f2be784f8902f4770e588befb5e0df58ad5cb05b44d315f349738a",
+"s": 3107048
 },
 "data/search-2.json": {
 "h": "bf7ebcc10f3cd97b0930972b66e12d11d5400ee14252ee9a39c90fdc7cbf378c",
@@ -1463,8 +1463,8 @@
 "s": 3506036
 },
 "data/search.json": {
-"h": "a6c5f1a45590587760af4f22fe88292ff914f06e5b96aad6348b3955d7d7e6ec",
-"s": 14941803
+"h": "f2a4cebfcc7289efcd24d04c752cc70ab14c44621050d57f80ba83cc54f5e753",
+"s": 14941806
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
