@@ -3,8 +3,8 @@
 "counts": {
 "laws": 321,
 "articles": 21123,
-"official_laws": 8,
-"official_articles": 1394
+"official_laws": 9,
+"official_articles": 1913
 },
 "categories": [
 {
@@ -680,11 +680,11 @@
 "id": "civproc",
 "name": "قانون المرافعات المدنية والتجارية",
 "number": "13 لسنة 1968",
-"status": "نافذ بحسب المصدر — نسخة غير رسمية تُراجع مع الجريدة الرسمية",
+"status": "نافذ — نص رسمي متحقق",
 "source": "https://fahmqanon.com/laws/13-1968",
 "articles": 511,
-"official": null,
-"official_count": 0,
+"official": "13-1968",
+"official_count": 519,
 "cats": [
 "murafaat"
 ],

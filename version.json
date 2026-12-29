@@ -1,6 +1,6 @@
 {
-"version": "2026.12.29.5",
-"built": "2026-12-29T07:32:00Z",
+"version": "2026.12.29.6",
+"built": "2026-12-29T07:35:17Z",
 "files": {
 "assets/app.js": {
 "h": "03b1deacfa42fd2ffafc77d5304240d6cd3c2451c7f2ea01e1986efbe21bff1b",
@@ -23,8 +23,8 @@
 "s": 125221
 },
 "data/catalog.json": {
-"h": "db7cbd20f18674647ab1a3a260f202ff712aa81a8a6d61e51fc794445a6e0242",
-"s": 139360
+"h": "930210ec8cad60e58e44ab51b559b48739b446b1aaabbde268608dd8b76f1f6c",
+"s": 139295
 },
 "data/corrections.json": {
 "h": "e0543886f89316600ad0a844293f0754f95e262bc9915692f9eea6a322f189bb",
@@ -251,8 +251,8 @@
 "s": 78108
 },
 "data/laws/civproc.json": {
-"h": "dbba914fc23ddc0048bdba47f5f7745977264715d7d1fcf15e215eb4d5c81dde",
-"s": 300774
+"h": "188e5cabcb01c1ae1a291ea6b67e832d9338b05ce7d908c0d830c1e42733c48e",
+"s": 296477
 },
 "data/laws/commercial.json": {
 "h": "3a4d32a4328fe43e01a970671ea95017f269bb20e2956405d37685f4d7c4e706",
@@ -1087,8 +1087,8 @@
 "s": 12028
 },
 "data/laws/penal.json": {
-"h": "ca7903e84a9b7495f5cae9aa92c752c2609b330d31a05b353d916f6ad0a0abd4",
-"s": 359777
+"h": "ebbe4f03cdbfc5d47c93d58b608f279f93edcf8056f6eadfb1ebe7f20838ce60",
+"s": 359676
 },
 "data/laws/petroleum.json": {
 "h": "da426519203c124e4eef2ab2a174797f4033fcaf8eefac96b921fbedddeb4cfb",
@@ -1435,8 +1435,8 @@
 "s": 93380
 },
 "data/official/58-1937.json": {
-"h": "59bce2d800d4930db333527a9aa70ebdc1cc6e3aa689a05f9fb3cb3ed5af1ee4",
-"s": 690149
+"h": "a6257cd9d95a82c6b31b8cbee97f1ee665ec65a62aeaf81045d9c6ccd28adaff",
+"s": 690514
 },
 "data/official/94-2015.json": {
 "h": "c6a276a66f7d0b853e6831bdcca34a8623929de6285df9d394733c7bf7e670a4",
@@ -1447,24 +1447,24 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "35f5cc1d90f2be784f8902f4770e588befb5e0df58ad5cb05b44d315f349738a",
-"s": 3107048
+"h": "7a7bafa202d2e65f94a4d2292672ed323a5293e84f7fb92c3ff0e366abb14ed6",
+"s": 3110098
 },
 "data/search-2.json": {
-"h": "bf7ebcc10f3cd97b0930972b66e12d11d5400ee14252ee9a39c90fdc7cbf378c",
-"s": 4125983
+"h": "6149d6524d29609170210d5ce464cf56b46766852f5b76237d02e68466812d2b",
+"s": 4125040
 },
 "data/search-3.json": {
-"h": "fb31d389c0a39669c4e5e1e1e9fe0ad59ff32461dae632dbfb8483e839a7b6e8",
-"s": 4161152
+"h": "89b69a26cdaa158293461619248b7149a41c2091738152a67d57c1782a615ff2",
+"s": 4162194
 },
 "data/search-4.json": {
-"h": "9fd1793c20613ca574a2ab21f1b9382e72065b08bef1db08054de3bc5837ec8b",
-"s": 3506036
+"h": "6d0a7a4146eab59370761564e72edc61ed8c5f8ac0f17aa7a55615ffdbed8ecd",
+"s": 3512729
 },
 "data/search.json": {
-"h": "f2a4cebfcc7289efcd24d04c752cc70ab14c44621050d57f80ba83cc54f5e753",
-"s": 14941806
+"h": "46767706058f702a90c1c91573e505b28df7bb15275f0b552275493576203150",
+"s": 14951648
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
@@ -1501,6 +1501,10 @@
 "data/official/48-1979.json": {
 "h": "5149322b3cc475e7dc030e4679054e63c75e595ca855cd42d265809d65c1a81b",
 "s": 88491
+},
+"data/official/13-1968.json": {
+"h": "16a8ac75db8a2404d70d44dce817f6d2c8c671528aa99928e99cb7b51dc4e0a3",
+"s": 540089
 }
 }
 }
