@@ -1,6 +1,6 @@
 {
-"version": "2026.12.29.9",
-"built": "2026-12-29T07:43:13Z",
+"version": "2026.12.29.10",
+"built": "2026-12-29T07:46:13Z",
 "files": {
 "assets/app.js": {
 "h": "808b975c3d5cfab525dbcd9d79aead0a7a91fa2774d4a10bef9dbef5b8463c3e",
@@ -255,8 +255,8 @@
 "s": 296477
 },
 "data/laws/commercial.json": {
-"h": "3a4d32a4328fe43e01a970671ea95017f269bb20e2956405d37685f4d7c4e706",
-"s": 336753
+"h": "d75ae96d1c65c580804a29a9373e0b8fb7fa503b3d265c6aa3b47645a6f0cef8",
+"s": 343854
 },
 "data/laws/commercialagency.json": {
 "h": "94bd6da39cab324914c31fc2586d1fa7ad5ea124756b59a01c7edc8660bf8528",
@@ -1447,8 +1447,8 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "75aee088bbabf138dc0ac74e6dd055d8424c88ac1b87df654d6406b47fa78ea3",
-"s": 3144465
+"h": "c7d1b96fa48a34bf0c97a5003d19b7b02780eca89e4ec2027a75253be2d30a3f",
+"s": 3144696
 },
 "data/search-2.json": {
 "h": "6149d6524d29609170210d5ce464cf56b46766852f5b76237d02e68466812d2b",
@@ -1463,8 +1463,8 @@
 "s": 3512729
 },
 "data/search.json": {
-"h": "54ca3e114189207c9abe20e86a9cc5d8d94108681ef3ec58b7841d1877b88370",
-"s": 14986015
+"h": "fccf6b13347d44aaaf15c600d81c35713cde8136deddba70820b589a08392930",
+"s": 14986246
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
