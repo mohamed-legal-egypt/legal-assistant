@@ -29,7 +29,8 @@ jobs:
             echo "خطأ: ملف zip لسه متتبع في الريبو"; exit 1
           fi
           git add -A
-          if git diff --cached --name-only | grep -q 'egylex-site-.*\.zip'; then
+          # مسموح بحذف zip قديم، ممنوع إضافة أو تعديل zip
+          if git diff --cached --name-status | grep -qE '^[AM][[:space:]]+egylex-site-.*\.zip'; then
             echo "خطأ: zip داخل في الكوميت"; exit 1
           fi
           git commit -m "EGYLEX: نشر واجهة التطبيق الجديدة" || echo "no changes"
