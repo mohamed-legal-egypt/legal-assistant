@@ -3,8 +3,8 @@
 "counts": {
 "laws": 321,
 "articles": 21123,
-"official_laws": 10,
-"official_articles": 2685
+"official_laws": 11,
+"official_articles": 2818
 },
 "categories": [
 {
@@ -919,11 +919,11 @@
 "id": "statecouncil",
 "name": "قانون مجلس الدولة",
 "number": "47 لسنة 1972",
-"status": "نافذ بحسب المصدر — نسخة غير رسمية تُراجع مع الجريدة الرسمية",
+"status": "نافذ — نص رسمي متحقق (١٢٩ مادة + ٤ مكرر، آخر تعديل ٢٠١٩)",
 "source": "https://fahmqanon.com/laws/47-1972",
 "articles": 129,
-"official": null,
-"official_count": 0,
+"official": "47-1972",
+"official_count": 133,
 "cats": [
 "idari"
 ],
