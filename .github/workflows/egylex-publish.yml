@@ -14,15 +14,24 @@ jobs:
           ls -la egylex-site-*.zip
           mkdir -p /tmp/site
           unzip -o -q egylex-site-*.zip -d /tmp/site
-          rm -f egylex-site-*.zip
           rm -f /tmp/site/README.md
           cp -a /tmp/site/. .
           ls -la
       - name: Commit
         run: |
+          set -e
           git config user.name "egylex-bot"
           git config user.email "egylex-bot@users.noreply.github.com"
+          # ملفات النشر المؤقتة ما تتحفظش في الريبو أبدًا
+          rm -f egylex-site-*.zip
+          git rm -r --cached --ignore-unmatch 'egylex-site-*.zip' > /dev/null 2>&1 || true
+          if git ls-files --error-unmatch 'egylex-site-*.zip' > /dev/null 2>&1; then
+            echo "خطأ: ملف zip لسه متتبع في الريبو"; exit 1
+          fi
           git add -A
+          if git diff --cached --name-only | grep -q 'egylex-site-.*\.zip'; then
+            echo "خطأ: zip داخل في الكوميت"; exit 1
+          fi
           git commit -m "EGYLEX: نشر واجهة التطبيق الجديدة" || echo "no changes"
-          git pull --rebase origin main || true
-          git push
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"

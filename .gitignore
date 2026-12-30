@@ -6,3 +6,6 @@ desktop/node_modules/
 desktop/dist/
 android/www/site/
 android/android/
+
+# ملفات النشر المؤقتة — ما تتحفظش في الريبو
+egylex-site-*.zip
