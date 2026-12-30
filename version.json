@@ -1,6 +1,6 @@
 {
-"version": "2026.12.29.14",
-"built": "2026-12-29T09:36:08Z",
+"version": "2026.12.30.1",
+"built": "2026-12-30T07:19:31Z",
 "files": {
 "assets/app.js": {
 "h": "808b975c3d5cfab525dbcd9d79aead0a7a91fa2774d4a10bef9dbef5b8463c3e",
@@ -571,8 +571,8 @@
 "s": 12071
 },
 "data/laws/inctax.json": {
-"h": "8e19906b6312eeae5f79f708d170c55d70672d1139d3112e974ad291d2c19c54",
-"s": 175140
+"h": "a334a817b5c69816fe98f4bb36a80a258e72a1095c38e93bb4b1e61f1feada38",
+"s": 185265
 },
 "data/laws/industriallicenses.json": {
 "h": "77d4af735c3cceec392d8bb1e80d9653674fdc1f1fd81ebea8e342047b9f6c5b",
@@ -1087,8 +1087,8 @@
 "s": 12028
 },
 "data/laws/penal.json": {
-"h": "c8a64f5e22a908eb4c4f4d0796de6de522e86453209e4d0b146342fa32dd17bb",
-"s": 364419
+"h": "0e57d27c64e4206465a3f7ffe91130956d86b63de238d0822e1aa60b8199a5e1",
+"s": 364218
 },
 "data/laws/petroleum.json": {
 "h": "da426519203c124e4eef2ab2a174797f4033fcaf8eefac96b921fbedddeb4cfb",
@@ -1435,8 +1435,8 @@
 "s": 93380
 },
 "data/official/58-1937.json": {
-"h": "9fab861bb918a9a9f2493206f243581a97e4b55854545eb58b637e6a0657a1ef",
-"s": 706999
+"h": "89f3c02534b9b9fe5c38f1a364732628ee438aebbef51cd2927d2830931a0767",
+"s": 707147
 },
 "data/official/94-2015.json": {
 "h": "c6a276a66f7d0b853e6831bdcca34a8623929de6285df9d394733c7bf7e670a4",
@@ -1447,12 +1447,12 @@
 "s": 2014983
 },
 "data/search-1.json": {
-"h": "3aee7adf50bb47fdf1ee335bf2c8425c7c09315adf556bbba84192e4df12444b",
-"s": 3109007
+"h": "d32949333baa8c5edcf773b162eff5ee80b9dc1b842dd8b289e718215c72ea52",
+"s": 3108595
 },
 "data/search-2.json": {
-"h": "c7919b30a6438018ba487f0bd63b0fe57f9e5c8e4bb11daeadd918c7090adcdc",
-"s": 4179978
+"h": "d374e88e286fc11cc81c57308edf07786ffa0e9a37635a0b21cbd84ed2065be5",
+"s": 4186725
 },
 "data/search-3.json": {
 "h": "9596699a9d00590ff955fb42f0f6146cef53050bec449d0bfa38b132e38814ed",
@@ -1463,8 +1463,8 @@
 "s": 3580626
 },
 "data/search.json": {
-"h": "280605b8275131d8c0504ef1c339e92fbd6263c59f6fa1442b5f5568c4936d92",
-"s": 15097094
+"h": "a7de553564b0b71b1722af146cccfbfa36d87148b693200dc3f1af669d150dd2",
+"s": 15103429
 },
 "data/sharh/crimproc.json": {
 "h": "4492dc401f828860f033413b43c846ea624c976f7fac2077432d5141956de0b0",
