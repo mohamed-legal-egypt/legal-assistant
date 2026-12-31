@@ -526,6 +526,7 @@ ROUTES.art = function (r) {
         (art.notes && art.notes !== repNote ? '<div><b>حواشٍ:</b> ' + esc(art.notes) + '</div>' : '') +
         (art.eff ? '<div><b>النفاذ:</b> ' + esc(art.eff) + (art.eff_basis ? ' — ' + esc(art.eff_basis) : '') + '</div>' : '') +
         (art.url ? '<div><b>المصدر:</b> <a href="' + esc(art.url) + '" target="_blank" rel="noopener">فتح الصفحة الرسمية</a></div>' : '') +
+        (art.page_image ? '<div><b>صورة الصفحة:</b> <a href="' + esc(DATA + art.page_image) + '" target="_blank" rel="noopener">عرض صورة ص ' + esc(art.page || '') + '</a></div>' : '') +
         '</div>' : '<div class="kv"><div><b>المصدر:</b> ' + esc(law.source || 'نسخة غير رسمية') + '</div><div>' + esc(law.status || '') + '</div></div>') +
       '</div>' +
       (sh ? '<div class="card"><div class="card-h"><h2>الشرح</h2>' + ic('scroll') + '</div>' +
