@@ -1,6 +1,6 @@
 {
-"version": "2026.12.31.1",
-"built": "2026-12-31T07:53:45Z",
+"version": "2027.01.01.1",
+"built": "2027-01-01T07:14:03Z",
 "files": {
 "assets/app.js": {
 "h": "8ecc9fbac738a72d157896ffa75e57255958cd1346c7706d87a49b107b6b2f01",
@@ -1423,24 +1423,24 @@
 "s": 60609
 },
 "data/official/182-1960.json": {
-"h": "7333153bd5517a5dd9e2d9e64dea825f855f7dac80a5b2abb5ef8950674625ec",
-"s": 151580
+"h": "8b48bfc9f95f9cc1233cdcb8700134dbcadcf484b07ab84f028206fd9d5071e2",
+"s": 157801
 },
 "data/official/394-1954-annexes.json": {
 "h": "33c4cda23589bed524e05b428bd3c90fc3448c61d0429c437af791a7852cf632",
 "s": 5669
 },
 "data/official/394-1954.json": {
-"h": "f92fab0fa9b63ffecf49cf2d4e431ba6f7c25363c622e0238f510079a790278d",
-"s": 93380
+"h": "51504c721b466fe800d58648f0a4465050c3d364583b68c61eeded80f6c3bf71",
+"s": 98162
 },
 "data/official/58-1937.json": {
 "h": "89f3c02534b9b9fe5c38f1a364732628ee438aebbef51cd2927d2830931a0767",
 "s": 707147
 },
 "data/official/94-2015.json": {
-"h": "c6a276a66f7d0b853e6831bdcca34a8623929de6285df9d394733c7bf7e670a4",
-"s": 155525
+"h": "dda2ef6c0d3974b850d8ba6c0a2bdd428feb2e9eda0184c983fb1b43ddc71493",
+"s": 160666
 },
 "data/rulings.json": {
 "h": "279c7df54ac3dd78df4c7b7bacb48e834254dfdbded2acce272255c26aa19095",
@@ -1649,6 +1649,278 @@
 "data/pages/nk-14.png": {
 "h": "3884ab44d302bc751109dcca45b34d3c392add94a36977a66884d684c5b09ca3",
 "s": 287940
+},
+"data/pages/wp-19.png": {
+"h": "619bc34ce0587715f940761aa694c5f501ec637325bacaa0d4a008aaac46610f",
+"s": 281992
+},
+"data/pages/wp-09.png": {
+"h": "ebe430999764a3584498ed21149cf9d8b53064c2ffb5c56fc9cbfbf458383e44",
+"s": 258034
+},
+"data/pages/dr-20.png": {
+"h": "153ca11a83872d512b35ed6fdef8b0e0ceb263221ed60ffc8d1657111c6b58e8",
+"s": 303890
+},
+"data/pages/dr-15.png": {
+"h": "d9e13ed3a3ddde8a9c6fba861323a807e369857076b01bdf9c65cca5be2be4f3",
+"s": 329208
+},
+"data/pages/dr-08.png": {
+"h": "2eb3f1f58828d2837fc4078840d95a1c9c4d829ad5881c2cc3b548161a5f34a2",
+"s": 234894
+},
+"data/pages/dr-25.png": {
+"h": "1f12ac3ab277eb1137d64b1ec95b94b1dfd715982bc4f7ec4dbc5cda4bb87b02",
+"s": 324807
+},
+"data/pages/dr-05.png": {
+"h": "aef345792e1d67ddb048e89b5185deab056ac98dbfffe88629c0ec1f2415d48d",
+"s": 276374
+},
+"data/pages/dr-13.png": {
+"h": "76cde8c1dab72cae5133b1727f39626b2423b8fba5657359f2ef57892af87995",
+"s": 282780
+},
+"data/pages/dr-06.png": {
+"h": "604f686d7087caeb9a9fe3842a0799d0cdc785e7ce1a5592a13a09daf9a1c719",
+"s": 273068
+},
+"data/pages/dr-18.png": {
+"h": "27e86d06b1b93db02ddffaa650ee9fb7dac2760feb935c10436fb772e4cf67a5",
+"s": 282544
+},
+"data/pages/dr-02.png": {
+"h": "525be23343f024a838818c3b1565f6bd8886a12d9026013e6f428de97ee5bcb9",
+"s": 236897
+},
+"data/pages/dr-14.png": {
+"h": "ad3cb1626134b2db5b49771600874667301e02781d05ddd08b2501f61c406e8a",
+"s": 274419
+},
+"data/pages/dr-17.png": {
+"h": "d3a88f21d424c000e29a0b57de3eb28126d4caec6bc24909f3e6f325dbe7e704",
+"s": 307671
+},
+"data/pages/dr-04.png": {
+"h": "de1c925323d12a6c7756f8e903dd0efa1a17ba3064306b9a9128a0545f245b1d",
+"s": 265461
+},
+"data/pages/dr-07.png": {
+"h": "3a0c5bc52ed03cdbcd6be0c6d4b2c1eba2bf7e828c7677ffa0eaf8582119f329",
+"s": 252631
+},
+"data/pages/dr-16.png": {
+"h": "c3d72559f3daddf392456fb3a76eb6acd20bfe9d638c6892c25db8190de8ec0a",
+"s": 306957
+},
+"data/pages/dr-24.png": {
+"h": "261a210e2936e4329f63a8acb781110b602fb7c52dfb26457339ec7947c23e6d",
+"s": 263958
+},
+"data/pages/dr-19.png": {
+"h": "4773716fb1f4d16d1baaf48037de0d32f05eaedffe36f0181231eb93a20f8c37",
+"s": 298184
+},
+"data/pages/wp-11.png": {
+"h": "4843648a0c57a752328eb5447e2a7e543ceecc1562f848d11c47d386b53f5954",
+"s": 239992
+},
+"data/pages/wp-16.png": {
+"h": "b0eed7086ff328eb074a5eaff241846b6489e8358a16df4d9faeb0444285f2d4",
+"s": 277071
+},
+"data/pages/wp-17.png": {
+"h": "c56ed427b65822a410a01660b57a219f20f74f0e9815569113bacb189b8e3615",
+"s": 281782
+},
+"data/pages/wp-06.png": {
+"h": "1ba91de328e2759a33e7864a823b6929b86548cfb2ebd7494abfe9e0e17db967",
+"s": 296839
+},
+"data/pages/wp-18.png": {
+"h": "341f6957a1714d51fe3d667a152bfa09363fb0d83997f43612ca9990290b7d80",
+"s": 254334
+},
+"data/pages/wp-20.png": {
+"h": "c334c34dd2b713c8d1339d0d5102745d3fe4ccd92e95e54c34665cc73ad0167f",
+"s": 272670
+},
+"data/pages/wp-02.png": {
+"h": "2716199e694719fb82a4d8278a2020ec14ea5caf74ca3747efb2a7c091e5edfd",
+"s": 243273
+},
+"data/pages/wp-12.png": {
+"h": "d56bf1b41119ef80ed5e7be27d6c1057685591320647f774395c48941eaaaa4f",
+"s": 229981
+},
+"data/pages/wp-13.png": {
+"h": "d1352a4abb4b86084c2c38a4abdaa69cec65b49a0891f7f53807f712422c2003",
+"s": 294145
+},
+"data/pages/wp-10.png": {
+"h": "aae0f66e5cec7281e651eee7c6c1ee4dbe03b9d4b495613eb53e83d2ecf45d1e",
+"s": 239207
+},
+"data/pages/wp-03.png": {
+"h": "8e9d68d91f1b9e86ca7d1d29225ebaace3e2d294c02a2dfb266929c7d09593f1",
+"s": 291652
+},
+"data/pages/wp-05.png": {
+"h": "de83dab630dd40fec7a492ca6845ffc7e6599c397d9fb3b24a436555395cb5e4",
+"s": 254750
+},
+"data/pages/wp-14.png": {
+"h": "360df3c34b98975fca807523e00dc4da84ab13c3fc6d23ae272e6238857f998e",
+"s": 307191
+},
+"data/pages/wp-15.png": {
+"h": "92cc026a280e656c4d7e955ea82b5dcf226f20d65ca22d039cb29b9c1c8ea660",
+"s": 292565
+},
+"data/pages/wp-08.png": {
+"h": "093906cd0891dde45e784b27c4bbc2f4895b1e19efb2aab8ec6539e48242e902",
+"s": 263640
+},
+"data/pages/wp-04.png": {
+"h": "32d2dca829f13f7820494f66930e7af160e5bd3367321554b454447f4c84b4eb",
+"s": 267838
+},
+"data/pages/wp-07.png": {
+"h": "bd0dbad70049037879857377a9e80cc8aa1bf61c13fa804c66baae5e862c07bd",
+"s": 240860
+},
+"data/pages/dr-09.png": {
+"h": "bcd18c06e1baacd7c4d8913fdc5c91b0923ac561150ac44ca4f6b09a876727e7",
+"s": 260471
+},
+"data/pages/dr-03.png": {
+"h": "12666b98914643ca4baf1418d4d599329255d6c9a7986d16ef36bfa99ed9ad54",
+"s": 252192
+},
+"data/pages/dr-10.png": {
+"h": "328c32bf6eb710eafe254aee409153771197798e0e2b274e9ff68bbd4c3765a3",
+"s": 239240
+},
+"data/pages/dr-12.png": {
+"h": "7eab099abdcf8f6d5deefdce8c40633024439112d83074407d3a0278c14dc288",
+"s": 222801
+},
+"data/pages/dr-11.png": {
+"h": "9dc9d73edec1630c41efc06650422fb4a803ee3ab723b883e8f395a4467f211c",
+"s": 256102
+},
+"data/pages/dr-22.png": {
+"h": "54155610e71f8b4fda153b1f3cbb529ac3cd094763a61b2525a3a6334d0e5411",
+"s": 253060
+},
+"data/pages/dr-21.png": {
+"h": "2217d2521864aaa5e8962fedf2795719be8e9cdad8d2539088e572df2d7df6e8",
+"s": 258502
+},
+"data/pages/dr-01.png": {
+"h": "edbdf560e635ffe7107c366d56818051cad4f09b8e02d4f47d70dae9a74a05b9",
+"s": 217943
+},
+"data/pages/dr-23.png": {
+"h": "1e6121b2d5e7d05aff3e1df6b75dc962b48b12db3591a89e9ad31f337a3abca1",
+"s": 282055
+},
+"data/pages/tr-11.png": {
+"h": "e085acab6485ca24859c56b2973c06427bdfd6f533086162340ec3926c7786b6",
+"s": 463453
+},
+"data/pages/tr-12.png": {
+"h": "f428b8850904e8825ab369ac0749fedf0d81b28cbf560e18fc343f8f977dc9d9",
+"s": 476725
+},
+"data/pages/tr-10.png": {
+"h": "ee6f82416bce7bc55d68162e1e9655ca222e8ed5de613553305301547cb40dd2",
+"s": 477577
+},
+"data/pages/tr-21.png": {
+"h": "e1fdfc72a822007071ea967ffa178584c3cf3a62784dfada07953ba716b9097e",
+"s": 488710
+},
+"data/pages/tr-03.png": {
+"h": "8b3862dc38c2d4ef9e916695dbc81ff8d5aab70a14af29d513fa97436a4690f6",
+"s": 442405
+},
+"data/pages/tr-15.png": {
+"h": "b2d8a3210c7aea798a8d9a28166054096ac1609e1781d03461fcdc03f92d98a1",
+"s": 484172
+},
+"data/pages/tr-13.png": {
+"h": "639d101e2f8c86ab28de52b5eff5586e418dc4998bc22afd0d842e91d82afd70",
+"s": 483921
+},
+"data/pages/tr-14.png": {
+"h": "9707a910634b9683461c820691557ce40881363f5afafe999fe9631eb616071b",
+"s": 474108
+},
+"data/pages/tr-20.png": {
+"h": "90e8cd11e8533b776ec9699542e43d966a8e79abd417ba96f6e18bdbce87bd75",
+"s": 450622
+},
+"data/pages/tr-09.png": {
+"h": "d6f72c438a38ffc640dc3ebbcf36f21de67a7a6374fc9f169dfa8240ac33eeb1",
+"s": 500849
+},
+"data/pages/tr-19.png": {
+"h": "5eb1c904722b9dc9240eab70d5475ef7315d32caa08b45ddbb01d916b5d5fcad",
+"s": 450435
+},
+"data/pages/tr-16.png": {
+"h": "704921f146fa2e209e39600ea37f310ec633c73a110638c505054c7951cf4b05",
+"s": 463096
+},
+"data/pages/tr-24.png": {
+"h": "8c551f8af384557a6cd31b7a4c25afaaeedd46de35f06877912e63bc4e564404",
+"s": 449627
+},
+"data/pages/tr-08.png": {
+"h": "c07dcbbf610fcf50196c7b3b4a9cb97e3b24df2a7eb2d09323765d2564c510aa",
+"s": 463167
+},
+"data/pages/tr-07.png": {
+"h": "118f2e01fbdc888fd3290f11cc922b8a617838565b1e432e014180184982825d",
+"s": 448164
+},
+"data/pages/tr-06.png": {
+"h": "73a08e0c9ca2de08dec37c4a6cd25200019b974197269e99e0f57d5c52ed8388",
+"s": 464387
+},
+"data/pages/tr-02.png": {
+"h": "df9f72352d19245f1619c31c3e53e640e5228ac38f02b82123eb668fa3766e46",
+"s": 448324
+},
+"data/pages/tr-04.png": {
+"h": "bd7010232ba3db70317e840f20a3024dad53e25b3823356c886dc072a82743fb",
+"s": 481276
+},
+"data/pages/tr-05.png": {
+"h": "0d03889e86f2bb2573c28069c5c082e528f8d4408028c457d2ecfa74a51686f5",
+"s": 471982
+},
+"data/pages/tr-17.png": {
+"h": "51e30f4d46619427650d519635de3a1c45a1e38ad11fccb8da9a748f78a815ae",
+"s": 451844
+},
+"data/pages/tr-18.png": {
+"h": "f4958ea9573cf1acce1550952166b4c640037876c28c1fec5068a52df02b4499",
+"s": 447433
+},
+"data/pages/tr-22.png": {
+"h": "2a6415e14a7acfbaf78a2bc6ba138bf17d289fad9d3e0b98c4b53eb7169dd5c0",
+"s": 475184
+},
+"data/pages/tr-01.png": {
+"h": "c3ef4562a8c239da5ae898939e268a8eedf999176685eb1203e1ad89160feb87",
+"s": 468553
+},
+"data/pages/tr-23.png": {
+"h": "1f50ec04832e0454753d88dbc6a1e4de183f8f7a588eacfddecf5082f1daddfb",
+"s": 466937
 }
 }
 }
