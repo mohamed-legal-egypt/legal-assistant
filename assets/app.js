@@ -629,7 +629,13 @@ function annexHtml(annex) {
       annex.memo.paragraphs.map(function (x) { return '<p style="font-size:13.5px;line-height:1.95;color:var(--text-2)">' + esc(x) + '</p>'; }).join('') +
       '</details>';
   }
-  return '<div class="card"><div class="card-h"><h2>الجداول والمرفقات</h2>' + ic('file') + '</div>' + tables + memo + '</div>';
+  var gaps = '';
+  if (annex.data_gaps && annex.data_gaps.length) {
+    gaps = '<div class="rep-banner" style="margin:0 0 10px"><b>الجداول ناقصة.</b> ' +
+      annex.data_gaps.map(function (g) { return esc(g.where || '') + (g.pages && g.pages.length ? ' (ص ' + esc(g.pages.join('-')) + ')' : '') + ' — ' + esc(g.note || ''); }).join('<br>') +
+      '</div>';
+  }
+  return '<div class="card"><div class="card-h"><h2>الجداول والمرفقات</h2>' + ic('file') + '</div>' + gaps + tables + memo + '</div>';
 }
 
 /* ===================== تصنيف ===================== */
