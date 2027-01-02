@@ -1,10 +1,10 @@
 {
-"version": "2027.01.02.2",
-"built": "2027-01-02T08:04:22Z",
+"version": "2027.01.02.3",
+"built": "2027-01-02T08:08:00Z",
 "files": {
 "assets/app.js": {
-"h": "8ecc9fbac738a72d157896ffa75e57255958cd1346c7706d87a49b107b6b2f01",
-"s": 104298
+"h": "6289fcd7eb511fa8e1779584270ee840735642942a8e1a0cb2ee3952360d8b53",
+"s": 104539
 },
 "assets/egylex.css": {
 "h": "793a47933ae961ffb05e20a127dd433d818ba74a12d2117f90fefd0e8c15be40",
@@ -1411,8 +1411,8 @@
 "s": 61581
 },
 "data/official/160-2026.json": {
-"h": "1d089a586fbb4edbd60a55c37e45421244d946e2805d6fb7af5281a0d029788f",
-"s": 3029
+"h": "344f9ffa7f1a819f7b818470fb4f2afbb22e318031d6754608a55e4b12723acc",
+"s": 3886
 },
 "data/official/174-2025.json": {
 "h": "cd1d5a2147e4f78f45ed946e619e3c5119677c4aeef35f440f2c43a22cf31d62",
